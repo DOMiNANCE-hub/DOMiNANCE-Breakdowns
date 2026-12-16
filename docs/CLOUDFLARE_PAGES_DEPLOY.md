@@ -12,7 +12,7 @@ This is an **alternative hosting route for the existing Breakdowns site**, not t
 
 ## What gets published
 
-The export script copies the current prebuilt HTML/JS/CSS, all compiled chapter + lecture-test + LAMLA bundles from `content/`, and licensed teaching assets from `assets/`. It refuses to publish if any of the five expected lecture-test bundles are missing.
+The export script copies the current prebuilt HTML/JS/CSS, all compiled chapter and lecture-test bundles from `content/`, and licensed teaching assets from `assets/`. It refuses to publish if any of the five expected lecture-test bundles are missing.
 
 It **does not expose** the `api/` server source, raw Markdown teaching drafts, repository notes, tests, or GitHub files through Cloudflare's static assets. Cloudflare's Functions are bundled separately from `functions/`, not copied into `dist/`.
 
@@ -32,7 +32,7 @@ Cloudflare Functions are restricted to `/api/*` via `dist/_routes.json`, preserv
 - [ ] The root `index.html` loads with correct CSS and navigation.
 - [ ] Open the 27 chapters, test direct hash links, section navigation, search and Understanding Check answer reveals.
 - [ ] Open all five full lecture tests, submit answers and restart an attempt.
-- [ ] Test LAMLA, equations and diagrams at 320–390 px and desktop.
+- [ ] Test the Practice hub, equations and diagrams at 320–390 px and desktop.
 - [ ] Test offline chapter saving, service-worker updates, dark mode and font fallbacks.
 - [ ] Test a voluntary feedback submission; check `/api/collect` responses. Test private owner dashboard only with the actual key, never publish the key.
 - [ ] Test on at least one real Android and one real iPhone if available. GitHub CI's Chromium tests alone cannot certify Safari or all touch interactions.
