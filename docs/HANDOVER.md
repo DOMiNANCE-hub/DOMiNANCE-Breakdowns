@@ -21,14 +21,13 @@ DOMiNANCE Breakdowns (https://dominance-breakdowns.vercel.app) teaches cardiovas
 ## Features already built
 - Reading layer: Understanding Checks open in their own sheet on phones; explanations appear only after answering; videos open full screen on phones; compact video cards; tooltips on first use per section (not where the term is defined).
 - **Lecture tests** (`lecture-tests/<lecture>.md` → test page `#/physiology/cvs/lecture/<lecture>/test`): Mark as you go / Submit at the end, Full or Quick 20, results by chapter, review, retry missed, resume, best score on the lecture page and at the end of the lecture's last chapter. **Live: Circulation 2 (60 questions).**
-- **LAMLA (last-minute mode)** (`lamla/<lecture>.md` → `#/lamla`): pick time (30 min / 1 h / 2 h) and lecture → each chapter's Understanding Checks first → must-know points (★) and sheet parts → mistakes, night-before list, lecture test. **Live: Circulation 2.**
 - Feedback + anonymous usage → Upstash Redis (connected). Private dashboard: `stats.html` (the owner has the bookmarked link with the key; the key is the Vercel env var `STATS_KEY`).
 
 ## What remains
-1. **Lecture tests + LAMLA sheets for the other 4 lectures**: `circulation-1` (13 chapters), `circulation-3` (also covers Lecture 5), `lecture-6` (regional circulation), `lecture-7` (ECG). The owner gets drafts from ChatGPT using the briefs below, then sends them to Claude one lecture at a time.
+1. **Lecture tests for the other 4 lectures**: `circulation-1` (13 chapters), `circulation-3` (also covers Lecture 5), `lecture-6` (regional circulation), `lecture-7` (ECG). The owner gets drafts from ChatGPT using the brief below, then sends them to Claude one lecture at a time.
 2. **Videos for Chapters 7–10** (Cardiac Output, Measuring Cardiac Output, Haemodynamics, Blood Pressure): 1–2 per chapter, exact title, channel, link; place beside the concept; build turns the media block into a video card automatically.
 
-## Recipe: adding a lecture's test and LAMLA sheet
+## Recipe: adding a lecture's test
 1. Branch from `main`.
 2. Test: save ChatGPT's file as `lecture-tests/<lecture-slug>.md` with this header, then the `### Q…` blocks:
    ```
@@ -40,10 +39,9 @@ DOMiNANCE Breakdowns (https://dominance-breakdowns.vercel.app) teaches cardiovas
    Status: …
    ```
    Run `python3 tools/check_lecture_test.py lecture-tests/<slug>.md` (structure, answer spread, length and wording giveaways, thin explanations). Then review every question against the approved chapters: fix facts, remove repeats (of each other and of the chapters' own Understanding Checks), fix giveaways, make explanations student-facing (no "approved notes"/"slides"), confirm every teaching slide is covered (`SLIDE_BY_SLIDE_AUDIT.csv`).
-3. LAMLA: save the sheet as `lamla/<lecture-slug>.md` with the same `Lecture slug:` and `Chapters:` lines at the top, chapter headings `## Chapter N — <exact chapter title>`, and sections `### Must-know` (lines `- ★ …` for highest yield), `### Numbers to know`, `### Core chains`, `### Don't confuse`, `### Exam traps`. Check every line against the chapters (nothing beyond them, numbers consistent). Move ChatGPT's "CHECK:" notes into an `Editor notes` header line (not shown to students).
-4. `python3 build.py`, run all tests, commit, PR, preview, report — then wait for "A and m".
+3. `python3 build.py`, run all tests, commit, PR, preview, report — then wait for "A and m".
 
-## Briefs for ChatGPT (paste with the lecture PDF and that lecture's approved chapters)
+## Brief for ChatGPT (paste with the lecture PDF and that lecture's approved chapters)
 
 ### 1. Lecture test
 ```
@@ -88,51 +86,3 @@ Not C: …
 Not D: …
 Slides: [slide numbers this question covers]
 ```
-
-### 2. LAMLA High-yield sheet
-```
-Write LAMLA (last-minute mode) High-yield sheets for DOMiNANCE Breakdowns (KNUST cardiovascular physiology, preclinical medical students).
-
-LECTURE: [name of lecture document]
-CHAPTERS: [list the chapters in this lecture]
-Use the attached lecture slides and our approved chapter notes as the only source of truth for scope and facts.
-
-WHO IT IS FOR
-A student with an exam soon who has NOT read the chapters. Every line must make sense on its own, with no "see above", no "each has a mechanism", no hinting. If something matters, state it fully.
-
-WRITE ONE SHEET PER CHAPTER, IN EXACTLY THIS FORMAT
-
-## [Chapter name]
-
-### Must-know
-- [One complete fact + its reason, in one line, ideally under 25 words. Use "because" or "→" to show cause and effect.]
-- … (as many as the chapter genuinely needs to cover everything examinable; no padding, no repeats)
-Mark the 3–5 most important lines with ★ at the start.
-
-### Numbers to know
-| Value | Number | Why it matters |
-|---|---|---|
-(Only numbers the lecture uses or that are routinely examined. Use the same values as our chapters.)
-
-### Core chains
-1. [Name of process]: [step] → [step] → [step] → [outcome]
-(The 2–4 cause-and-effect sequences the chapter is really about, written out in full.)
-
-### Don't confuse
-| | [Thing A] | [Thing B] |
-|---|---|---|
-(Classic mix-ups students make, side by side.)
-
-### Exam traps
-- Trap: [the common wrong belief] → Truth: [the correct idea, with the reason]
-
-RULES
-- Plain, clear English; precise physiology; British spelling (oedema, haemorrhage).
-- Never contradict our chapters. If the slides and chapters differ, follow the chapters and add a line at the end: "CHECK: [what differs]".
-- Bold only the key term in each line, nothing else.
-
-ALSO, AT THE END
-Read the "Chapter Essentials" list of each chapter and list any line that only hints instead of stating the knowledge. For each one write:
-- Chapter: … | Current line: "…" | Suggested replacement: "…"
-```
-(Claude accepts only the Essentials suggestions that genuinely add the missing how/why, and applies accepted ones to both the chapter and the master manuscript.)

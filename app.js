@@ -100,6 +100,8 @@
   // Saved preferences are optional: storage can be blocked (private browsing, in-app browsers) or hold corrupt values.
   const readStore = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const writeStore = (key, value) => { try { localStorage.setItem(key, value); } catch { /* preference is not saved */ } };
+  // The retired last-minute mode left its own records on some devices; nothing reads them any more.
+  try { for (const key of Object.keys(localStorage)) if (key.startsWith('dom-lamla-')) localStorage.removeItem(key); } catch { /* storage unavailable */ }
   const readCompleted = () => {
     try {
       const saved = JSON.parse(readStore('dom-completed') || '[]');
@@ -174,7 +176,7 @@
   function cvsHome() {
     document.title = 'Cardiovascular Physiology | DOMiNANCE Breakdowns';
     main.innerHTML = `<section class="hero"><div class="hero-content"><div class="eyebrow">DOMiNANCE BREAKDOWNS · PHYSIOLOGY</div><h1>Cardiovascular Physiology,<br>Made Understandable.</h1><p>Understand your lectures through clear explanations of what happens, why it happens, and how the underlying mechanisms work.</p><span class="hero-chip">6 lecture documents · ${topics.length} breakdowns</span></div><div class="hero-visual"><div class="hero-orbit">${heroSvg}</div></div></section>
-      ${lamlaCard()}${practiceCard()}<div class="library-heading"><div><h2>Find your breakdown</h2><p>Browse by lecture document or choose a specific topic to begin studying.</p></div><div class="library-tabs" role="group" aria-label="Choose browsing method"><button class="library-tab" type="button" data-mode="lectures" aria-pressed="true">By lecture document</button><button class="library-tab" type="button" data-mode="topics" aria-pressed="false">By topic</button></div></div>
+      ${practiceCard()}<div class="library-heading"><div><h2>Find your breakdown</h2><p>Browse by lecture document or choose a specific topic to begin studying.</p></div><div class="library-tabs" role="group" aria-label="Choose browsing method"><button class="library-tab" type="button" data-mode="lectures" aria-pressed="true">By lecture document</button><button class="library-tab" type="button" data-mode="topics" aria-pressed="false">By topic</button></div></div>
       ${resumeCard()}<label class="search-field" aria-label="Search lecture documents and topics"><span>⌕</span><input id="search" autocomplete="off" placeholder="Search lectures or topics…"/></label><div id="library-list"></div><section class="offline-card" id="offline-card" aria-label="Offline reading"></section>`;
     const requestedView = new URLSearchParams((location.hash || '').split('?')[1] || '').get('view');
     let mode = requestedView === 'topics' ? 'topics' : (readStore('dom-library-view') === 'topics' ? 'topics' : 'lectures');
@@ -306,33 +308,20 @@
     document.getElementById('sections-select')?.addEventListener('change', e => document.getElementById(e.target.value)?.scrollIntoView({behavior:'smooth'}));
   }
 
-  // ---------- LAMLA (last-minute mode) ----------
-  const lamlaCard = () => `<a class="lamla-card" href="#/lamla"><span class="lamla-mark" aria-hidden="true">LAMLA</span><span class="lamla-text"><strong>Last-minute mode</strong><span>Learn quickly or revise effectively with a personalised route through high-yield concepts and lecture questions.</span></span><span class="test-card-go" aria-hidden="true">→</span></a>`;
-  const practiceCard = () => `<a class="lamla-card practice-card" href="#/practice"><span class="lamla-mark">MCQs</span><span class="lamla-text"><strong>Practice questions</strong><span>Go straight to lecture tests and exam-style questions.</span></span><span class="test-card-go">→</span></a>`;
-
-  // Keep the homepage small: load LAMLA and Practice setup only when requested.
-  const studyScreens = () => window.DOMStudyUI({main,lectures,bundle,baseUrl,topics,esc,docName,testFor,testBest,testUrl,bySlug,ensureChapter,loadScript,navigate});
-  function lamlaPicker() {
-    const token=routeToken;
-    main.innerHTML='<div class="lt-wrap"><p class="skeleton-note" role="status">Opening LAMLA…</p></div>';
-    loadScript('study-ui.js?v=1').then(()=>{if(token===routeToken)studyScreens().lamlaPicker()},()=>{if(token===routeToken)main.innerHTML='<p class="load-error">LAMLA is unavailable offline. Reconnect and try again.</p>'});
-  }
-  function lamlaSession(l,minutes,goal,days,done) {
-    const token=++routeToken;
-    main.innerHTML='<div class="lt-wrap"><p class="skeleton-note" role="status">Preparing your route…</p></div>';
-    loadScript('study-ui.js?v=1').then(()=>{
-      if(token!==routeToken)return;
-      studyScreens().lamlaSession(l,minutes,goal,days,done,()=>token===routeToken);
-    },()=>{if(token===routeToken){main.innerHTML='<p class="load-error">LAMLA is unavailable offline. Reconnect and try again.</p>';done()}});
-  }
+  // ---------- Practice questions ----------
+  const practiceCard = () => `<a class="study-card" href="#/practice"><span class="study-mark">MCQs</span><span class="study-text"><strong>Practice questions</strong><span>Go straight to lecture tests and exam-style questions.</span></span><span class="test-card-go" aria-hidden="true">→</span></a>`;
   function practiceHome() {
-    const token=routeToken;
-    main.innerHTML='<div class="lt-wrap"><p class="skeleton-note" role="status">Opening question practice…</p></div>';
-    loadScript('study-ui.js?v=1').then(()=>{if(token===routeToken)studyScreens().practiceHome()},()=>{if(token===routeToken)main.innerHTML='<p class="load-error">Practice is unavailable offline. Reconnect and try again.</p>'});
+    document.title = 'Practice questions | DOMiNANCE Breakdowns';
+    const ready = lectures.filter(l => !l.duplicateOf && testFor(l));
+    main.innerHTML = `<div class="lt-wrap"><nav class="breadcrumb"><a href="#/">Home</a> / <a href="${baseUrl}">CVS</a></nav>
+    <section class="lt-intro"><p class="lt-kicker">DOMiNANCE Practice</p><h1>Questions first.</h1>
+    <p class="lt-lede">Go straight into a lecture test. Choose quick practice or all questions, with immediate explanations or exam-style marking.</p>
+    <div class="study-list">${ready.map(l => {const t = testFor(l), best = testBest(t.slug); return `<a class="study-item" href="${testUrl(t.slug)}"><span class="study-num">${l.index}</span><span><strong>${esc(l.name)}</strong><small>${t.count} questions${best != null ? ' · best ' + best + '%' : ''}</small></span><span aria-hidden="true">→</span></a>`;}).join('')}</div>
+    <p class="study-fine">Practice tests use the lecture question bank.</p></section></div>`;
   }
   function platformHome() {
     document.title = 'DOMiNANCE Breakdowns | Understand More';
-    main.innerHTML = `<section class="platform-hero"><span class="platform-kicker">DOMiNANCE BREAKDOWNS</span><h1>Complex concepts.<br><em>Clear explanations.</em></h1><p>Understand what happens, why it happens and how it works, one concept at a time.</p><a href="${baseUrl}" class="btn btn-primary">Explore Cardiovascular Physiology →</a></section>${lamlaCard()}${practiceCard()}<section class="platform-library" aria-labelledby="platform-heading"><div class="section-heading"><div><h2 id="platform-heading">Explore by subject</h2></div></div><h3 class="platform-subheading">Physiology</h3><div class="platform-grid"><a class="platform-system platform-available" href="${baseUrl}"><span class="platform-symbol" aria-hidden="true">♥</span><span class="platform-state">Available now</span><h4>Cardiovascular Physiology</h4><p>${topics.length} explanatory breakdowns organised around six lecture documents.</p><span class="platform-open">Open breakdowns →</span></a><div class="platform-system platform-upcoming"><span class="platform-symbol" aria-hidden="true">◌</span><span class="platform-state">Coming later</span><h4>More systems</h4><p>Respiratory, renal and neurophysiology will be added when their breakdowns are ready.</p></div></div></div></section>`;
+    main.innerHTML = `<section class="platform-hero"><span class="platform-kicker">DOMiNANCE BREAKDOWNS</span><h1>Complex concepts.<br><em>Clear explanations.</em></h1><p>Understand what happens, why it happens and how it works, one concept at a time.</p><a href="${baseUrl}" class="btn btn-primary">Explore Cardiovascular Physiology →</a></section>${practiceCard()}<section class="platform-library" aria-labelledby="platform-heading"><div class="section-heading"><div><h2 id="platform-heading">Explore by subject</h2></div></div><h3 class="platform-subheading">Physiology</h3><div class="platform-grid"><a class="platform-system platform-available" href="${baseUrl}"><span class="platform-symbol" aria-hidden="true">♥</span><span class="platform-state">Available now</span><h4>Cardiovascular Physiology</h4><p>${topics.length} explanatory breakdowns organised around six lecture documents.</p><span class="platform-open">Open breakdowns →</span></a><div class="platform-system platform-upcoming"><span class="platform-symbol" aria-hidden="true">◌</span><span class="platform-state">Coming later</span><h4>More systems</h4><p>Respiratory, renal and neurophysiology will be added when their breakdowns are ready.</p></div></div></div></section>`;
   }
 
   function navigate() {
@@ -347,8 +336,6 @@
     window.scrollTo({top:0, behavior:'instant'});
     if (bySlug.has(path[2]) && path[2] !== 'lecture') { article(bySlug.get(path[2]), done); return; }
     ++routeToken;
-    if (path[0] === 'lamla' && path[1] && (path[1] === 'all' || byLecture.has(path[1]))) { const q = new URLSearchParams((location.hash || '').split('?')[1] || ''); const l = path[1] === 'all' ? {slug:'all',name:'Whole CVS'} : byLecture.get(path[1]); lamlaSession(l, Math.min(10080,Math.max(15,Number(q.get('t'))||120)), q.get('g') === 'revise' ? 'revise' : 'learn', Number(q.get('d')) || 0, done); return; }
-    if (path[0] === 'lamla') { ++routeToken; lamlaPicker(); done(); return; }
     if (path[0] === 'practice') { practiceHome(); done(); return; }
     if (path[2] === 'lecture' && path[4] === 'test' && byLecture.has(path[3])) { testPage(byLecture.get(path[3]), done); return; }
     if (path[2] === 'lecture' && byLecture.has(path[3])) lecturePage(byLecture.get(path[3]));
