@@ -3,6 +3,7 @@
 Run: python -m unittest discover -s tests
 """
 import sys
+import json
 import unittest
 from pathlib import Path
 
@@ -69,7 +70,16 @@ class RepositoryPasses(unittest.TestCase):
     def test_repository_has_no_structural_errors(self):
         errors, _, inventory = aq.run()
         self.assertEqual(errors, [])
-        self.assertEqual(len(inventory), 27)
+        self.assertEqual(len([x for x in inventory if x['subject'] == 'cvs']), 27)
+        self.assertEqual(len(inventory), json.loads((aq.ROOT / 'tests' / 'content_guards.json').read_text())['expected_chapters'])
+
+    def test_core_mode_keeps_questions_and_sections(self):
+        _, _, inventory = aq.run()
+        resp = [x for x in inventory if x['subject'] == 'respiratory']
+        self.assertTrue(resp)
+        for x in resp:
+            self.assertGreater(x['core_checks'], 0)
+            self.assertLessEqual(x['core_checks'], x['checks'])
 
 
 if __name__ == '__main__':

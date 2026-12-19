@@ -22,8 +22,10 @@ function getSections(){
  const children=[...root.children], groups=[];
  let current=null;
  for(const node of children){
-   if(node.tagName==='H2'){
-     current={heading:node,nodes:[node],name:node.textContent.trim()};
+   const deepSection=node.classList.contains('deep-section');
+   if(node.tagName==='H2'||deepSection){
+     const heading=deepSection?node.querySelector('h2'):node;
+     current={heading,nodes:[node],name:(heading||node).textContent.trim(),deep:deepSection};
      groups.push(current);
    }else if(current){current.nodes.push(node)}
    else if(node.tagName==='H1'){current=null}   // the chapter's own title is hidden; it is not a card
@@ -32,7 +34,8 @@ function getSections(){
      groups[0].nodes.push(node)
    }
  }
- return groups;
+ // Deep Dive sections are hidden in Core Breakdown, so they are not sections or cards there.
+ return document.documentElement.dataset.depth==='core'?groups.filter(g=>!g.deep):groups;
 }
 function showSection(index){
  if(!sections.length)return;
@@ -126,6 +129,14 @@ window.addEventListener('dom:section',event=>{
  const target=document.getElementById(event.detail);
  const index=sections.findIndex(s=>s.nodes.some(n=>n===target||n.contains(target)));
  if(index>=0)showSection(index);
+});
+window.addEventListener('dom:depth',()=>{
+ if(!article)return;
+ const id=sections[activeSection]?.heading?.id;
+ sections=getSections();
+ const index=sections.findIndex(s=>s.heading?.id===id);
+ activeSection=index>=0?index:Math.min(activeSection,sections.length-1);
+ if(mode!=='continuous')showSection(activeSection);
 });
 setClasses();
 const observer=new MutationObserver(()=>{if(!rendering)mount()});

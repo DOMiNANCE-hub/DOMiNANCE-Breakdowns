@@ -1,0 +1,3618 @@
+{
+ "schema": "dominance-knowledge/1",
+ "institution": "KNUST School of Medicine and Dentistry",
+ "subjects": [
+  {
+   "id": "cvs",
+   "name": "Cardiovascular Physiology",
+   "lectures": [
+    {
+     "slug": "circulation-1",
+     "file": "CIRCULATION 1(4).pdf",
+     "chapters": [
+      "cv-introduction",
+      "cardiac-conduction",
+      "cardiac-cycle",
+      "pulses",
+      "heart-sounds",
+      "cardiac-output",
+      "co-measurement",
+      "hemodynamics",
+      "venous-return",
+      "blood-pressure",
+      "microcirculation",
+      "edema",
+      "lymphatics"
+     ]
+    },
+    {
+     "slug": "circulation-2",
+     "file": "CIRCULATION 2 REGULATION OF THE CVS(2).pdf",
+     "chapters": [
+      "local-regulation",
+      "neural-humoral",
+      "reflexes"
+     ]
+    },
+    {
+     "slug": "circulation-3",
+     "file": "CIRCULATION 3 Homeostasis in CVS.pdf",
+     "chapters": [
+      "gravity",
+      "shock",
+      "heart-failure",
+      "ecg",
+      "cerebral",
+      "coronary"
+     ]
+    },
+    {
+     "slug": "lecture-5",
+     "file": "Lecture 5 Homeostasis in CVS.pdf",
+     "chapters": [
+      "gravity",
+      "shock",
+      "heart-failure"
+     ]
+    },
+    {
+     "slug": "lecture-6",
+     "file": "Lecture 6 Regional Circulation Proper.pdf",
+     "chapters": [
+      "cerebral",
+      "coronary",
+      "pulmonary",
+      "splanchnic",
+      "skin",
+      "fetal",
+      "lymphatics"
+     ]
+    },
+    {
+     "slug": "lecture-7",
+     "file": "Lecture 7 ECG 2.pdf",
+     "chapters": [
+      "ecg"
+     ]
+    }
+   ],
+   "chapters": [
+    {
+     "id": "cvs/cv-introduction",
+     "slug": "cv-introduction",
+     "title": "Introduction to the Heart and Circulation",
+     "part": "Heart",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "1-6",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-do-we-need-a-circulatory-system",
+       "title": "1. Why do we need a circulatory system?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-the-two-major-circulatory-pathways",
+       "title": "2. The two major circulatory pathways",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-the-heart-and-its-four-chambers",
+       "title": "3. The heart and its four chambers",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-why-is-the-left-ventricular-wall-thicker-than-the-right",
+       "title": "4. Why is the left ventricular wall thicker than the right?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-systole-and-diastole",
+       "title": "5. Systole and diastole",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-cardiac-muscle-and-the-conducting-system",
+       "title": "6. Cardiac muscle and the conducting system",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-understanding-check",
+       "title": "7. Understanding Check",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-chapter-essentials",
+       "title": "8. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "cv-introduction:99a14c47",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:b82f34a7",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:fc20c5fb",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:def9d83e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:da13cece",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:6d9c6101",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:81add81f",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:43726271",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:3d341f02",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:7f9b9fda",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cv-introduction:8c928c5b",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/cardiac-muscle",
+     "slug": "cardiac-muscle",
+     "title": "Cardiac Muscle Physiology",
+     "part": "Heart",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "4 and 18-20; added foundations",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-makes-cardiac-muscle-different",
+       "title": "1. What makes cardiac muscle different?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-intercalated-discs-how-separate-cells-function-together",
+       "title": "2. Intercalated discs: how separate cells function together",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-the-cardiac-muscle-action-potential",
+       "title": "3. The cardiac muscle action potential",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-excitation-contraction-coupling-from-electrical-signal-to-force",
+       "title": "4. Excitation–contraction coupling: from electrical signal to force",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-how-does-cardiac-muscle-relax",
+       "title": "5. How does cardiac muscle relax?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-why-can-t-cardiac-muscle-undergo-normal-tetanus",
+       "title": "6. Why can't cardiac muscle undergo normal tetanus?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-how-do-the-sympathetic-and-vagal-nerves-change-cardiac-muscle",
+       "title": "7. How do the sympathetic and vagal nerves change cardiac muscle?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-why-these-properties-matter-for-pumping",
+       "title": "8. Why these properties matter for pumping",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-understanding-check",
+       "title": "9. Understanding Check",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "10-chapter-essentials",
+       "title": "10. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "cardiac-muscle:0a944e24",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:b08b02e7",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:b14688e6",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:9e32c4fd",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:4f60a3e8",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:d814218e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:7c4ddff7",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:b1f6081f",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:d4170481",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:e17b9695",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-muscle:171e7c06",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/cardiac-conduction",
+     "slug": "cardiac-conduction",
+     "title": "Cardiac Conduction and Automaticity",
+     "part": "Heart",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "7-10",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-does-the-heart-need-a-conducting-system",
+       "title": "1. Why does the heart need a conducting system?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-the-pathway-of-cardiac-electrical-conduction",
+       "title": "2. The pathway of cardiac electrical conduction",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-why-is-the-sa-node-the-normal-pacemaker",
+       "title": "3. Why is the SA node the normal pacemaker?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-if-other-conducting-cells-can-fire-spontaneously-why-doesn-t-each-set-its-own-rhythm",
+       "title": "4. If other conducting cells can fire spontaneously, why doesn't each set its own rhythm?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-why-does-the-av-node-delay-electrical-conduction",
+       "title": "5. Why does the AV node delay electrical conduction?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-why-is-ventricular-conduction-so-rapid",
+       "title": "6. Why is ventricular conduction so rapid?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-how-does-the-autonomic-nervous-system-influence-pacemaker-activity",
+       "title": "7. How does the autonomic nervous system influence pacemaker activity?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-clinical-significance-of-conduction-disturbances",
+       "title": "8. Clinical significance of conduction disturbances",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-chapter-essentials",
+       "title": "9. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "cardiac-conduction:32223361",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:c3c959a5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:53de5de6",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:d2000a71",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:59ef993e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:dac5ecad",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:f49dd80e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:9109ab64",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:1d825069",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:00eeab9e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-conduction:8e8c0a6f",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/cardiac-cycle",
+     "slug": "cardiac-cycle",
+     "title": "The Cardiac Cycle",
+     "part": "Heart",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "11-21",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-one-heartbeat-what-the-atria-and-ventricles-are-doing",
+       "title": "1. One heartbeat: what the atria and ventricles are doing",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-the-one-rule-every-valve-follows",
+       "title": "2. The one rule every valve follows",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-filling-how-blood-enters-the-relaxed-ventricle",
+       "title": "3. Filling: how blood enters the relaxed ventricle",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-isovolumetric-contraction-contracting-but-no-blood-leaves",
+       "title": "4. Isovolumetric contraction: contracting, but no blood leaves",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-ejection-why-blood-finally-leaves",
+       "title": "5. Ejection: why blood finally leaves",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-closing-the-outflow-valves-and-isovolumetric-relaxation",
+       "title": "6. Closing the outflow valves and isovolumetric relaxation",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-how-much-blood-does-the-ventricle-pump",
+       "title": "7. How much blood does the ventricle pump?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-the-whole-cycle-on-one-map",
+       "title": "8. The whole cycle on one map",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-reading-the-wiggers-diagram-one-trace-at-a-time",
+       "title": "9. Reading the Wiggers diagram one trace at a time",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "10-right-versus-left-heart-s2-splitting-and-heart-rate",
+       "title": "10. Right versus left heart, S2 splitting and heart rate",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "11-understanding-check",
+       "title": "11. Understanding Check",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "12-chapter-essentials",
+       "title": "12. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "cardiac-cycle:8748107b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:f624f4e0",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:5f4fa125",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:9bc4abce",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:9d838951",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:060fdf22",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:d023dcd9",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:e911f084",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:17dae9f3",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:91516465",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:8080c357",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:150da34b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:99e13d11",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-cycle:da66881c",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/heart-sounds",
+     "slug": "heart-sounds",
+     "title": "Heart Sounds and Murmurs",
+     "part": "Heart",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "18-19 and 27-34",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-does-the-heart-produce-sounds",
+       "title": "1. Why does the heart produce sounds?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-why-does-s1-occur-before-s2",
+       "title": "2. Why does S1 occur before S2?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-why-does-s2-sometimes-split-with-inspiration",
+       "title": "3. Why does S2 sometimes split with inspiration?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-what-causes-s3-and-s4",
+       "title": "4. What causes S3 and S4?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-why-do-heart-sounds-change-in-loudness",
+       "title": "5. Why do heart sounds change in loudness?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-what-makes-a-murmur",
+       "title": "6. What makes a murmur?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-predict-a-murmur-s-timing-without-memorising-a-list",
+       "title": "7. Predict a murmur's timing without memorising a list",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-where-do-we-listen-to-each-heart-valve",
+       "title": "8. Where do we listen to each heart valve?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-why-can-bruits-or-murmurs-arise-elsewhere",
+       "title": "9. Why can bruits or murmurs arise elsewhere?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "10-understanding-check",
+       "title": "10. Understanding Check",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "11-chapter-essentials",
+       "title": "11. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "heart-sounds:17f0b873",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:2e74ebe3",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:588d626d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:31205ebf",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:88707f6b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:d0759ad0",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:7dba5785",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:c490572d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:36bbaaf5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:5a5ffe08",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:66b066ef",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:06336519",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:01989b81",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-sounds:e7fe2e7d",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/ecg",
+     "slug": "ecg",
+     "title": "Electrocardiography and Basic Rhythms",
+     "part": "Heart",
+     "lectureSource": "Lecture 7 ECG 2.pdf",
+     "slides": "1-14; extra diagrams Circulation 3 35-38",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-does-an-ecg-actually-record",
+       "title": "1. What does an ECG actually record?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-why-can-the-tracing-move-upwards-or-downwards",
+       "title": "2. Why can the tracing move upwards or downwards?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-why-can-ten-electrodes-produce-twelve-ecg-leads",
+       "title": "3. Why can ten electrodes produce twelve ECG leads?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-waves-segments-and-intervals-what-is-the-difference",
+       "title": "4. Waves, segments and intervals: what is the difference?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-connect-the-ecg-to-mechanical-events",
+       "title": "5. Connect the ECG to mechanical events",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-how-do-ecg-paper-squares-represent-time-and-voltage",
+       "title": "6. How do ECG paper squares represent time and voltage?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-calculate-heart-rate-from-the-tracing",
+       "title": "7. Calculate heart rate from the tracing",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-basic-rhythm-assessment-supplementary",
+       "title": "8. Basic rhythm assessment (supplementary)",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-chapter-essentials",
+       "title": "9. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "ecg:7291ca0b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:0b1c764e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:accc3bcb",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:55b914c2",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:fc98746a",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:3fd6cf54",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:71a48ad4",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:acbbaa5f",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:db20aa1d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:6d50b43d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:c752c645",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "ecg:155cc2b3",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/cardiac-output",
+     "slug": "cardiac-output",
+     "title": "Cardiac Output and the Frank–Starling Law",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "35-51",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-is-cardiac-output-and-why-does-it-matter",
+       "title": "1. What is cardiac output, and why does it matter?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-why-can-changing-heart-rate-alter-cardiac-output",
+       "title": "2. Why can changing heart rate alter cardiac output?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-what-determines-stroke-volume",
+       "title": "3. What determines stroke volume?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-frank-starling-law-why-does-more-filling-produce-more-ejection",
+       "title": "4. Frank–Starling law: why does more filling produce more ejection?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-how-do-we-read-frank-starling-curves",
+       "title": "5. How do we read Frank–Starling curves?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-what-raises-or-lowers-end-diastolic-volume",
+       "title": "6. What raises or lowers end-diastolic volume?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-what-changes-contractility",
+       "title": "7. What changes contractility?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-how-do-preload-afterload-and-inotropy-differ-in-real-situations",
+       "title": "8. How do preload, afterload and inotropy differ in real situations?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-what-happens-to-cardiac-output-during-exercise-and-other-states",
+       "title": "9. What happens to cardiac output during exercise and other states?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "10-chapter-essentials",
+       "title": "10. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "cardiac-output:ed5f379a",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:4d83d04e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:29a3086c",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:7dbfacab",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:50e55ce5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:36c211a0",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:d196d006",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:90eee97c",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:b3767fe5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:7ba04475",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:a68b78ef",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cardiac-output:a1e32b2f",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/co-measurement",
+     "slug": "co-measurement",
+     "title": "Measuring Cardiac Output and the Work of the Heart",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "52-54",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-measure-cardiac-output-instead-of-calculating-it-from-heart-rate-alone",
+       "title": "1. Why measure cardiac output instead of calculating it from heart rate alone?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-fick-s-principle-working-out-flow-from-oxygen-use",
+       "title": "2. Fick's principle: working out flow from oxygen use",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-where-do-the-oxygen-measurements-come-from",
+       "title": "3. Where do the oxygen measurements come from?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-other-ways-to-measure-flow-indicator-dilution-supplementary",
+       "title": "4. Other ways to measure flow: indicator dilution (supplementary)",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-what-does-it-mean-for-the-heart-to-perform-work",
+       "title": "5. What does it mean for the heart to perform work?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-visualising-stroke-work-on-a-pressure-volume-loop",
+       "title": "6. Visualising stroke work on a pressure–volume loop",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-why-does-pressure-loading-increase-the-heart-s-oxygen-demand",
+       "title": "7. Why does pressure loading increase the heart's oxygen demand?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-chapter-essentials",
+       "title": "8. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "co-measurement:5a1308fd",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "co-measurement:dec29d4d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "co-measurement:ae273481",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "co-measurement:a15e6fbc",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "co-measurement:62ee7468",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "co-measurement:ca3be51e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "co-measurement:e6fec011",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "co-measurement:c4fe087c",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "co-measurement:da25b064",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/hemodynamics",
+     "slug": "hemodynamics",
+     "title": "Blood Flow and Haemodynamics",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "55-74",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-propels-blood-around-the-circulation",
+       "title": "1. What propels blood around the circulation?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-what-actually-determines-flow",
+       "title": "2. What actually determines flow?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-why-do-different-vessels-have-different-roles",
+       "title": "3. Why do different vessels have different roles?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-why-is-blood-velocity-lowest-in-capillaries",
+       "title": "4. Why is blood velocity lowest in capillaries?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-laminar-flow-turbulence-and-reynolds-number",
+       "title": "5. Laminar flow, turbulence and Reynolds number",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-why-is-vessel-radius-such-a-powerful-determinant-of-flow",
+       "title": "6. Why is vessel radius such a powerful determinant of flow?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-viscosity-haematocrit-and-blood-cells",
+       "title": "7. Viscosity, haematocrit and blood cells",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-why-are-arterioles-the-main-controllable-resistance-vessels",
+       "title": "8. Why are arterioles the main controllable resistance vessels?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-how-can-blood-flow-be-measured",
+       "title": "9. How can blood flow be measured?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "10-why-can-veins-hold-more-blood-than-arteries",
+       "title": "10. Why can veins hold more blood than arteries?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "11-chapter-essentials",
+       "title": "11. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "hemodynamics:ebb56462",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:d5c0c096",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:c96b2f50",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:dde953b4",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:430f7994",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:36258547",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:b41afb49",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:41c0ebe3",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:3c40d04e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:2e1ee6e0",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:41b2c690",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "hemodynamics:3d4938e1",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/blood-pressure",
+     "slug": "blood-pressure",
+     "title": "Arterial Blood Pressure",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "76-83",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-exactly-is-arterial-blood-pressure",
+       "title": "1. What exactly is arterial blood pressure?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-why-doesn-t-blood-stop-moving-during-diastole",
+       "title": "2. Why doesn't blood stop moving during diastole?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-why-do-systolic-and-diastolic-pressure-depend-on-more-than-heart-rate",
+       "title": "3. Why do systolic and diastolic pressure depend on more than heart rate?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-what-is-pulse-pressure",
+       "title": "4. What is pulse pressure?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-what-is-mean-arterial-pressure-and-why-isn-t-it-simply-the-midpoint",
+       "title": "5. What is mean arterial pressure, and why isn't it simply the midpoint?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-why-does-measured-bp-depend-on-whether-the-arm-is-above-or-below-the-heart",
+       "title": "6. Why does measured BP depend on whether the arm is above or below the heart?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-how-does-a-cuff-and-stethoscope-reveal-systolic-and-diastolic-pressure",
+       "title": "7. How does a cuff and stethoscope reveal systolic and diastolic pressure?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-how-should-bp-actually-be-measured-accurately",
+       "title": "8. How should BP actually be measured accurately?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-why-does-pressure-decrease-as-blood-travels-through-the-circulation",
+       "title": "9. Why does pressure decrease as blood travels through the circulation?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "10-chapter-essentials",
+       "title": "10. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "blood-pressure:560d2837",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:b4fd18dc",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:7b399db4",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:0aba75e0",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:1d056f0b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:2655fb51",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:827f9a08",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:d06fca37",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:460f267b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:d83fa017",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:65500105",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "blood-pressure:d26eac47",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/pulses",
+     "slug": "pulses",
+     "title": "Arterial Pulse and Jugular Venous Pulse",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "22-26",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-is-an-arterial-pulse",
+       "title": "1. What is an arterial pulse?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-what-do-we-assess-when-palpating-a-pulse",
+       "title": "2. What do we assess when palpating a pulse?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-why-is-the-jugular-venous-pulse-visible-in-the-neck",
+       "title": "3. Why is the jugular venous pulse visible in the neck?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-why-are-the-a-c-and-v-waves-separated-by-x-and-y-descents",
+       "title": "4. Why are the a, c and v waves separated by x and y descents?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-how-do-you-distinguish-the-jvp-from-the-carotid-pulse",
+       "title": "5. How do you distinguish the JVP from the carotid pulse?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-how-is-the-jvp-estimated-at-the-bedside",
+       "title": "6. How is the JVP estimated at the bedside?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-which-abnormal-jvp-waves-are-most-important",
+       "title": "7. Which abnormal JVP waves are most important?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-chapter-essentials",
+       "title": "8. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "pulses:2b751c50",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:60f0c473",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:69ed3156",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:d6cc30c3",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:96d204b9",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:c828ce99",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:b70d531a",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:2e3a97a6",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:76285740",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:9a0180a2",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulses:e2556815",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/venous-return",
+     "slug": "venous-return",
+     "title": "Veins and Venous Return",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "43-44 and 73-75 and 97-98",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-is-venous-return-and-why-is-it-essential",
+       "title": "1. What is venous return, and why is it essential?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-why-are-veins-called-capacitance-vessels",
+       "title": "2. Why are veins called capacitance vessels?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-what-pressure-actually-drives-venous-return",
+       "title": "3. What pressure actually drives venous return?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-how-do-the-skeletal-muscle-pump-and-venous-valves-work",
+       "title": "4. How do the skeletal-muscle pump and venous valves work?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-how-does-breathing-help-venous-return",
+       "title": "5. How does breathing help venous return?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-what-does-central-venous-pressure-tell-us",
+       "title": "6. What does central venous pressure tell us?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-what-happens-to-veins-in-the-head-when-standing",
+       "title": "7. What happens to veins in the head when standing?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-chapter-essentials",
+       "title": "8. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "venous-return:5137a48b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "venous-return:4261c5df",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "venous-return:0b46a286",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "venous-return:7f1f8722",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "venous-return:fa5161b5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "venous-return:7367ac52",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "venous-return:b2a32b61",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "venous-return:6cee16a1",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "venous-return:0a20f80f",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/microcirculation",
+     "slug": "microcirculation",
+     "title": "Microcirculation and Capillary Exchange",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "57-60 and 84-89",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-is-the-microcirculation-necessary",
+       "title": "1. Why is the microcirculation necessary?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-what-is-a-capillary-wall-made-of",
+       "title": "2. What is a capillary wall made of?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-how-do-substances-actually-cross-the-capillary-wall",
+       "title": "3. How do substances actually cross the capillary wall?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-what-decides-which-capillaries-receive-more-blood",
+       "title": "4. What decides which capillaries receive more blood?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-why-does-fluid-leave-capillaries-even-when-protein-stays-in-blood",
+       "title": "5. Why does fluid leave capillaries even when protein stays in blood?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-classic-starling-model-versus-revised-understanding",
+       "title": "6. Classic Starling model versus revised understanding",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-what-changes-microvascular-filtration-or-permeability",
+       "title": "7. What changes microvascular filtration or permeability?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-chapter-essentials",
+       "title": "8. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "microcirculation:e9c60a8e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "microcirculation:4430b75d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "microcirculation:b2e7395d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "microcirculation:7f3ddef1",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "microcirculation:5408ff07",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "microcirculation:c1670d67",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/edema",
+     "slug": "edema",
+     "title": "Formation of Oedema",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "89-95",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-exactly-is-oedema",
+       "title": "1. What exactly is oedema?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-what-physical-forces-govern-filtration",
+       "title": "2. What physical forces govern filtration?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-five-routes-to-the-same-outcome-excess-interstitial-fluid",
+       "title": "3. Five routes to the same outcome: excess interstitial fluid",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-why-does-raised-venous-pressure-cause-oedema",
+       "title": "4. Why does raised venous pressure cause oedema?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-why-can-low-plasma-proteins-cause-oedema",
+       "title": "5. Why can low plasma proteins cause oedema?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-how-does-inflammation-increase-oedema",
+       "title": "6. How does inflammation increase oedema?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-why-does-lymphatic-obstruction-cause-persistent-swelling",
+       "title": "7. Why does lymphatic obstruction cause persistent swelling?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-why-are-pitting-and-non-pitting-oedema-different",
+       "title": "8. Why are pitting and non-pitting oedema different?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-which-location-of-oedema-suggests-which-mechanism",
+       "title": "9. Which location of oedema suggests which mechanism?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "10-chapter-essentials",
+       "title": "10. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "edema:ea619eee",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "edema:f5e10d7f",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "edema:12f3583f",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "edema:5696cadf",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "edema:4de48787",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "edema:913d15b3",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "edema:bce8f30e",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/lymphatics",
+     "slug": "lymphatics",
+     "title": "Lymphatic Circulation",
+     "part": "Vessels",
+     "lectureSource": "CIRCULATION 1(4).pdf",
+     "slides": "60 and 94-95; Regional Circulation 47-48",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-do-we-need-lymphatic-vessels-if-we-already-have-veins",
+       "title": "1. Why do we need lymphatic vessels if we already have veins?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-how-does-lymph-enter-a-lymphatic-capillary",
+       "title": "2. How does lymph enter a lymphatic capillary?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-how-can-lymph-move-when-there-is-no-central-lymphatic-heart",
+       "title": "3. How can lymph move when there is no central lymphatic heart?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-where-does-lymph-finally-return-to-blood",
+       "title": "4. Where does lymph finally return to blood?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-why-is-the-intestinal-lymphatic-system-important-in-fat-absorption",
+       "title": "5. Why is the intestinal lymphatic system important in fat absorption?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-how-does-lymphatic-drainage-protect-tissue-fluid-balance",
+       "title": "6. How does lymphatic drainage protect tissue fluid balance?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-why-does-lymphatic-obstruction-cause-lymphoedema",
+       "title": "7. Why does lymphatic obstruction cause lymphoedema?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-what-happens-if-lymphatic-function-is-lost",
+       "title": "8. What happens if lymphatic function is lost?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "9-chapter-essentials",
+       "title": "9. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "lymphatics:0ecb3afd",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "lymphatics:ff7cb927",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "lymphatics:08e35db0",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "lymphatics:82aa38fd",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "lymphatics:d2cf429f",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "lymphatics:e3280ddd",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "lymphatics:a725565d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "lymphatics:2149b0c6",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "lymphatics:8bccd8b3",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/local-regulation",
+     "slug": "local-regulation",
+     "title": "Local Control of Blood Flow",
+     "part": "Control",
+     "lectureSource": "CIRCULATION 2 REGULATION OF THE CVS(2).pdf",
+     "slides": "1-11",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-does-a-tissue-need-to-control-its-own-blood-flow",
+       "title": "1. Why does a tissue need to control its own blood flow?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-autoregulation-steady-flow-despite-changing-pressure",
+       "title": "2. Autoregulation: steady flow despite changing pressure",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-two-mechanisms-myogenic-and-metabolic",
+       "title": "3. Two mechanisms: myogenic and metabolic",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-active-and-reactive-hyperaemia",
+       "title": "4. Active and reactive hyperaemia",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-signals-from-the-endothelium",
+       "title": "5. Signals from the endothelium",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-local-control-and-the-whole-body",
+       "title": "6. Local control and the whole body",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-chapter-essentials",
+       "title": "7. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "local-regulation:ccbfb09a",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "local-regulation:8f808464",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "local-regulation:587706ad",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "local-regulation:92b0f3e8",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "local-regulation:c7a09c40",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "local-regulation:327f8f50",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/neural-humoral",
+     "slug": "neural-humoral",
+     "title": "Neural and Hormonal Control",
+     "part": "Control",
+     "lectureSource": "CIRCULATION 2 REGULATION OF THE CVS(2).pdf",
+     "slides": "12-30",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-does-the-body-need-central-control",
+       "title": "1. Why does the body need central control?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-the-control-centre-in-the-medulla",
+       "title": "2. The control centre in the medulla",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-sympathetic-control-of-the-blood-vessels",
+       "title": "3. Sympathetic control of the blood vessels",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-control-of-the-heart-sympathetic-and-vagus",
+       "title": "4. Control of the heart: sympathetic and vagus",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-hormones-that-act-on-the-circulation",
+       "title": "5. Hormones that act on the circulation",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-fast-slow-and-slower-putting-it-together",
+       "title": "6. Fast, slow and slower: putting it together",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-chapter-essentials",
+       "title": "7. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "neural-humoral:41c65ad9",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "neural-humoral:4525df09",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "neural-humoral:9d35378f",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "neural-humoral:a97eead3",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "neural-humoral:83db677d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "neural-humoral:ff5b0617",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/reflexes",
+     "slug": "reflexes",
+     "title": "Cardiovascular Reflexes",
+     "part": "Control",
+     "lectureSource": "CIRCULATION 2 REGULATION OF THE CVS(2).pdf",
+     "slides": "18-36",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-is-a-cardiovascular-reflex",
+       "title": "1. What is a cardiovascular reflex?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-baroreceptors-the-body-s-pressure-sensors",
+       "title": "2. Baroreceptors: the body's pressure sensors",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-the-baroreflex-step-by-step",
+       "title": "3. The baroreflex, step by step",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-low-pressure-receptors-sensing-how-full-the-circulation-is",
+       "title": "4. Low-pressure receptors: sensing how full the circulation is",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-chemoreceptors",
+       "title": "5. Chemoreceptors",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-the-cushing-reflex-when-the-brain-is-squeezed",
+       "title": "6. The Cushing reflex: when the brain is squeezed",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-other-inputs-and-the-lecture-s-exceptions",
+       "title": "7. Other inputs, and the lecture’s “exceptions”",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-chapter-essentials",
+       "title": "8. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "reflexes:e1e117c5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "reflexes:1a1763b7",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "reflexes:549ffc75",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "reflexes:1873ecf5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "reflexes:5f853c37",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "reflexes:c5453c78",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/gravity",
+     "slug": "gravity",
+     "title": "Gravity, Posture and Acceleration",
+     "part": "Control",
+     "lectureSource": "CIRCULATION 3 Homeostasis in CVS.pdf",
+     "slides": "2-11; duplicate Lecture 5 pp2-11",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-gravity-adds-pressure-below-the-heart-and-takes-it-away-above",
+       "title": "1. Gravity adds pressure below the heart and takes it away above",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-what-standing-up-does-to-the-circulation",
+       "title": "2. What standing up does to the circulation",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-how-the-body-rescues-blood-pressure",
+       "title": "3. How the body rescues blood pressure",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-when-compensation-fails-prolonged-standing-and-fainting",
+       "title": "4. When compensation fails: prolonged standing and fainting",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-orthostatic-postural-hypotension",
+       "title": "5. Orthostatic (postural) hypotension",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-acceleration-when-gravity-gets-stronger",
+       "title": "6. Acceleration: when “gravity” gets stronger",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-chapter-essentials",
+       "title": "7. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "gravity:6c86538c",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "gravity:d374506b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "gravity:83fb4bc4",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "gravity:e7506227",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "gravity:0adf3a55",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "gravity:e8e7c38e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "gravity:01c4ef7d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "gravity:0f374945",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "gravity:bd62084c",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/shock",
+     "slug": "shock",
+     "title": "Circulatory Shock",
+     "part": "Control",
+     "lectureSource": "CIRCULATION 3 Homeostasis in CVS.pdf",
+     "slides": "12-30; duplicate Lecture 5 pp12-30",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-is-shock",
+       "title": "1. What is shock?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-haemorrhage-the-model-for-all-shock",
+       "title": "2. Haemorrhage: the model for all shock",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-what-you-see-and-why",
+       "title": "3. What you see, and why",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-how-the-body-fights-back",
+       "title": "4. How the body fights back",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-when-shock-feeds-on-itself-progressive-and-irreversible-shock",
+       "title": "5. When shock feeds on itself: progressive and irreversible shock",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-the-other-types-of-shock",
+       "title": "6. The other types of shock",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-chapter-essentials",
+       "title": "7. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "shock:262dfb4b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "shock:e7896f5b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "shock:dc885532",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "shock:94f6a1cf",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "shock:cec7d696",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "shock:7f96efaf",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "shock:6b1b37e2",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/heart-failure",
+     "slug": "heart-failure",
+     "title": "Heart Failure Physiology",
+     "part": "Control",
+     "lectureSource": "CIRCULATION 3 Homeostasis in CVS.pdf",
+     "slides": "31-33; duplicate Lecture 5 pp31-33",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-what-is-heart-failure",
+       "title": "1. What is heart failure?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-systolic-and-diastolic-failure-can-t-squeeze-or-can-t-fill",
+       "title": "2. Systolic and diastolic failure: can't squeeze, or can't fill?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-left-versus-right-failure-where-does-the-blood-back-up",
+       "title": "3. Left versus right failure: where does the blood back up?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-what-does-the-body-do-about-it-and-why-does-that-make-it-worse",
+       "title": "4. What does the body do about it, and why does that make it worse?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-chapter-essentials",
+       "title": "5. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "heart-failure:9f7b8859",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-failure:b98bb730",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-failure:84478e6e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-failure:54a061d7",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-failure:e3d86ebb",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "heart-failure:c87dc6b7",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/cerebral",
+     "slug": "cerebral",
+     "title": "Cerebral Circulation, CSF and the Blood–Brain Barrier",
+     "part": "Regional",
+     "lectureSource": "Lecture 6 Regional Circulation Proper.pdf",
+     "slides": "2-25; extra diagrams Circulation 3 39-41",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-the-brain-can-t-wait-for-blood",
+       "title": "1. Why the brain can't wait for blood",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-where-does-the-blood-come-from",
+       "title": "2. Where does the blood come from?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-how-does-the-brain-keep-its-blood-flow-steady",
+       "title": "3. How does the brain keep its blood flow steady?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-a-rigid-box-intracranial-pressure-and-perfusion",
+       "title": "4. A rigid box: intracranial pressure and perfusion",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-the-coverings-the-ventricles-and-csf",
+       "title": "5. The coverings, the ventricles and CSF",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-the-blood-brain-barrier",
+       "title": "6. The blood–brain barrier",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-stroke",
+       "title": "7. Stroke",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "8-chapter-essentials",
+       "title": "8. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "cerebral:1df5bfa5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cerebral:8ecffeef",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cerebral:2b1161c9",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cerebral:d0fba9ac",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cerebral:2a5ddb19",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cerebral:1bd227a3",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cerebral:63dcf042",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cerebral:2fa68078",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "cerebral:74b3dbf4",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/coronary",
+     "slug": "coronary",
+     "title": "Coronary Circulation",
+     "part": "Regional",
+     "lectureSource": "Lecture 6 Regional Circulation Proper.pdf",
+     "slides": "26-29; extra diagrams Circulation 3 42-43",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-does-the-heart-need-a-separate-blood-supply",
+       "title": "1. Why does the heart need a separate blood supply?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-trace-coronary-inflow-and-venous-drainage",
+       "title": "2. Trace coronary inflow and venous drainage",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-why-is-left-ventricular-coronary-perfusion-greatest-during-diastole",
+       "title": "3. Why is left ventricular coronary perfusion greatest during diastole?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-how-does-coronary-flow-match-changing-myocardial-work",
+       "title": "4. How does coronary flow match changing myocardial work?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-why-can-tachycardia-cause-ischaemia",
+       "title": "5. Why can tachycardia cause ischaemia?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-coronary-flow-reserve-angina-and-myocardial-infarction",
+       "title": "6. Coronary flow reserve, angina and myocardial infarction",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "7-chapter-essentials",
+       "title": "7. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "coronary:560b661c",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "coronary:ecbfdb23",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "coronary:7ecd1f61",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "coronary:7ccefe7b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "coronary:4e676da0",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "coronary:8c41079c",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/pulmonary",
+     "slug": "pulmonary",
+     "title": "Pulmonary Circulation",
+     "part": "Regional",
+     "lectureSource": "Lecture 6 Regional Circulation Proper.pdf",
+     "slides": "30-32",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-two-circulations-in-one-lung",
+       "title": "1. Two circulations in one lung",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-same-flow-much-lower-pressure",
+       "title": "2. Same flow, much lower pressure",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-why-the-alveoli-stay-dry",
+       "title": "3. Why the alveoli stay dry",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-gravity-posture-and-the-lung-s-blood-reservoir",
+       "title": "4. Gravity, posture and the lung's blood reservoir",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-low-oxygen-constricts-lung-vessels",
+       "title": "5. Low oxygen constricts lung vessels",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "6-chapter-essentials",
+       "title": "6. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "pulmonary:e4f9aecb",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulmonary:e5aefbdd",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulmonary:66e93f2e",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulmonary:65f282cd",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulmonary:a4c10978",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "pulmonary:15f43ecb",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/splanchnic",
+     "slug": "splanchnic",
+     "title": "Splanchnic and Hepatic Circulation",
+     "part": "Regional",
+     "lectureSource": "Lecture 6 Regional Circulation Proper.pdf",
+     "slides": "33-37",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-an-unusual-route-through-two-capillary-beds",
+       "title": "1. An unusual route through two capillary beds",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-the-liver-s-double-blood-supply-and-its-zones",
+       "title": "2. The liver's double blood supply and its zones",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-blood-flow-after-meals-and-in-shock",
+       "title": "3. Blood flow after meals, and in shock",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-why-does-fluid-collect-as-ascites",
+       "title": "4. Why does fluid collect as ascites?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-chapter-essentials",
+       "title": "5. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "splanchnic:6a9c298d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "splanchnic:03f040fe",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "splanchnic:c6dcde23",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "splanchnic:900b6870",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "splanchnic:56584ba9",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "splanchnic:f63fcaff",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/skin",
+     "slug": "skin",
+     "title": "Cutaneous Circulation and the Triple Response",
+     "part": "Regional",
+     "lectureSource": "Lecture 6 Regional Circulation Proper.pdf",
+     "slides": "38-41",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-skin-blood-flow-is-mainly-about-heat-not-nutrition",
+       "title": "1. Skin blood flow is mainly about heat, not nutrition",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-skin-blood-flow-in-shock",
+       "title": "2. Skin blood flow in shock",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-the-triple-response-of-lewis",
+       "title": "3. The triple response of Lewis",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-chapter-essentials",
+       "title": "4. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "skin:8c0e335a",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "skin:71437c3b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "skin:1285769d",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "skin:3c7583e3",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "skin:f701f4f4",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "skin:e21d49bc",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "skin:cc4aa4c4",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    },
+    {
+     "id": "cvs/fetal",
+     "slug": "fetal",
+     "title": "Fetal Circulation and the Transition at Birth",
+     "part": "Regional",
+     "lectureSource": "Lecture 6 Regional Circulation Proper.pdf",
+     "slides": "42-45",
+     "hasDeepDive": false,
+     "status": "published",
+     "sections": [
+      {
+       "id": "1-why-does-the-fetus-need-shortcuts",
+       "title": "1. Why does the fetus need shortcuts?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "2-trace-the-fetal-circuit",
+       "title": "2. Trace the fetal circuit",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "3-fetal-haemoglobin-grabbing-oxygen-from-the-mother",
+       "title": "3. Fetal haemoglobin: grabbing oxygen from the mother",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "4-what-closes-after-delivery",
+       "title": "4. What closes after delivery?",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "5-chapter-essentials",
+       "title": "5. Chapter Essentials",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "fetal:e3906c2c",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "fetal:6dbfe2c5",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "fetal:ae4ac64b",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "fetal:5130a9e9",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "fetal:8d978920",
+       "depth": "core",
+       "concepts": []
+      },
+      {
+       "id": "fetal:2a018911",
+       "depth": "core",
+       "concepts": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "respiratory",
+   "name": "Respiratory Physiology",
+   "lectures": [
+    {
+     "slug": "respiration",
+     "file": "Respiration.pdf",
+     "chapters": [
+      "resp-mechanics",
+      "resp-volumes",
+      "resp-compliance",
+      "resp-airways",
+      "resp-ventilation",
+      "pulmonary",
+      "resp-diffusion",
+      "resp-vq",
+      "resp-oxygen-transport",
+      "resp-curve-shifts",
+      "resp-co2-transport",
+      "resp-neural-control",
+      "resp-chemical-control",
+      "resp-hypoxia",
+      "resp-altitude",
+      "resp-acid-base",
+      "resp-environments"
+     ]
+    }
+   ],
+   "chapters": [
+    {
+     "id": "respiratory/resp-mechanics",
+     "slug": "resp-mechanics",
+     "title": "How We Breathe: Pressures and the Respiratory Pump",
+     "part": "Mechanics",
+     "lectureSource": "Respiration.pdf",
+     "slides": "2–4, 7–9, 11",
+     "hasDeepDive": true,
+     "status": "draft",
+     "sections": [
+      {
+       "id": "start-here-what-breathing-really-is",
+       "title": "Start here: what breathing really is",
+       "concepts": [
+        "resp.basics.respiration",
+        "resp.mechanics.pressure-gradient"
+       ],
+       "depth": "core"
+      },
+      {
+       "id": "the-parts-of-the-respiratory-pump",
+       "title": "The parts of the respiratory pump",
+       "concepts": [
+        "resp.mechanics.respiratory-muscles"
+       ],
+       "depth": "core"
+      },
+      {
+       "id": "the-one-rule-air-flows-down-a-pressure-gradient",
+       "title": "The one rule: air flows down a pressure gradient",
+       "concepts": [
+        "resp.mechanics.boyles-law",
+        "resp.mechanics.pressure-gradient"
+       ],
+       "depth": "core"
+      },
+      {
+       "id": "four-pressures-defined-once",
+       "title": "Four pressures, defined once",
+       "concepts": [
+        "resp.mechanics.alveolar-pressure",
+        "resp.mechanics.intrapleural-pressure",
+        "resp.mechanics.transpulmonary-pressure"
+       ],
+       "depth": "core"
+      },
+      {
+       "id": "why-the-lung-stays-open-two-springs-and-a-seal",
+       "title": "Why the lung stays open: two springs and a seal",
+       "concepts": [
+        "resp.mechanics.opposing-recoil",
+        "resp.mechanics.intrapleural-pressure",
+        "resp.mechanics.frc"
+       ],
+       "depth": "core"
+      },
+      {
+       "id": "inspiration-step-by-step",
+       "title": "Inspiration, step by step",
+       "concepts": [
+        "resp.mechanics.inspiration",
+        "resp.mechanics.intrapleural-pressure",
+        "resp.mechanics.transpulmonary-pressure",
+        "resp.mechanics.alveolar-pressure"
+       ],
+       "depth": "core"
+      },
+      {
+       "id": "expiration-usually-passive",
+       "title": "Expiration: usually passive",
+       "concepts": [
+        "resp.mechanics.expiration"
+       ],
+       "depth": "core"
+      },
+      {
+       "id": "measuring-the-pressures-intraoesophageal-pressure",
+       "title": "Measuring the pressures: intraoesophageal pressure",
+       "depth": "deep",
+       "concepts": [
+        "resp.mechanics.intraoesophageal-pressure",
+        "resp.mechanics.regional-pleural-pressure"
+       ]
+      },
+      {
+       "id": "breathing-as-a-pump-for-the-heart",
+       "title": "Breathing as a pump for the heart",
+       "depth": "deep",
+       "concepts": [
+        "resp.mechanics.thoracic-pump"
+       ]
+      },
+      {
+       "id": "understanding-check",
+       "title": "Understanding Check",
+       "concepts": [],
+       "depth": "core"
+      },
+      {
+       "id": "lock-it-in",
+       "title": "Lock It In",
+       "concepts": [],
+       "depth": "core"
+      }
+     ],
+     "questions": [
+      {
+       "id": "resp-mechanics:e2fcab0a",
+       "depth": "core",
+       "concepts": [
+        "resp.mechanics.alveolar-pressure",
+        "resp.mechanics.intrapleural-pressure"
+       ]
+      },
+      {
+       "id": "resp-mechanics:85240598",
+       "depth": "core",
+       "concepts": [
+        "resp.mechanics.opposing-recoil"
+       ]
+      },
+      {
+       "id": "resp-mechanics:003c10e5",
+       "depth": "core",
+       "concepts": [
+        "resp.mechanics.pneumothorax",
+        "resp.mechanics.opposing-recoil"
+       ]
+      },
+      {
+       "id": "resp-mechanics:f1061642",
+       "depth": "core",
+       "concepts": [
+        "resp.mechanics.expiration"
+       ]
+      },
+      {
+       "id": "resp-mechanics:79c16bcd",
+       "depth": "core",
+       "concepts": [
+        "resp.mechanics.alveolar-pressure"
+       ]
+      },
+      {
+       "id": "resp-mechanics:f007d0b6",
+       "depth": "core",
+       "concepts": [
+        "resp.mechanics.respiratory-muscles"
+       ]
+      },
+      {
+       "id": "resp-mechanics:10add4bf",
+       "depth": "deep",
+       "concepts": [
+        "resp.mechanics.thoracic-pump"
+       ]
+      },
+      {
+       "id": "resp-mechanics:4242298f",
+       "depth": "deep",
+       "concepts": [
+        "resp.mechanics.regional-pleural-pressure"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "resp.basics.respiration",
+   "title": "External and internal respiration",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "2"
+    },
+    "syllabus": [
+     "4.1"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#start-here-what-breathing-really-is"
+   ],
+   "buildsOn": [],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.pressure-gradient",
+   "title": "Airflow follows a pressure gradient",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "4, 7"
+    },
+    "syllabus": [
+     "4.1 The need to change alveolar pressure"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#the-one-rule-air-flows-down-a-pressure-gradient"
+   ],
+   "buildsOn": [
+    "resp.mechanics.boyles-law"
+   ],
+   "related": [],
+   "crossSubject": [
+    "physiology/cvs/hemodynamics#2-what-actually-determines-flow"
+   ],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.boyles-law",
+   "title": "Boyle's law in breathing",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "4"
+    },
+    "syllabus": [
+     "4.1 The need to change alveolar pressure"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#the-one-rule-air-flows-down-a-pressure-gradient"
+   ],
+   "buildsOn": [],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.respiratory-muscles",
+   "title": "Muscles of inspiration and expiration",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "3, 8, 9"
+    },
+    "syllabus": [
+     "4.1 Basic structures involved",
+     "4.1 The muscular forces involved in inspiration"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#the-parts-of-the-respiratory-pump"
+   ],
+   "buildsOn": [],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.alveolar-pressure",
+   "title": "Alveolar pressure",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "7, 9"
+    },
+    "syllabus": [
+     "4.1 Alveolar pressure during respiration"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#four-pressures-defined-once"
+   ],
+   "buildsOn": [
+    "resp.mechanics.pressure-gradient"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.intrapleural-pressure",
+   "title": "Intrapleural pressure",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "8, 11"
+    },
+    "syllabus": [
+     "4.1 Intrapleural and intra oesophageal pressure at the beginning of inspiration"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#four-pressures-defined-once",
+    "resp-mechanics#why-the-lung-stays-open-two-springs-and-a-seal"
+   ],
+   "buildsOn": [
+    "resp.mechanics.opposing-recoil"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.transpulmonary-pressure",
+   "title": "Transpulmonary pressure",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "8, 11"
+    },
+    "syllabus": [
+     "4.1 Concept of opposing recoil from lungs and chest wall"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#four-pressures-defined-once"
+   ],
+   "buildsOn": [
+    "resp.mechanics.alveolar-pressure",
+    "resp.mechanics.intrapleural-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.opposing-recoil",
+   "title": "Opposing recoil of lung and chest wall",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "11"
+    },
+    "syllabus": [
+     "4.1 Concept of opposing recoil from lungs and chest wall"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#why-the-lung-stays-open-two-springs-and-a-seal"
+   ],
+   "buildsOn": [],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.frc",
+   "title": "Functional residual capacity as the resting position",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "14"
+    },
+    "syllabus": [
+     "4.1 Expiration and significance of functional residual capacity (FRC)"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#why-the-lung-stays-open-two-springs-and-a-seal"
+   ],
+   "buildsOn": [
+    "resp.mechanics.opposing-recoil"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.pneumothorax",
+   "title": "Pneumothorax",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "120"
+    },
+    "syllabus": [
+     "4.1 Concept of opposing recoil from lungs and chest wall"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#why-the-lung-stays-open-two-springs-and-a-seal"
+   ],
+   "buildsOn": [
+    "resp.mechanics.transpulmonary-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.inspiration",
+   "title": "The sequence of inspiration",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "7, 8"
+    },
+    "syllabus": [
+     "4.1 A single breath"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#inspiration-step-by-step"
+   ],
+   "buildsOn": [
+    "resp.mechanics.transpulmonary-pressure",
+    "resp.mechanics.alveolar-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.expiration",
+   "title": "Passive and forced expiration",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "9, 83"
+    },
+    "syllabus": [
+     "4.1 Why expiration is generally passive"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#expiration-usually-passive"
+   ],
+   "buildsOn": [
+    "resp.mechanics.opposing-recoil"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.intraoesophageal-pressure",
+   "title": "Intraoesophageal pressure as a measure of intrapleural pressure",
+   "depth": "deep",
+   "sources": {
+    "lecture": null,
+    "syllabus": [
+     "4.1 Intrapleural and intra oesophageal pressure at the beginning of inspiration",
+     "4.1 Intraoesophageal pressure during respiration"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#measuring-the-pressures-intraoesophageal-pressure"
+   ],
+   "buildsOn": [
+    "resp.mechanics.intrapleural-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "West Respiratory Physiology 10e ch. 7",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.regional-pleural-pressure",
+   "title": "Regional differences in intrapleural pressure",
+   "depth": "deep",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "32"
+    },
+    "syllabus": [
+     "4.5 The explanation of the gradients of ventilation and perfusion"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#measuring-the-pressures-intraoesophageal-pressure"
+   ],
+   "buildsOn": [
+    "resp.mechanics.intrapleural-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "West Respiratory Physiology 10e ch. 7"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.thoracic-pump",
+   "title": "The respiratory (thoracic) pump and venous return",
+   "depth": "deep",
+   "sources": {
+    "lecture": null,
+    "syllabus": []
+   },
+   "taughtIn": [
+    "resp-mechanics#breathing-as-a-pump-for-the-heart"
+   ],
+   "buildsOn": [
+    "resp.mechanics.intrapleural-pressure"
+   ],
+   "related": [],
+   "crossSubject": [
+    "physiology/cvs/venous-return#5-how-does-breathing-help-venous-return"
+   ],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Guyton and Hall 14e ch. 20"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  }
+ ]
+}

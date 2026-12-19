@@ -1072,3 +1072,87 @@ details.mcq-answer.is-after-answer[open]>p:first-of-type{margin-top:4px}
 .lt-topics summary{cursor:pointer;font-weight:750;color:var(--blue)}
 .lt-topics .lt-chapters{margin-top:9px}
 @media(max-width:940px){.mobile-sections{display:none}}
+
+/* ===== Learning modes (Core Breakdown / Deep Dive) ===== */
+.depth-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 18px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--sheet2)}
+.depth-switch button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:52px;padding:9px 14px;border:0;border-radius:12px;background:transparent;color:var(--muted);text-align:left;cursor:pointer;font:inherit}
+.depth-switch button strong{font:800 14px/1.25 'Plus Jakarta Sans',sans-serif;color:inherit}
+.depth-switch button small{font-size:12px;line-height:1.35}
+.depth-switch button[aria-pressed="true"]{background:var(--sheet);color:var(--navy);box-shadow:0 3px 12px rgba(16,60,130,.10)}
+.depth-switch button[data-depth-set="deep"][aria-pressed="true"]{box-shadow:0 3px 12px rgba(16,60,130,.10),inset 0 -3px 0 var(--gold)}
+html[data-depth="core"] .depth-deep:not(.explorable),html[data-depth="deep"] .depth-core{display:none!important}
+html[data-depth="core"] .toc a.depth-deep{display:none}
+.deep-block{margin:1.6em 0;padding:16px 18px 6px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-left:4px solid var(--gold);border-radius:0 16px 16px 0;background:color-mix(in srgb,var(--gold) 6%,var(--sheet))}
+.deep-title{margin:0 0 8px!important;font:800 16px/1.35 'Plus Jakarta Sans',sans-serif;color:var(--navy2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.explore-toggle{display:none;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:transparent;color:var(--navy);font:inherit;text-align:left;cursor:pointer;align-items:center;gap:10px}
+.explore-kicker{flex:none;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--num)}
+.explore-title{font-weight:700}
+.explore-toggle::after{content:'+';margin-left:auto;font-size:20px;line-height:1;color:var(--num)}
+html[data-depth="core"] .explorable{padding:4px;border-style:dashed}
+html[data-depth="core"] .explorable .explore-toggle{display:flex}
+html[data-depth="core"] .explorable:not(.is-open) .deep-body{display:none}
+html[data-depth="core"] .explorable.is-open .explore-toggle::after{content:'−'}
+html[data-depth="core"] .explorable.is-open .deep-body{padding:4px 14px 6px}
+html[data-depth="core"] .explorable .deep-title{display:none}
+.syllabus-tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:30px;background:var(--sheet2);border:1px solid var(--line);color:var(--blue);font:800 12px/1.5 'DM Sans',sans-serif;letter-spacing:.03em;vertical-align:middle}
+.syllabus-line{font-size:13px!important;color:var(--muted);margin-top:-4px!important}
+.article-text h2[data-depth="deep"]::after{content:'Deep Dive';display:inline-block;margin-left:10px;padding:2px 9px;border-radius:30px;background:color-mix(in srgb,var(--gold) 18%,var(--sheet));color:var(--navy);font:800 12px/1.5 'DM Sans',sans-serif;letter-spacing:.04em;vertical-align:middle}
+/* Teaching components */
+.article-text .tc{margin:1.5em 0;padding:15px 18px 4px;border-radius:16px;border:1px solid var(--line);background:var(--sheet2)}
+.article-text .tc-label{margin:0 0 6px!important;font:800 12px/1.4 'DM Sans',sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.article-text .tc-big-picture{background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 9%,var(--sheet)),var(--sheet));border-color:color-mix(in srgb,var(--blue) 25%,var(--line))}
+.article-text .tc-concept-builder ol{counter-reset:none}
+.article-text .tc-clinical{border-left:4px solid var(--w-bad);border-radius:0 16px 16px 0}.article-text .tc-clinical .tc-label{color:var(--w-bad)}
+.article-text .tc-connect{border-left:4px solid var(--w-ok);border-radius:0 16px 16px 0}.article-text .tc-connect .tc-label{color:var(--w-ok)}
+.article-text .tc-think .tc-label{color:var(--num)}
+.article-text .tc-dont-confuse{border-left:4px solid var(--gold);border-radius:0 16px 16px 0}
+.article-text .tc-lecture-note{background:transparent;border-style:dashed;font-size:.94em}.article-text .tc-lecture-note .tc-label{color:var(--muted)}
+.article-text .tc-lock-it-in{background:color-mix(in srgb,var(--w-ok) 7%,var(--sheet))}
+/* Automatic section numbers (new subjects) */
+.auto-number{counter-reset:sec}
+.auto-number h2:not(.deep-title){counter-increment:sec}
+.auto-number h2:not(.deep-title)::before{content:counter(sec) '. ';color:var(--num)}
+html[data-depth="core"] .auto-number h2[data-depth="deep"]{counter-increment:none}
+/* Recall first: options hidden until the student has tried */
+.recall-reveal{display:inline-flex;align-items:center;min-height:40px;margin:10px 0 4px;padding:8px 14px;border:1px dashed var(--blue);border-radius:12px;background:var(--sheet);color:var(--blue);font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.recall-hint{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+[data-recall].recall-hidden .mcq-options{display:none!important}
+/* Subject overview and planned chapters */
+.subject-overview{margin:6px 0 30px;padding:24px 26px;border:1px solid var(--line);border-radius:22px;background:var(--sheet);box-shadow:var(--sh)}
+.subject-overview h2{font:800 21px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;margin:0 0 6px}
+.so-lead{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:70ch}
+.so-chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.so-step{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--so-bg);color:#182843}
+.so-step:not(:last-child)::after{content:'→';position:absolute;right:-11px;top:16px;font-weight:800;color:var(--muted);z-index:1}
+.so-num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--so-color);color:#fff;font-weight:800;font-size:13px}
+.so-step h3{margin:0;font:800 15px/1.3 'Plus Jakarta Sans',sans-serif}.so-step h3 small{display:block;font:700 12px 'DM Sans',sans-serif;color:var(--so-color)}
+.so-step p{margin:0;font-size:13px;line-height:1.55;color:#33435e}
+[data-theme="dark"] .so-step{background:color-mix(in srgb,var(--so-color) 16%,var(--sheet));color:var(--text)}[data-theme="dark"] .so-step p{color:var(--muted)}
+.topic-planned{opacity:.72;box-shadow:none;border-style:dashed;cursor:default}.topic-planned:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.topic-icon-muted{background:var(--sheet2);color:var(--muted)}
+.lecture-row-planned{opacity:.62}
+@media(max-width:940px){.so-chain{grid-template-columns:1fr 1fr}.so-step::after{display:none}}
+@media(max-width:560px){.so-chain{grid-template-columns:1fr}.subject-overview{padding:18px 16px}.depth-switch button{padding:8px 10px}.depth-switch button small{display:none}}
+/* Respiratory: breathing-cycle widget */
+.tw-svg .br-wall{fill:none;stroke:var(--muted);stroke-width:5;transition:all .35s}
+.tw-svg .br-pleura{fill:color-mix(in srgb,var(--w-lv) 5%,var(--sheet));stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;transition:all .35s}
+.tw-svg .br-pleura.is-air{fill:color-mix(in srgb,var(--w-bad) 10%,var(--sheet));stroke:var(--w-bad)}
+.tw-svg .br-lung{fill:color-mix(in srgb,#e0708a 34%,var(--sheet));stroke:#c2546e;stroke-width:2;transition:all .35s}
+.tw-svg .br-airway{fill:var(--sheet);stroke:var(--muted);stroke-width:2}
+.tw-svg .br-bronchus{fill:none;stroke:var(--muted);stroke-width:4;stroke-linecap:round}
+.tw-svg .br-diaphragm{fill:none;stroke:var(--navy);stroke-width:5;stroke-linecap:round;transition:all .35s}.tw-svg .br-diaphragm.is-on{stroke:var(--w-la)}
+.tw-svg .br-flow{fill:none;stroke:var(--w-vol);stroke-width:5;stroke-linecap:round}.tw-svg .br-head{fill:var(--w-vol)}.tw-svg .br-flow-text{fill:var(--w-vol)}
+.tw-svg .br-warn{fill:var(--w-bad)}
+.tw-svg .br-zero{stroke:var(--text);stroke-width:1.5}
+.tw-svg .br-bar{transition:all .35s}.tw-svg .br-atm{fill:var(--muted)}.tw-svg .br-alv{fill:var(--w-vol)}.tw-svg .br-ip{fill:var(--w-lv)}.tw-svg .br-tp{fill:var(--w-la)}
+.br-nav{display:flex;gap:8px}.br-pneumo{margin-left:auto}
+.br-pneumo[aria-pressed="true"]{background:var(--w-bad)!important;color:#fff!important}
+@media(max-width:560px){.br-pneumo{margin-left:0;width:100%}}
+.depth-switch-compact{grid-template-columns:1fr 1fr;margin:0 0 14px;padding:4px;border-radius:13px}
+.depth-switch-compact button{min-height:44px;padding:6px 8px;align-items:center;text-align:center}
+.depth-switch-compact button strong{font-size:12.5px}
+.depth-switch-compact button small{display:none}
+.br-stage{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start}
+.br-panel{flex:1 1 260px;min-width:0}
+html[data-depth="core"] .explorable .explore-toggle{position:relative;flex-direction:column;align-items:flex-start;gap:2px;padding-right:40px}
+.explore-toggle::after{position:absolute;right:14px;top:50%;transform:translateY(-50%)}

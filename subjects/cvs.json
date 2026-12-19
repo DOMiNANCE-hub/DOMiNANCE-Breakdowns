@@ -1,0 +1,285 @@
+{
+  "id": "cvs",
+  "route": "cvs",
+  "order": 1,
+  "name": "Cardiovascular Physiology",
+  "short": "CVS",
+  "crumb": "Cardiovascular System",
+  "symbol": "♥",
+  "status": "published",
+  "blurb": "Heart mechanics, blood flow, pressure, regulation and regional circulation.",
+  "heroTitle": "Cardiovascular Physiology,<br>Made Understandable.",
+  "chapterSource": "CVS_TOPIC_MAP.csv",
+  "chapterDir": ".",
+  "groups": [
+    {
+      "id": "Heart",
+      "label": "The heart",
+      "description": "The heart and its electrical activity",
+      "background": "#e9efff",
+      "color": "#315fdf",
+      "icon": "♥"
+    },
+    {
+      "id": "Vessels",
+      "label": "Blood vessels",
+      "description": "Blood flow, pressure and exchange",
+      "background": "#e3f9ef",
+      "color": "#14896c",
+      "icon": "≋"
+    },
+    {
+      "id": "Control",
+      "label": "Cardiovascular control",
+      "description": "Regulation and cardiovascular responses",
+      "background": "#fff0d5",
+      "color": "#a66e16",
+      "icon": "◎"
+    },
+    {
+      "id": "Regional",
+      "label": "Regional circulation",
+      "description": "Special circulatory beds",
+      "background": "#f0eaff",
+      "color": "#835ac1",
+      "icon": "✧"
+    }
+  ],
+  "lectures": [
+    {
+      "slug": "circulation-1",
+      "index": "01",
+      "name": "The Heart and Circulation",
+      "file": "CIRCULATION 1(4).pdf",
+      "pages": 100,
+      "tone": "blue",
+      "overview": "Heart mechanics, pulses, cardiac output, blood flow, blood pressure and capillary exchange.",
+      "modules": [
+        [
+          "cv-introduction",
+          "1–6",
+          "The heart and the circulatory system"
+        ],
+        [
+          "cardiac-conduction",
+          "7–10",
+          "Specialized conducting tissue and impulse propagation"
+        ],
+        [
+          "cardiac-cycle",
+          "11–21",
+          "Ventricular filling, contraction, ejection and relaxation"
+        ],
+        [
+          "pulses",
+          "22–26",
+          "Arterial pulse and jugular venous pressure"
+        ],
+        [
+          "heart-sounds",
+          "18–19, 27–34",
+          "Heart sounds, valve lesions and murmurs"
+        ],
+        [
+          "cardiac-output",
+          "35–51",
+          "Cardiac output, preload, afterload and Frank–Starling law"
+        ],
+        [
+          "co-measurement",
+          "52–54, 62",
+          "Fick principle, cardiac work and selected flow measurements"
+        ],
+        [
+          "hemodynamics",
+          "55–74",
+          "Flow dynamics, vessel properties and resistance"
+        ],
+        [
+          "venous-return",
+          "59, 73–75, 97–98",
+          "Venous compliance, blood distribution and venous return"
+        ],
+        [
+          "blood-pressure",
+          "76–83",
+          "Arterial pressure, measurement and pulse pressure"
+        ],
+        [
+          "microcirculation",
+          "58, 84–89",
+          "Capillary structure, Starling forces and tissue exchange"
+        ],
+        [
+          "edema",
+          "89–93",
+          "Mechanisms responsible for oedema"
+        ],
+        [
+          "lymphatics",
+          "60, 94–95",
+          "Lymph drainage and lymphoedema"
+        ]
+      ],
+      "supplements": [
+        "cardiac-muscle"
+      ]
+    },
+    {
+      "slug": "circulation-2",
+      "index": "02",
+      "name": "Regulation of the Cardiovascular System",
+      "file": "CIRCULATION 2 REGULATION OF THE CVS(2).pdf",
+      "pages": 37,
+      "tone": "teal",
+      "overview": "Local autoregulation, nervous and humoral control, baroreceptors and cardiovascular reflexes.",
+      "modules": [
+        [
+          "local-regulation",
+          "1–11",
+          "Metabolic and myogenic autoregulation, hyperaemia and Laplace law"
+        ],
+        [
+          "neural-humoral",
+          "12–21, 28–30",
+          "Sympathetic tone, circulating mediators and central control"
+        ],
+        [
+          "reflexes",
+          "18–36",
+          "Baroreceptor, atrial receptor and Cushing responses"
+        ]
+      ]
+    },
+    {
+      "slug": "circulation-3",
+      "index": "03",
+      "name": "Homeostasis of the Cardiovascular System",
+      "file": "CIRCULATION 3 Homeostasis in CVS.pdf",
+      "pages": 43,
+      "tone": "amber",
+      "overview": "Gravity, postural compensation, shock, syncope and heart failure; followed by reference images.",
+      "modules": [
+        [
+          "gravity",
+          "2–11",
+          "Gravity, standing, orthostatic hypotension and acceleration"
+        ],
+        [
+          "shock",
+          "12–30",
+          "Types of shock, compensatory responses and syncope"
+        ],
+        [
+          "heart-failure",
+          "31–33",
+          "Forward and backward consequences of heart failure"
+        ],
+        [
+          "ecg",
+          "35–38",
+          "ECG reference illustrations; explained fully in Lecture 7"
+        ],
+        [
+          "cerebral",
+          "39–41",
+          "CSF reference illustrations; developed in Lecture 6"
+        ],
+        [
+          "coronary",
+          "42–43",
+          "Coronary reference illustrations; developed in Lecture 6"
+        ]
+      ]
+    },
+    {
+      "slug": "lecture-5",
+      "index": "05",
+      "name": "Homeostasis in CVS (Lecture 5)",
+      "file": "Lecture 5 Homeostasis in CVS.pdf",
+      "pages": 35,
+      "tone": "amber",
+      "duplicateOf": "circulation-3",
+      "overview": "This is substantially the same Homeostasis material as Circulation 3. Use the same three explanations without rereading duplicates.",
+      "modules": [
+        [
+          "gravity",
+          "2–11",
+          "Gravity and postural cardiovascular responses"
+        ],
+        [
+          "shock",
+          "12–30",
+          "Shock, compensatory mechanisms and syncope"
+        ],
+        [
+          "heart-failure",
+          "31–33",
+          "Heart failure physiology"
+        ]
+      ]
+    },
+    {
+      "slug": "lecture-6",
+      "index": "06",
+      "name": "Regional Circulation",
+      "file": "Lecture 6 Regional Circulation Proper.pdf",
+      "pages": 48,
+      "tone": "violet",
+      "overview": "How circulation adapts in the brain, coronary vessels, lungs, gut, skin and fetus.",
+      "modules": [
+        [
+          "cerebral",
+          "2–25",
+          "Brain blood supply, cerebrospinal fluid, BBB, intracranial pressure and stroke"
+        ],
+        [
+          "coronary",
+          "26–29",
+          "Coronary perfusion, blood-flow regulation and ischaemia"
+        ],
+        [
+          "pulmonary",
+          "30–32",
+          "Low-pressure pulmonary circulation and hypoxic vasoconstriction"
+        ],
+        [
+          "splanchnic",
+          "33–37",
+          "Splanchnic, portal and hepatic circulation; ascites"
+        ],
+        [
+          "skin",
+          "38–41",
+          "Cutaneous circulation, temperature regulation and triple response"
+        ],
+        [
+          "fetal",
+          "42–45",
+          "Fetal shunts and changes after birth"
+        ],
+        [
+          "lymphatics",
+          "47–48",
+          "Additional lymphatic anatomy and drainage illustrations"
+        ]
+      ]
+    },
+    {
+      "slug": "lecture-7",
+      "index": "07",
+      "name": "Cardiac Rhythms and the Electrocardiogram",
+      "file": "Lecture 7 ECG 2.pdf",
+      "pages": 14,
+      "tone": "rose",
+      "overview": "ECG leads, the meaning of waves and intervals, standard calibration and heart-rate calculation.",
+      "modules": [
+        [
+          "ecg",
+          "1–14",
+          "12-lead ECG, P/QRS/T waves, PR and QT intervals, ST segment and rate"
+        ]
+      ]
+    }
+  ]
+}

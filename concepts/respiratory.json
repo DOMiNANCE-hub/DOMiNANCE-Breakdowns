@@ -1,0 +1,462 @@
+{
+ "subject": "respiratory",
+ "about": "Stable concept identifiers for Respiratory Physiology. Never change an id once published; add new ids instead.",
+ "concepts": [
+  {
+   "id": "resp.basics.respiration",
+   "title": "External and internal respiration",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "2"
+    },
+    "syllabus": [
+     "4.1"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#start-here-what-breathing-really-is"
+   ],
+   "buildsOn": [],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.pressure-gradient",
+   "title": "Airflow follows a pressure gradient",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "4, 7"
+    },
+    "syllabus": [
+     "4.1 The need to change alveolar pressure"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#the-one-rule-air-flows-down-a-pressure-gradient"
+   ],
+   "buildsOn": [
+    "resp.mechanics.boyles-law"
+   ],
+   "related": [],
+   "crossSubject": [
+    "physiology/cvs/hemodynamics#2-what-actually-determines-flow"
+   ],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.boyles-law",
+   "title": "Boyle's law in breathing",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "4"
+    },
+    "syllabus": [
+     "4.1 The need to change alveolar pressure"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#the-one-rule-air-flows-down-a-pressure-gradient"
+   ],
+   "buildsOn": [],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.respiratory-muscles",
+   "title": "Muscles of inspiration and expiration",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "3, 8, 9"
+    },
+    "syllabus": [
+     "4.1 Basic structures involved",
+     "4.1 The muscular forces involved in inspiration"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#the-parts-of-the-respiratory-pump"
+   ],
+   "buildsOn": [],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.alveolar-pressure",
+   "title": "Alveolar pressure",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "7, 9"
+    },
+    "syllabus": [
+     "4.1 Alveolar pressure during respiration"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#four-pressures-defined-once"
+   ],
+   "buildsOn": [
+    "resp.mechanics.pressure-gradient"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.intrapleural-pressure",
+   "title": "Intrapleural pressure",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "8, 11"
+    },
+    "syllabus": [
+     "4.1 Intrapleural and intra oesophageal pressure at the beginning of inspiration"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#four-pressures-defined-once",
+    "resp-mechanics#why-the-lung-stays-open-two-springs-and-a-seal"
+   ],
+   "buildsOn": [
+    "resp.mechanics.opposing-recoil"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.transpulmonary-pressure",
+   "title": "Transpulmonary pressure",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "8, 11"
+    },
+    "syllabus": [
+     "4.1 Concept of opposing recoil from lungs and chest wall"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#four-pressures-defined-once"
+   ],
+   "buildsOn": [
+    "resp.mechanics.alveolar-pressure",
+    "resp.mechanics.intrapleural-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.opposing-recoil",
+   "title": "Opposing recoil of lung and chest wall",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "11"
+    },
+    "syllabus": [
+     "4.1 Concept of opposing recoil from lungs and chest wall"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#why-the-lung-stays-open-two-springs-and-a-seal"
+   ],
+   "buildsOn": [],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.frc",
+   "title": "Functional residual capacity as the resting position",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "14"
+    },
+    "syllabus": [
+     "4.1 Expiration and significance of functional residual capacity (FRC)"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#why-the-lung-stays-open-two-springs-and-a-seal"
+   ],
+   "buildsOn": [
+    "resp.mechanics.opposing-recoil"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.pneumothorax",
+   "title": "Pneumothorax",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "120"
+    },
+    "syllabus": [
+     "4.1 Concept of opposing recoil from lungs and chest wall"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#why-the-lung-stays-open-two-springs-and-a-seal"
+   ],
+   "buildsOn": [
+    "resp.mechanics.transpulmonary-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.inspiration",
+   "title": "The sequence of inspiration",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "7, 8"
+    },
+    "syllabus": [
+     "4.1 A single breath"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#inspiration-step-by-step"
+   ],
+   "buildsOn": [
+    "resp.mechanics.transpulmonary-pressure",
+    "resp.mechanics.alveolar-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.expiration",
+   "title": "Passive and forced expiration",
+   "depth": "core",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "9, 83"
+    },
+    "syllabus": [
+     "4.1 Why expiration is generally passive"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#expiration-usually-passive"
+   ],
+   "buildsOn": [
+    "resp.mechanics.opposing-recoil"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Ganong 26e ch. 34",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.intraoesophageal-pressure",
+   "title": "Intraoesophageal pressure as a measure of intrapleural pressure",
+   "depth": "deep",
+   "sources": {
+    "lecture": null,
+    "syllabus": [
+     "4.1 Intrapleural and intra oesophageal pressure at the beginning of inspiration",
+     "4.1 Intraoesophageal pressure during respiration"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#measuring-the-pressures-intraoesophageal-pressure"
+   ],
+   "buildsOn": [
+    "resp.mechanics.intrapleural-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "West Respiratory Physiology 10e ch. 7",
+     "Guyton and Hall 14e ch. 38"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.regional-pleural-pressure",
+   "title": "Regional differences in intrapleural pressure",
+   "depth": "deep",
+   "sources": {
+    "lecture": {
+     "file": "Respiration.pdf",
+     "slides": "32"
+    },
+    "syllabus": [
+     "4.5 The explanation of the gradients of ventilation and perfusion"
+    ]
+   },
+   "taughtIn": [
+    "resp-mechanics#measuring-the-pressures-intraoesophageal-pressure"
+   ],
+   "buildsOn": [
+    "resp.mechanics.intrapleural-pressure"
+   ],
+   "related": [],
+   "crossSubject": [],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "West Respiratory Physiology 10e ch. 7"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  },
+  {
+   "id": "resp.mechanics.thoracic-pump",
+   "title": "The respiratory (thoracic) pump and venous return",
+   "depth": "deep",
+   "sources": {
+    "lecture": null,
+    "syllabus": []
+   },
+   "taughtIn": [
+    "resp-mechanics#breathing-as-a-pump-for-the-heart"
+   ],
+   "buildsOn": [
+    "resp.mechanics.intrapleural-pressure"
+   ],
+   "related": [],
+   "crossSubject": [
+    "physiology/cvs/venous-return#5-how-does-breathing-help-venous-return"
+   ],
+   "verification": {
+    "status": "draft-reviewed",
+    "references": [
+     "Guyton and Hall 14e ch. 20"
+    ],
+    "reviewedOn": "2026-12-19",
+    "reviewer": "Claude (pending owner approval)"
+   }
+  }
+ ]
+}
