@@ -365,6 +365,24 @@
       details.open = true;
     }));
     options.after(feedback);
+    // Recall first: for questions marked data-recall, the student answers in their head before the options appear.
+    if (question.hasAttribute('data-recall')) {
+      question.classList.add('recall-hidden');
+      const reveal = document.createElement('button');
+      reveal.type = 'button';
+      reveal.className = 'recall-reveal';
+      reveal.textContent = 'I have my answer: show the options';
+      const hint = document.createElement('span');
+      hint.className = 'recall-hint';
+      hint.textContent = 'Try to answer from memory first.';
+      reveal.addEventListener('click', () => {
+        question.classList.remove('recall-hidden');
+        hint.remove();
+        reveal.remove();
+        buttons[0]?.focus();
+      });
+      options.before(hint, reveal);
+    }
   }
 
   const builders = {'chamber-timeline': chamberTimeline, 'diastolic-plot': diastolicPlot, 'valve-stepper': valveStepper,

@@ -60,7 +60,7 @@
   // ---------- reading ----------
   const chapterSlug = () => {
     const path = (location.hash || '').replace(/^#\/?/, '').split('?')[0].split('/');
-    return path[0] === 'physiology' && path[1] === 'cvs' && path[2] && path[2] !== 'lecture' ? path[2] : '';
+    return path[0] === 'physiology' && path[1] && path[2] && path[2] !== 'lecture' ? path[2] : '';
   };
   let viewing = '', deepest = 0, sentDepth = 0;
   function sendDepth() {

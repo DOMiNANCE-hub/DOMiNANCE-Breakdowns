@@ -3,99 +3,16 @@
   const topics = window.DOMINANCE_TOPICS || [];
   const bySlug = new Map(topics.map(t => [t.slug, t]));
   const main = document.getElementById('main');
-  const colors = {
-    Heart: ['#e9efff', '#315fdf', '♥'],
-    Vessels: ['#e3f9ef', '#14896c', '≋'],
-    Control: ['#fff0d5', '#a66e16', '◎'],
-    Regional: ['#f0eaff', '#835ac1', '✧']
-  };
-  const groups = [
-    ['Heart', 'The heart and its electrical activity'],
-    ['Vessels', 'Blood flow, pressure and exchange'],
-    ['Control', 'Regulation and cardiovascular responses'],
-    ['Regional', 'Special circulatory beds']
-  ];
-
-  // The filenames and page references follow the six uploaded lecture documents.
+  // Subjects, their parts (groups) and lecture documents come from subjects/<id>.json via the build.
+  const subjects = window.DOM_SUBJECTS || [];
+  const subjectById = new Map(subjects.map(s => [s.id, s]));
+  const subjectByRoute = new Map(subjects.map(s => [s.route, s]));
+  const subjectOf = t => subjectById.get(t && t.subject) || subjects[0] || {id: 'cvs', route: 'cvs', name: 'Cardiovascular Physiology', short: 'CVS', crumb: 'Cardiovascular System', groups: [], lectures: []};
+  const subjectTopics = s => topics.filter(t => t.subject === s.id);
+  const groupInfo = (s, id) => (s.groups || []).find(g => g.id === id) || {};
+  const subjectUrl = s => '#/physiology/' + s.route;
   // Each lecture links to the SAME canonical topic notes; duplicate PDFs are not duplicated.
-  const lectures = [
-    {
-      slug: 'circulation-1', index: '01', name: 'The Heart and Circulation',
-      file: 'CIRCULATION 1(4).pdf', pages: 100, tone: 'blue',
-      overview: 'Heart mechanics, pulses, cardiac output, blood flow, blood pressure and capillary exchange.',
-      modules: [
-        ['cv-introduction','1–6','The heart and the circulatory system'],
-        ['cardiac-conduction','7–10','Specialized conducting tissue and impulse propagation'],
-        ['cardiac-cycle','11–21','Ventricular filling, contraction, ejection and relaxation'],
-        ['pulses','22–26','Arterial pulse and jugular venous pressure'],
-        ['heart-sounds','18–19, 27–34','Heart sounds, valve lesions and murmurs'],
-        ['cardiac-output','35–51','Cardiac output, preload, afterload and Frank–Starling law'],
-        ['co-measurement','52–54, 62','Fick principle, cardiac work and selected flow measurements'],
-        ['hemodynamics','55–74','Flow dynamics, vessel properties and resistance'],
-        ['venous-return','59, 73–75, 97–98','Venous compliance, blood distribution and venous return'],
-        ['blood-pressure','76–83','Arterial pressure, measurement and pulse pressure'],
-        ['microcirculation','58, 84–89','Capillary structure, Starling forces and tissue exchange'],
-        ['edema','89–93','Mechanisms responsible for oedema'],
-        ['lymphatics','60, 94–95','Lymph drainage and lymphoedema']
-      ],
-      supplements: ['cardiac-muscle']
-    },
-    {
-      slug: 'circulation-2', index: '02', name: 'Regulation of the Cardiovascular System',
-      file: 'CIRCULATION 2 REGULATION OF THE CVS(2).pdf', pages: 37, tone: 'teal',
-      overview: 'Local autoregulation, nervous and humoral control, baroreceptors and cardiovascular reflexes.',
-      modules: [
-        ['local-regulation','1–11','Metabolic and myogenic autoregulation, hyperaemia and Laplace law'],
-        ['neural-humoral','12–21, 28–30','Sympathetic tone, circulating mediators and central control'],
-        ['reflexes','18–36','Baroreceptor, atrial receptor and Cushing responses']
-      ]
-    },
-    {
-      slug: 'circulation-3', index: '03', name: 'Homeostasis of the Cardiovascular System',
-      file: 'CIRCULATION 3 Homeostasis in CVS.pdf', pages: 43, tone: 'amber',
-      overview: 'Gravity, postural compensation, shock, syncope and heart failure; followed by reference images.',
-      modules: [
-        ['gravity','2–11','Gravity, standing, orthostatic hypotension and acceleration'],
-        ['shock','12–30','Types of shock, compensatory responses and syncope'],
-        ['heart-failure','31–33','Forward and backward consequences of heart failure'],
-        ['ecg','35–38','ECG reference illustrations; explained fully in Lecture 7'],
-        ['cerebral','39–41','CSF reference illustrations; developed in Lecture 6'],
-        ['coronary','42–43','Coronary reference illustrations; developed in Lecture 6']
-      ]
-    },
-    {
-      slug: 'lecture-5', index: '05', name: 'Homeostasis in CVS (Lecture 5)',
-      file: 'Lecture 5 Homeostasis in CVS.pdf', pages: 35, tone: 'amber', duplicateOf: 'circulation-3',
-      overview: 'This is substantially the same Homeostasis material as Circulation 3. Use the same three explanations without rereading duplicates.',
-      modules: [
-        ['gravity','2–11','Gravity and postural cardiovascular responses'],
-        ['shock','12–30','Shock, compensatory mechanisms and syncope'],
-        ['heart-failure','31–33','Heart failure physiology']
-      ]
-    },
-    {
-      slug: 'lecture-6', index: '06', name: 'Regional Circulation',
-      file: 'Lecture 6 Regional Circulation Proper.pdf', pages: 48, tone: 'violet',
-      overview: 'How circulation adapts in the brain, coronary vessels, lungs, gut, skin and fetus.',
-      modules: [
-        ['cerebral','2–25','Brain blood supply, cerebrospinal fluid, BBB, intracranial pressure and stroke'],
-        ['coronary','26–29','Coronary perfusion, blood-flow regulation and ischaemia'],
-        ['pulmonary','30–32','Low-pressure pulmonary circulation and hypoxic vasoconstriction'],
-        ['splanchnic','33–37','Splanchnic, portal and hepatic circulation; ascites'],
-        ['skin','38–41','Cutaneous circulation, temperature regulation and triple response'],
-        ['fetal','42–45','Fetal shunts and changes after birth'],
-        ['lymphatics','47–48','Additional lymphatic anatomy and drainage illustrations']
-      ]
-    },
-    {
-      slug: 'lecture-7', index: '07', name: 'Cardiac Rhythms and the Electrocardiogram',
-      file: 'Lecture 7 ECG 2.pdf', pages: 14, tone: 'rose',
-      overview: 'ECG leads, the meaning of waves and intervals, standard calibration and heart-rate calculation.',
-      modules: [
-        ['ecg','1–14','12-lead ECG, P/QRS/T waves, PR and QT intervals, ST segment and rate']
-      ]
-    }
-  ];
+  const lectures = subjects.flatMap(s => (s.lectures || []).map(l => ({...l, subject: s.id})));
   const byLecture = new Map(lectures.map(l => [l.slug, l]));
   // Saved preferences are optional: storage can be blocked (private browsing, in-app browsers) or hold corrupt values.
   const readStore = key => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -140,20 +57,22 @@
   const idle = fn => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(fn);
   let routeToken = 0;
   const markRendered = () => { main.dataset.route = location.hash || '#/'; main.removeAttribute('aria-busy'); };
-  const topicUrl = (slug, from) => '#/physiology/cvs/' + slug + (from ? '?from=' + encodeURIComponent(from) : '');
-  const lectureUrl = slug => '#/physiology/cvs/lecture/' + slug;
+  const topicUrl = (slug, from) => subjectUrl(subjectOf(bySlug.get(slug))) + '/' + slug + (from ? '?from=' + encodeURIComponent(from) : '');
+  const sectionUrl = (slug, sec) => subjectUrl(subjectOf(bySlug.get(slug))) + '/' + slug + (sec ? '?section=' + encodeURIComponent(sec) : '');
+  const lectureUrl = slug => subjectUrl(subjectById.get(byLecture.get(slug)?.subject) || subjects[0]) + '/lecture/' + slug;
   // Lecture tests: a lecture that repeats another one (Lecture 5) uses that lecture's test.
   const testFor = l => { const slug = l && (l.duplicateOf || l.slug); return slug && (bundle.tests || {})[slug] ? {slug, ...(bundle.tests[slug])} : null; };
   const testUrl = slug => lectureUrl(slug) + '/test';
   const testBest = slug => { try { return JSON.parse(localStorage.getItem('dom-test-' + slug) || 'null')?.best ?? null; } catch { return null; } };
   const testCard = (l, lead) => { const t = testFor(l); if (!t) return ''; const best = testBest(t.slug);
     return `<a class="test-card" href="${testUrl(t.slug)}"><span class="test-card-text"><span class="test-card-kicker">${lead}</span><strong>Take the lecture test</strong><span>${t.count} questions on the whole lecture · mark as you go or exam style${best != null ? ` · your best ${best}%` : ''}</span></span><span class="test-card-go" aria-hidden="true">→</span></a>`; };
-  const baseUrl = '#/physiology/cvs';
   const heroSvg = `<svg class="hero-heart" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 103C48 91 20 73 15 50 9 21 43 7 60 34 77 7 111 21 105 50c-5 23-33 41-45 53Z"/><path d="M17 60h22l9-15 12 34 9-21h35"/></svg>`;
   const topIcon = t => {
-    const [bg, color, icon] = colors[t.group] || colors.Heart;
-    return `<span class="topic-icon" style="--ico-bg:${bg};--ico-color:${color}">${icon}</span>`;
+    const g = groupInfo(subjectOf(t), t.group);
+    return `<span class="topic-icon" style="--ico-bg:${g.background || '#e9efff'};--ico-color:${g.color || '#315fdf'}">${g.icon || '•'}</span>`;
   };
+  const plannedCard = c => `<div class="topic-card topic-planned" aria-disabled="true"><div class="card-top"><span class="topic-icon topic-icon-muted">…</span></div><h3>${esc(c.title)}</h3><div class="meta">In preparation</div></div>`;
+  const lungsSvg = `<svg class="hero-heart hero-lungs" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14v38M60 52c-6 4-11 8-14 14M60 52c6 4 11 8 14 14"/><path d="M50 40c-16 2-30 22-32 46-1 12 6 18 16 16 10-2 18-10 20-20 2-14 0-30-4-42Z"/><path d="M70 40c16 2 30 22 32 46 1 12-6 18-16 16-10-2-18-10-20-20-2-14 0-30 4-42Z"/></svg>`;
   const buildTopicCard = t => `<a class="topic-card" href="${topicUrl(t.slug)}" aria-label="Open ${esc(t.title)}"><div class="card-top">${topIcon(t)}<span class="topic-arrow" aria-hidden="true">↗</span></div><h3>${esc(t.title)}</h3><div class="meta">${completed.has(t.slug) ? '<span class="done-tag">✓ Reviewed</span>' : 'Open breakdown'}</div></a>`;
   const getFrom = () => {
     const raw = (location.hash || '').split('?')[1] || '';
@@ -162,22 +81,31 @@
   };
 
   // "Continue where you left off": the last chapter and section read on this device.
-  function resumeCard() {
+  // A short map of the whole subject, shown before the chapter list.
+  function subjectOverview(S) {
+    const o = S.overview;
+    if (!o) return '';
+    return `<section class="subject-overview" aria-labelledby="overview-heading"><h2 id="overview-heading">The whole subject in one chain</h2><p class="so-lead">${esc(o.lead)}</p><ol class="so-chain">${o.steps.map((st, i) => { const g = groupInfo(S, st.group); return `<li class="so-step" style="--so-bg:${g.background || '#eef3ff'};--so-color:${g.color || '#315fdf'}"><span class="so-num" aria-hidden="true">${i + 1}</span><div><h3>${esc(st.title)} <small>${esc(g.label || st.group)}</small></h3><p>${esc(st.text)}</p></div></li>`; }).join('')}</ol></section>`;
+  }
+  function resumeCard(S) {
     let last = null;
     try { last = JSON.parse(readStore('dom-last') || 'null'); } catch { last = null; }
     const t = last && bySlug.get(last.slug);
-    if (!t) return '';
+    if (!t || (S && t.subject !== S.id)) return '';
     const s = t.sections.find(x => x.id === last.id);
     return `<a class="resume-card" href="${topicUrl(t.slug)}${s ? '?section=' + encodeURIComponent(s.id) : ''}"><span class="resume-text"><small>Continue where you left off</small><strong>${esc(t.title)}</strong>${s ? `<span>${esc(s.title)}</span>` : ''}</span><span class="resume-go" aria-hidden="true">Resume →</span></a>`;
   }
   // Lecture PDFs that repeat another one are shown on that lecture's card, not as a card of their own.
   const twins = l => lectures.filter(d => d.duplicateOf === l.slug);
   const docName = f => String(f || '').replace(/\.pdf$/i, '').replace(/\s*\(\d+\)$/, '').trim();
-  function cvsHome() {
-    document.title = 'Cardiovascular Physiology | DOMiNANCE Breakdowns';
-    main.innerHTML = `<section class="hero"><div class="hero-content"><div class="eyebrow">DOMiNANCE BREAKDOWNS · PHYSIOLOGY</div><h1>Cardiovascular Physiology,<br>Made Understandable.</h1><p>Understand your lectures through clear explanations of what happens, why it happens, and how the underlying mechanisms work.</p><span class="hero-chip">6 lecture documents · ${topics.length} breakdowns</span></div><div class="hero-visual"><div class="hero-orbit">${heroSvg}</div></div></section>
-      ${practiceCard()}<div class="library-heading"><div><h2>Find your breakdown</h2><p>Browse by lecture document or choose a specific topic to begin studying.</p></div><div class="library-tabs" role="group" aria-label="Choose browsing method"><button class="library-tab" type="button" data-mode="lectures" aria-pressed="true">By lecture document</button><button class="library-tab" type="button" data-mode="topics" aria-pressed="false">By topic</button></div></div>
-      ${resumeCard()}<label class="search-field" aria-label="Search lecture documents and topics"><span>⌕</span><input id="search" autocomplete="off" placeholder="Search lectures or topics…"/></label><div id="library-list"></div><section class="offline-card" id="offline-card" aria-label="Offline reading"></section>`;
+  function subjectHome(S) {
+    const baseUrl = subjectUrl(S), sTopics = subjectTopics(S), sLectures = lectures.filter(l => l.subject === S.id), groups = (S.groups || []).map(g => [g.id, g.description, g.label]);
+    const written = new Set(sTopics.map(t => t.slug));
+    const planned = (S.plan || []).filter(c => !written.has(c.slug));
+    document.title = S.name + ' | DOMiNANCE Breakdowns';
+    main.innerHTML = `<section class="hero"><div class="hero-content"><div class="eyebrow">DOMiNANCE BREAKDOWNS · PHYSIOLOGY</div><h1>${S.heroTitle || esc(S.name)}</h1><p>Understand your lectures through clear explanations of what happens, why it happens, and how the underlying mechanisms work.</p><span class="hero-chip">${sLectures.length === 1 ? '1 lecture document' : sLectures.length + ' lecture documents'} · ${sTopics.length}${planned.length ? ' of ' + (sTopics.length + planned.length) : ''} breakdowns${S.status === 'preview' ? ' · preview' : ''}</span></div><div class="hero-visual"><div class="hero-orbit">${S.id === 'cvs' ? heroSvg : lungsSvg}</div></div></section>
+      ${subjectOverview(S)}${S.id === 'cvs' ? practiceCard() : ''}<div class="library-heading"><div><h2>Find your breakdown</h2><p>Browse by lecture document or choose a specific topic to begin studying.</p></div><div class="library-tabs" role="group" aria-label="Choose browsing method"><button class="library-tab" type="button" data-mode="lectures" aria-pressed="true">By lecture document</button><button class="library-tab" type="button" data-mode="topics" aria-pressed="false">By topic</button></div></div>
+      ${resumeCard(S)}<label class="search-field" aria-label="Search lecture documents and topics"><span>⌕</span><input id="search" autocomplete="off" placeholder="Search lectures or topics…"/></label><div id="library-list"></div><section class="offline-card" id="offline-card" aria-label="Offline reading"></section>`;
     const requestedView = new URLSearchParams((location.hash || '').split('?')[1] || '').get('view');
     let mode = requestedView === 'topics' ? 'topics' : (readStore('dom-library-view') === 'topics' ? 'topics' : 'lectures');
     let term = '';
@@ -190,16 +118,17 @@
       });
       document.querySelector('#search').placeholder = mode === 'lectures' ? 'Search lecture title or topic…' : 'Search any topic or concept…';
       if (mode === 'lectures') {
-        const relevant = lectures.filter(l => !l.duplicateOf && `${l.file} ${l.name} ${l.overview} ${twins(l).map(d => `${d.file} ${d.name}`).join(' ')} ${l.modules.map(m => bySlug.get(m[0])?.title).join(' ')}`.toLowerCase().includes(term));
-        document.getElementById('library-list').innerHTML = `<div class="lecture-grid">${relevant.map(l => `<a class="lecture-card tone-${l.tone}" href="${lectureUrl(l.slug)}"><div class="lecture-card-head"><span class="lecture-number">${l.index}</span><span class="lecture-doc-icon" aria-hidden="true">▤</span></div><div class="lecture-file">${esc(docName(l.file))}</div>${twins(l).map(d => `<div class="lecture-file lecture-twin">Same slides as ${esc(docName(d.file))}</div>`).join('')}<h3>${esc(l.name)}</h3><p>${esc(l.overview)}</p><div class="lecture-card-bottom"><span>${l.pages} slide pages · ${l.modules.length} linked breakdowns</span><span aria-hidden="true">↗</span></div></a>`).join('')}</div>${relevant.length ? '<p class="library-note">Related lectures may lead to the same topic. Continue where you left off.</p>' : '<div class="empty">No lecture matches your search.</div>'}`;
+        const relevant = sLectures.filter(l => !l.duplicateOf && `${l.file} ${l.name} ${l.overview} ${twins(l).map(d => `${d.file} ${d.name}`).join(' ')} ${l.modules.map(m => bySlug.get(m[0])?.title).join(' ')}`.toLowerCase().includes(term));
+        document.getElementById('library-list').innerHTML = `<div class="lecture-grid">${relevant.map(l => `<a class="lecture-card tone-${l.tone}" href="${lectureUrl(l.slug)}"><div class="lecture-card-head"><span class="lecture-number">${l.index}</span><span class="lecture-doc-icon" aria-hidden="true">▤</span></div><div class="lecture-file">${esc(docName(l.file))}</div>${twins(l).map(d => `<div class="lecture-file lecture-twin">Same slides as ${esc(docName(d.file))}</div>`).join('')}<h3>${esc(l.name)}</h3><p>${esc(l.overview)}</p><div class="lecture-card-bottom"><span>${l.pages} slide pages · ${(() => { const ready = l.modules.filter(m => bySlug.has(m[0])).length; return ready === l.modules.length ? `${ready} linked breakdowns` : `${ready} of ${l.modules.length} breakdowns ready`; })()}</span><span aria-hidden="true">↗</span></div></a>`).join('')}</div>${relevant.length ? '<p class="library-note">Related lectures may lead to the same topic. Continue where you left off.</p>' : '<div class="empty">No lecture matches your search.</div>'}`;
         if (term && !relevant.length) window.dispatchEvent(new CustomEvent('dom:search-miss', {detail: term}));
       } else {
         const filtered = groups.map(([grp, desc]) => {
           if (group !== 'All' && group !== grp) return '';
-          const selected = topics.filter(t => t.group === grp && (`${t.title} ${(window.DOM_SEARCH || {})[t.slug] || ''}`).toLowerCase().includes(term));
-          return selected.length ? `<section><div class="group-label">${esc(grp)} · ${esc(desc)}</div><div class="cards">${selected.map(buildTopicCard).join('')}</div></section>` : '';
+          const selected = sTopics.filter(t => t.group === grp && (`${t.title} ${(window.DOM_SEARCH || {})[t.slug] || ''}`).toLowerCase().includes(term));
+          const later = term ? [] : planned.filter(c => c.group === grp);
+          return selected.length || later.length ? `<section><div class="group-label">${esc(groupInfo(S, grp).label || grp)} · ${esc(desc)}</div><div class="cards">${selected.map(buildTopicCard).join('')}${later.map(plannedCard).join('')}</div></section>` : '';
         }).join('');
-        document.getElementById('library-list').innerHTML = `<div class="filters" role="group" aria-label="Filter by section">${['All',...groups.map(g => g[0])].map(g => `<button class="filter ${group===g?'active':''}" type="button" data-group="${g}">${g === 'All' ? 'All topics' : g}</button>`).join('')}</div>${filtered || (term && !window.DOM_SEARCH ? '<div class="empty" role="status">Searching all breakdowns…</div>' : '<div class="empty">No matching topics. Try another keyword.</div>')}`;
+        document.getElementById('library-list').innerHTML = `<div class="filters" role="group" aria-label="Filter by section">${['All',...groups.map(g => g[0])].map(g => `<button class="filter ${group===g?'active':''}" type="button" data-group="${g}">${g === 'All' ? 'All topics' : esc(groups.find(x => x[0] === g)?.[2] && S.id !== 'cvs' ? groups.find(x => x[0] === g)[2] : g)}</button>`).join('')}</div>${filtered || (term && !window.DOM_SEARCH ? '<div class="empty" role="status">Searching all breakdowns…</div>' : '<div class="empty">No matching topics. Try another keyword.</div>')}`;
         document.querySelectorAll('[data-group]').forEach(b => b.addEventListener('click', () => {group = b.dataset.group; draw();}));
         if (term && !filtered && window.DOM_SEARCH) window.dispatchEvent(new CustomEvent('dom:search-miss', {detail: term}));   // feedback.js notes searches that found nothing
       }
@@ -215,15 +144,19 @@
 
   function lecturePage(l) {
     document.title = l.name + ' | DOMiNANCE Breakdowns';
+    const S = subjectById.get(l.subject) || subjects[0], baseUrl = subjectUrl(S);
     const rows = l.modules.map((m, i) => {
       const t = bySlug.get(m[0]);
-      if (!t) return '';
+      if (!t) {
+        const c = (S.plan || []).find(x => x.slug === m[0]);
+        return c ? `<div class="lecture-row lecture-row-planned" aria-disabled="true"><span class="lecture-order">${String(i+1).padStart(2, '0')}</span><span class="lecture-row-main"><span class="lecture-row-title">${esc(c.title)}</span><span class="lecture-row-detail">${esc(m[2])} · in preparation</span></span><span class="lecture-page-ref">PDF pp. ${esc(m[1])}</span></div>` : '';
+      }
       return `<a class="lecture-row" href="${topicUrl(t.slug, l.slug)}"><span class="lecture-order">${String(i+1).padStart(2, '0')}</span><span class="lecture-row-main"><span class="lecture-row-title">${esc(t.title)}</span><span class="lecture-row-detail">${esc(m[2])}</span></span><span class="lecture-page-ref">PDF pp. ${esc(m[1])}</span><span class="lecture-arrow" aria-hidden="true">↗</span></a>`;
     }).join('');
     const extra = l.supplements?.length ? `<section class="extra-foundations"><h3>Important foundations added for understanding</h3><p>The lecture refers to these concepts but does not explain them as a full standalone topic.</p>${l.supplements.map(slug => {const t=bySlug.get(slug);return t?`<a class="foundation-link" href="${topicUrl(slug, l.slug)}">${esc(t.title)} <span>Study topic →</span></a>`:''}).join('')}</section>` : '';
     const twinNote = twins(l).map(d => `<div class="duplicate-notice"><strong>Same slides:</strong> ${esc(docName(d.file))} repeats this lecture, so these notes cover both.</div>`).join('');
     const duplicate = l.duplicateOf ? `<div class="duplicate-notice"><strong>Shared material:</strong> This PDF substantially repeats <a href="${lectureUrl(l.duplicateOf)}">Circulation 3</a>. The links below deliberately use the same notes, so you only need to study them once.</div>` : '';
-    main.innerHTML = `<div class="breadcrumb"><a href="#/">Home</a> / <a href="${baseUrl}">Cardiovascular System</a> / ${esc(l.name)}</div><section class="lecture-hero tone-${l.tone}"><span class="lecture-kicker">LECTURE BREAKDOWN</span><div class="lecture-hero-layout"><div><div class="lecture-filename">${esc(docName(l.file))}</div><h1>${esc(l.name)}</h1><p>${esc(l.overview)}</p></div><div class="lecture-stats"><strong>${l.pages}</strong><span>PDF pages</span></div></div></section>${duplicate}${twinNote}<section class="lecture-outline"><div class="section-heading"><div><h2>What this lecture contains</h2><p>Select a part to open its explanatory breakdown. Page references help you follow your PDF.</p></div></div><div class="lecture-rows">${rows}</div></section>${testCard(l, 'Finished the chapters?')}${extra}<div class="lecture-footnav"><a class="btn" href="${baseUrl}">← All lecture documents</a><a class="btn" href="${baseUrl}?view=topics">Browse all CVS topics</a></div>`;
+    main.innerHTML = `<div class="breadcrumb"><a href="#/">Home</a> / <a href="${baseUrl}">${esc(S.crumb)}</a> / ${esc(l.name)}</div><section class="lecture-hero tone-${l.tone}"><span class="lecture-kicker">LECTURE BREAKDOWN</span><div class="lecture-hero-layout"><div><div class="lecture-filename">${esc(docName(l.file))}</div><h1>${esc(l.name)}</h1><p>${esc(l.overview)}</p></div><div class="lecture-stats"><strong>${l.pages}</strong><span>PDF pages</span></div></div></section>${duplicate}${twinNote}<section class="lecture-outline"><div class="section-heading"><div><h2>What this lecture contains</h2><p>Select a part to open its explanatory breakdown. Page references help you follow your PDF.</p></div></div><div class="lecture-rows">${rows}</div></section>${testCard(l, 'Finished the chapters?')}${extra}<div class="lecture-footnav"><a class="btn" href="${baseUrl}">← All lecture documents</a><a class="btn" href="${baseUrl}?view=topics">Browse all ${esc(S.short)} topics</a></div>`;
   }
 
   // A lecture test: the questions and the test screen download only when a student opens it.
@@ -236,7 +169,7 @@
     Promise.all([loadScript(bundle.testApp), loadScript(bundle.tests[t.slug].file)]).then(() => {
       if (token !== routeToken) return;
       window.DOMLectureTest.mount(main, {test: window.DOM_TESTS[t.slug], lecture: byLecture.get(t.slug), topics,
-        chapterUrl: (c, sec) => '#/physiology/cvs/' + c + (sec ? '?section=' + encodeURIComponent(sec) : ''), lectureUrl: lectureUrl(l.slug)});
+        chapterUrl: sectionUrl, lectureUrl: lectureUrl(l.slug), subject: subjectById.get(l.subject)});
       done();
     }, () => {
       if (token !== routeToken) return;
@@ -276,29 +209,34 @@
   }
   function renderArticle(t, skeleton = false) {
     const sourceLecture = getFrom();
-    const idx = topics.indexOf(t);
-    const relevant = sourceLecture ? sourceLecture.modules.map(m => m[0]).concat(sourceLecture.supplements || []).filter((v,i,a) => a.indexOf(v)===i) : topics.map(t => t.slug);
+    const S = subjectOf(t), baseUrl = subjectUrl(S), sTopics = subjectTopics(S);
+    const idx = sTopics.indexOf(t);
+    const relevant = (sourceLecture ? sourceLecture.modules.map(m => m[0]).concat(sourceLecture.supplements || []).filter((v,i,a) => a.indexOf(v)===i) : sTopics.map(t => t.slug)).filter(x => bySlug.has(x));
     const rIdx = relevant.indexOf(t.slug);
-    const prev = bySlug.get(relevant[rIdx - 1]) || (!sourceLecture ? topics[idx - 1] : null);
-    const next = bySlug.get(relevant[rIdx + 1]) || (!sourceLecture ? topics[idx + 1] : null);
+    const prev = bySlug.get(relevant[rIdx - 1]) || (!sourceLecture ? sTopics[idx - 1] : null);
+    const next = bySlug.get(relevant[rIdx + 1]) || (!sourceLecture ? sTopics[idx + 1] : null);
+    const plan = S.plan || [], planIdx = plan.findIndex(c => c.slug === t.slug);
+    const chapterNo = planIdx >= 0 ? planIdx + 1 : idx + 1, chapterOf = plan.length || sTopics.length;
     const scope = sourceLecture?.modules.find(m => m[0] === t.slug);
-    const parent = sourceLecture ? {href: lectureUrl(sourceLecture.slug), label: sourceLecture.name} : {href: baseUrl, label: 'All CVS topics'};
-    const toc = t.sections.map(s => `<a href="#${esc(s.id)}" data-scroll="${esc(s.id)}">${esc(s.title)}</a>`).join('');
+    const parent = sourceLecture ? {href: lectureUrl(sourceLecture.slug), label: sourceLecture.name} : {href: baseUrl, label: 'All ' + S.short + ' topics'};
+    const toc = t.sections.map(s => `<a href="#${esc(s.id)}" data-scroll="${esc(s.id)}"${s.depth === 'deep' ? ' class="depth-deep"' : ''}>${esc(s.title)}</a>`).join('');
     const html = skeleton ? '' : chapterHtml(t.slug);
     const minutes = Math.max(3, Math.round(html.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200));
     const questions = (html.match(/class="mcq-answer"/g) || []).length;
     const meta = [`${t.sections.length} sections`, html ? `about ${minutes} min` : '', questions ? `${questions} questions` : ''].filter(Boolean).join(' · ');
-    const groupName = {Heart: 'The heart', Vessels: 'Blood vessels', Control: 'Cardiovascular control', Regional: 'Regional circulation'}[t.group] || t.group;
-    main.innerHTML = `<nav class="breadcrumb" aria-label="You are here"><span class="crumb crumb-root"><a href="#/">Home</a> / <a href="${baseUrl}">Cardiovascular System</a> / </span><span class="crumb crumb-parent"><a href="${parent.href}">${esc(parent.label)}</a></span></nav>` +
+    const groupName = groupInfo(S, t.group).label || t.group;
+    main.innerHTML = `<nav class="breadcrumb" aria-label="You are here"><span class="crumb crumb-root"><a href="#/">Home</a> / <a href="${baseUrl}">${esc(S.crumb)}</a> / </span><span class="crumb crumb-parent"><a href="${parent.href}">${esc(parent.label)}</a></span></nav>` +
       `<div class="article-layout"><article class="article-sheet${skeleton ? ' is-skeleton' : ''}"${skeleton ? ' aria-busy="true"' : ''}>` +
-      `<p class="article-kicker">${esc(groupName)} · Chapter ${idx + 1} of ${topics.length}</p><h1>${esc(t.title)}</h1>` +
+      `<p class="article-kicker">${esc(groupName)} · Chapter ${chapterNo} of ${chapterOf}</p><h1>${esc(t.title)}</h1>` +
+      (t.depth ? depthSwitch() : '') +
       `<div class="article-summary"><span class="article-meta">${meta}</span>${skeleton ? '<span class="reader-toolbar-space" aria-hidden="true"></span>' : ''}${sourceLecture ? `<span class="article-source">From ${esc(sourceLecture.file)}${scope ? `, slides ${esc(scope[1])}` : ''}</span>` : ''}</div>` +
       `<div class="mobile-sections"><label for="sections-select" class="group-label">Jump to a section</label><select id="sections-select"><option value="">Select section…</option>${t.sections.map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')}</select></div>` +
-      `<div class="article-text">${window.DOM_DIAGRAMS?.[t.slug] || ''}${skeleton ? '<p class="skeleton-note" role="status">Loading this breakdown…</p><div class="skeleton-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : html}</div>` +
-      `<footer class="article-end">${next ? `<a class="next-card" href="${topicUrl(next.slug, sourceLecture?.slug)}"><span class="next-label">Next breakdown</span><span class="next-title">${esc(next.title)}</span></a>` : `<a class="next-card" href="${baseUrl}"><span class="next-label">You’ve reached the last breakdown</span><span class="next-title">Back to all CVS topics</span></a>`}` +
+      `<div class="article-text${S.depthModes ? ' auto-number' : ''}">${window.DOM_DIAGRAMS?.[t.slug] || ''}${skeleton ? '<p class="skeleton-note" role="status">Loading this breakdown…</p><div class="skeleton-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : html}</div>` +
+      `<footer class="article-end">${next ? `<a class="next-card" href="${topicUrl(next.slug, sourceLecture?.slug)}"><span class="next-label">Next breakdown</span><span class="next-title">${esc(next.title)}</span></a>` : `<a class="next-card" href="${baseUrl}"><span class="next-label">You’ve reached the last breakdown</span><span class="next-title">Back to all ${esc(S.short)} topics</span></a>`}` +
       `${endTest(t, sourceLecture)}<div class="end-actions"><button id="mark-read" class="btn">${completed.has(t.slug) ? '✓ Reviewed' : 'Mark as reviewed'}</button>${sourceLecture ? `<a class="btn" href="${lectureUrl(sourceLecture.slug)}">Back to the lecture outline</a>` : ''}</div></footer></article>` +
-      `<aside class="toc"><h2>In this breakdown</h2>${toc}<div class="nav-bottom">${prev ? `<a href="${topicUrl(prev.slug, sourceLecture?.slug)}">← ${esc(prev.title)}</a>` : ''}${next ? `<a href="${topicUrl(next.slug, sourceLecture?.slug)}">${esc(next.title)} →</a>` : ''}</div></aside></div>`;
+      `<aside class="toc">${t.depth ? depthSwitch(true) : ''}<h2>In this breakdown</h2>${toc}<div class="nav-bottom">${prev ? `<a href="${topicUrl(prev.slug, sourceLecture?.slug)}">← ${esc(prev.title)}</a>` : ''}${next ? `<a href="${topicUrl(next.slug, sourceLecture?.slug)}">${esc(next.title)} →</a>` : ''}</div></aside></div>`;
     if (skeleton) return;
+    setDepth(currentDepth(), {remember: false});
     document.getElementById('mark-read').addEventListener('click', () => {
       if (completed.has(t.slug)) completed.delete(t.slug); else completed.add(t.slug);
       writeStore('dom-completed', JSON.stringify([...completed]));
@@ -308,12 +246,59 @@
     document.getElementById('sections-select')?.addEventListener('change', e => document.getElementById(e.target.value)?.scrollIntoView({behavior:'smooth'}));
   }
 
+  // ---------- Learning depth: Core Breakdown or Deep Dive ----------
+  // One chapter holds both depths; <html data-depth> decides what shows. The choice is remembered on this
+  // device, a link can carry ?depth=deep, and switching keeps the paragraph you were reading in place.
+  const currentDepth = () => document.documentElement.getAttribute('data-depth') === 'deep' ? 'deep' : 'core';
+  const depthSwitch = (compact = false) => `<div class="depth-switch${compact ? ' depth-switch-compact' : ''}" role="group" aria-label="Learning mode"><button type="button" data-depth-set="core"><strong>${compact ? 'Core' : 'Core Breakdown'}</strong><small>Your lecture, fully explained</small></button><button type="button" data-depth-set="deep"><strong>Deep Dive</strong><small>Lecture + syllabus + beyond</small></button></div>`;
+  function keepPlace(change) {
+    const text = main.querySelector('.article-text');
+    const top = 70;
+    let anchor = null, offset = 0;
+    if (text) for (const el of text.querySelectorAll('h2, h3, p, li, figure, table, .equation-block')) {
+      if (el.closest('.depth-deep, .depth-core')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height && r.bottom > top) { anchor = el; offset = r.top; break; }
+    }
+    change();
+    if (anchor) window.scrollTo({top: window.scrollY + anchor.getBoundingClientRect().top - offset, behavior: 'instant'});
+  }
+  function refreshArticleMeta() {
+    const text = main.querySelector('.article-text'), meta = main.querySelector('.article-meta');
+    if (!text || !meta || !main.querySelector('.depth-switch')) return;   // only chapters written in two learning modes
+    const visible = el => !el.closest(currentDepth() === 'core' ? '.depth-deep' : '.depth-core');
+    const words = (text.innerText || text.textContent || '').split(/\s+/).filter(Boolean).length;
+    const sections = [...text.querySelectorAll('h2[id]')].filter(visible).length;
+    const qs = [...main.querySelectorAll('.check-body details:not(.figure-attribution)')].filter(visible).length;
+    meta.textContent = [`${sections} sections`, `about ${Math.max(3, Math.round(words / 200))} min`, qs ? `${qs} questions` : ''].filter(Boolean).join(' · ');
+    const select = document.getElementById('sections-select');
+    if (select) [...select.options].forEach(o => { if (o.value) { const h = document.getElementById(o.value); o.hidden = o.disabled = !!(h && !visible(h)); } });
+  }
+  function setDepth(depth, {remember = true} = {}) {
+    document.documentElement.setAttribute('data-depth', depth);
+    if (remember) writeStore('dom-depth', depth);
+    document.querySelectorAll('[data-depth-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.depthSet === depth)));
+    refreshArticleMeta();
+    window.dispatchEvent(new CustomEvent('dom:depth', {detail: depth}));
+  }
+  function openExplore(block, open) {
+    block.classList.toggle('is-open', open);
+    block.querySelector('.explore-toggle')?.setAttribute('aria-expanded', String(open));
+  }
+  document.documentElement.setAttribute('data-depth', readStore('dom-depth') === 'deep' ? 'deep' : 'core');
+  document.addEventListener('click', e => {
+    const set = e.target.closest?.('[data-depth-set]');
+    if (set) { const d = set.dataset.depthSet; if (d !== currentDepth()) keepPlace(() => setDepth(d)); return; }
+    const toggle = e.target.closest?.('.explore-toggle');
+    if (toggle) { const block = toggle.closest('.explorable'); openExplore(block, !block.classList.contains('is-open')); refreshArticleMeta(); }
+  });
+
   // ---------- Practice questions ----------
   const practiceCard = () => `<a class="study-card" href="#/practice"><span class="study-mark">MCQs</span><span class="study-text"><strong>Practice questions</strong><span>Go straight to lecture tests and exam-style questions.</span></span><span class="test-card-go" aria-hidden="true">→</span></a>`;
   function practiceHome() {
     document.title = 'Practice questions | DOMiNANCE Breakdowns';
     const ready = lectures.filter(l => !l.duplicateOf && testFor(l));
-    main.innerHTML = `<div class="lt-wrap"><nav class="breadcrumb"><a href="#/">Home</a> / <a href="${baseUrl}">CVS</a></nav>
+    main.innerHTML = `<div class="lt-wrap"><nav class="breadcrumb"><a href="#/">Home</a></nav>
     <section class="lt-intro"><p class="lt-kicker">DOMiNANCE Practice</p><h1>Questions first.</h1>
     <p class="lt-lede">Go straight into a lecture test. Choose quick practice or all questions, with immediate explanations or exam-style marking.</p>
     <div class="study-list">${ready.map(l => {const t = testFor(l), best = testBest(t.slug); return `<a class="study-item" href="${testUrl(t.slug)}"><span class="study-num">${l.index}</span><span><strong>${esc(l.name)}</strong><small>${t.count} questions${best != null ? ' · best ' + best + '%' : ''}</small></span><span aria-hidden="true">→</span></a>`;}).join('')}</div>
@@ -321,8 +306,12 @@
   }
   function platformHome() {
     document.title = 'DOMiNANCE Breakdowns | Understand More';
-    main.innerHTML = `<section class="platform-hero"><span class="platform-kicker">DOMiNANCE BREAKDOWNS</span><h1>Complex concepts.<br><em>Clear explanations.</em></h1><p>Understand what happens, why it happens and how it works, one concept at a time.</p><a href="${baseUrl}" class="btn btn-primary">Explore Cardiovascular Physiology →</a></section>${practiceCard()}<section class="platform-library" aria-labelledby="platform-heading"><div class="section-heading"><div><h2 id="platform-heading">Explore by subject</h2></div></div><h3 class="platform-subheading">Physiology</h3><div class="platform-grid"><a class="platform-system platform-available" href="${baseUrl}"><span class="platform-symbol" aria-hidden="true">♥</span><span class="platform-state">Available now</span><h4>Cardiovascular Physiology</h4><p>${topics.length} explanatory breakdowns organised around six lecture documents.</p><span class="platform-open">Open breakdowns →</span></a><div class="platform-system platform-upcoming"><span class="platform-symbol" aria-hidden="true">◌</span><span class="platform-state">Coming later</span><h4>More systems</h4><p>Respiratory, renal and neurophysiology will be added when their breakdowns are ready.</p></div></div></div></section>`;
+    const first = subjects.find(x => x.status !== 'preview') || subjects[0];
+    const card = S => { const n = subjectTopics(S).length, total = (S.plan || []).length, docs = (S.lectures || []).filter(l => !l.duplicateOf).length;
+      return `<a class="platform-system platform-available" href="${subjectUrl(S)}"><span class="platform-symbol" aria-hidden="true">${esc(S.symbol || '•')}</span><span class="platform-state">${S.status === 'preview' ? 'New · early preview' : 'Available now'}</span><h4>${esc(S.name)}</h4><p>${total ? `${n} of ${total} breakdowns ready` : `${n} explanatory breakdowns`}, organised around ${docs === 1 ? 'one lecture document' : docs + ' lecture documents'}.</p><span class="platform-open">Open breakdowns →</span></a>`; };
+    main.innerHTML = `<section class="platform-hero"><span class="platform-kicker">DOMiNANCE BREAKDOWNS</span><h1>Complex concepts.<br><em>Clear explanations.</em></h1><p>Understand what happens, why it happens and how it works, one concept at a time.</p><a href="${subjectUrl(first)}" class="btn btn-primary">Explore ${esc(first.name)} →</a></section>${practiceCard()}<section class="platform-library" aria-labelledby="platform-heading"><div class="section-heading"><div><h2 id="platform-heading">Explore by subject</h2></div></div><h3 class="platform-subheading">Physiology</h3><div class="platform-grid">${subjects.map(card).join('')}<div class="platform-system platform-upcoming"><span class="platform-symbol" aria-hidden="true">◌</span><span class="platform-state">Coming later</span><h4>More systems</h4><p>Gastrointestinal, renal and neurophysiology will be added when their breakdowns are ready.</p></div></div></div></section>`;
   }
+
 
   function navigate() {
     const path = (location.hash || '').replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
@@ -334,12 +323,17 @@
       if (section) setTimeout(() => goToSection(section), 0);
     };
     window.scrollTo({top:0, behavior:'instant'});
-    if (bySlug.has(path[2]) && path[2] !== 'lecture') { article(bySlug.get(path[2]), done); return; }
+    const requestedDepth = new URLSearchParams((location.hash || '').split('?')[1] || '').get('depth');
+    if (requestedDepth === 'core' || requestedDepth === 'deep') setDepth(requestedDepth);
+    const S = path[0] === 'physiology' ? subjectByRoute.get(path[1]) : null;
+    const nav = document.querySelector('.topbar .nav-link');
+    if (nav) { const N = S || subjects[0]; nav.href = subjectUrl(N); nav.textContent = N.short + ' topics'; nav.setAttribute('aria-label', N.name); }
+    if (S && bySlug.has(path[2]) && bySlug.get(path[2]).subject === S.id && path[2] !== 'lecture') { article(bySlug.get(path[2]), done); return; }
     ++routeToken;
     if (path[0] === 'practice') { practiceHome(); done(); return; }
-    if (path[2] === 'lecture' && path[4] === 'test' && byLecture.has(path[3])) { testPage(byLecture.get(path[3]), done); return; }
-    if (path[2] === 'lecture' && byLecture.has(path[3])) lecturePage(byLecture.get(path[3]));
-    else if (path[0] === 'physiology' && path[1] === 'cvs') cvsHome();
+    if (S && path[2] === 'lecture' && path[4] === 'test' && byLecture.has(path[3])) { testPage(byLecture.get(path[3]), done); return; }
+    if (S && path[2] === 'lecture' && byLecture.has(path[3])) lecturePage(byLecture.get(path[3]));
+    else if (S) subjectHome(S);
     else platformHome();
     done();
   }
@@ -347,13 +341,17 @@
   function goToSection(id) {
     const target = document.getElementById(id);
     if (!target || !main.contains(target)) return;
+    if (currentDepth() === 'core' && target.closest('.depth-deep')) {
+      const block = target.closest('.explorable');
+      if (block) openExplore(block, true); else setDepth('deep');
+    }
     window.dispatchEvent(new CustomEvent('dom:section', {detail: id}));
     target.scrollIntoView({behavior: 'instant', block: 'start'});
     updateProgress();
   }
   // A link to a section of the chapter already open scrolls in place instead of re-rendering it.
   document.addEventListener('click', e => {
-    const link = e.target.closest?.('a[href^="#/physiology/cvs/"]');
+    const link = e.target.closest?.('a[href^="#/physiology/"]');
     if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const [path, query] = link.getAttribute('href').slice(1).split('?');
     const section = new URLSearchParams(query || '').get('section');

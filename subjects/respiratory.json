@@ -1,0 +1,74 @@
+{
+  "id": "respiratory",
+  "order": 2,
+  "route": "respiratory",
+  "name": "Respiratory Physiology",
+  "short": "Respiratory",
+  "crumb": "Respiratory System",
+  "symbol": "◠",
+  "status": "preview",
+  "blurb": "How air moves, how gases cross into the blood, how they are carried, how breathing is controlled, and what happens when any of it fails.",
+  "heroTitle": "Respiratory Physiology,<br>Made Understandable.",
+  "chapterDir": "chapters/respiratory",
+  "depthModes": true,
+  "groups": [
+    {"id": "Mechanics", "label": "Mechanics of breathing", "description": "Moving air in and out", "background": "#e6f4ff", "color": "#1f6fb2", "icon": "◠"},
+    {"id": "Exchange", "label": "Ventilation and gas exchange", "description": "Getting gas to and across the alveoli", "background": "#e3f9ef", "color": "#14896c", "icon": "⇄"},
+    {"id": "Transport", "label": "Gas transport", "description": "Carrying oxygen and carbon dioxide in blood", "background": "#ffeceb", "color": "#b8433a", "icon": "●"},
+    {"id": "Control", "label": "Control of breathing", "description": "How the brainstem sets the rhythm and depth", "background": "#fff0d5", "color": "#a66e16", "icon": "◎"},
+    {"id": "Applied", "label": "Applied respiratory physiology", "description": "Hypoxia, altitude, acid–base and extreme environments", "background": "#f0eaff", "color": "#835ac1", "icon": "✧"}
+  ],
+  "overview": {
+    "lead": "Every cell needs a steady supply of oxygen and a steady removal of carbon dioxide. The respiratory system does this as one chain of five links. Follow the chain once before you start, and every chapter will have a place to sit.",
+    "steps": [
+      {"group": "Mechanics", "title": "Move air", "text": "The lungs have no muscle of their own. The diaphragm and chest wall change the volume of the chest, the pleura makes the lungs follow, and the pressure change draws air in and lets it out."},
+      {"group": "Exchange", "title": "Exchange gas", "text": "Fresh air must reach the alveoli, not just the airways. There, oxygen and carbon dioxide cross a membrane thinner than a cell, each moving down its own partial-pressure gradient, where air and blood are matched."},
+      {"group": "Transport", "title": "Carry gas", "text": "Blood carries oxygen mostly on haemoglobin, whose S-shaped curve loads oxygen in the lungs and unloads it where tissues need it. Carbon dioxide travels mostly as bicarbonate."},
+      {"group": "Control", "title": "Control breathing", "text": "The brainstem generates the rhythm. Chemoreceptors sensing carbon dioxide, acidity and oxygen adjust it so that blood gases stay almost constant, from sleep to sprinting."},
+      {"group": "Applied", "title": "When links fail", "text": "Hypoxia, cyanosis, altitude, acid–base disturbances, diving and drowning are all the same five links under stress. Knowing the chain lets you reason them out rather than memorise them."}
+    ]
+  },
+  "chapters": [
+    {"order": 1, "slug": "resp-mechanics", "title": "How We Breathe: Pressures and the Respiratory Pump", "group": "Mechanics", "source": "Respiration.pdf", "slides": "2–4, 7–9, 11", "status": "draft"},
+    {"order": 2, "slug": "resp-volumes", "title": "Lung Volumes, Capacities and Spirometry", "group": "Mechanics", "source": "Respiration.pdf", "slides": "10, 12–19"},
+    {"order": 3, "slug": "resp-compliance", "title": "Compliance, Surface Tension and Surfactant", "group": "Mechanics", "source": "Respiration.pdf", "slides": "21, 23–28"},
+    {"order": 4, "slug": "resp-airways", "title": "Airways, Resistance and the Work of Breathing", "group": "Mechanics", "source": "Respiration.pdf", "slides": "20–22, 29–31"},
+    {"order": 5, "slug": "resp-ventilation", "title": "Ventilation, Dead Space and Alveolar Gas", "group": "Exchange", "source": "Respiration.pdf", "slides": "6, 32–34, 64–66, 128"},
+    {"order": 6, "slug": "resp-diffusion", "title": "Diffusion Across the Respiratory Membrane", "group": "Exchange", "source": "Respiration.pdf", "slides": "62–63, 67–72"},
+    {"order": 7, "slug": "resp-vq", "title": "Ventilation–Perfusion Relationships and Shunts", "group": "Exchange", "source": "Respiration.pdf", "slides": "73–80"},
+    {"order": 8, "slug": "resp-oxygen-transport", "title": "Oxygen Transport and the Oxygen–Haemoglobin Curve", "group": "Transport", "source": "Respiration.pdf", "slides": "38–47, 52"},
+    {"order": 9, "slug": "resp-curve-shifts", "title": "Shifting the Curve: Bohr Effect, 2,3-DPG, Fetal Haemoglobin and Carbon Monoxide", "group": "Transport", "source": "Respiration.pdf", "slides": "48–56"},
+    {"order": 10, "slug": "resp-co2-transport", "title": "Carbon Dioxide Transport and the Haldane Effect", "group": "Transport", "source": "Respiration.pdf", "slides": "57–61"},
+    {"order": 11, "slug": "resp-neural-control", "title": "Neural Control of Breathing and Airway Reflexes", "group": "Control", "source": "Respiration.pdf", "slides": "81–88, 92–94, 99–103"},
+    {"order": 12, "slug": "resp-chemical-control", "title": "Chemical Control of Breathing and Exercise", "group": "Control", "source": "Respiration.pdf", "slides": "89–91, 95–98, 104–105"},
+    {"order": 13, "slug": "resp-hypoxia", "title": "Hypoxia, Cyanosis and Oxygen Therapy", "group": "Applied", "source": "Respiration.pdf", "slides": "106–112, 114, 120–124, 127"},
+    {"order": 14, "slug": "resp-altitude", "title": "High Altitude and Acclimatisation", "group": "Applied", "source": "Respiration.pdf", "slides": "113, 115–119"},
+    {"order": 15, "slug": "resp-acid-base", "title": "Respiratory Acid–Base Balance", "group": "Applied", "source": "Respiration.pdf", "slides": "125–126, 135–137"},
+    {"order": 16, "slug": "resp-environments", "title": "Breathing in Extreme Environments: Diving and Drowning", "group": "Applied", "source": "Respiration.pdf", "slides": "129–134"}
+  ],
+  "lectures": [
+    {
+      "slug": "respiration", "index": "01", "name": "Respiration", "file": "Respiration.pdf", "pages": 137, "tone": "blue",
+      "overview": "The whole of respiratory physiology in one deck: mechanics, gas exchange, gas transport, control of breathing and applied physiology.",
+      "modules": [
+        ["resp-mechanics", "2–4, 7–9, 11", "Respiratory muscles, the four pressures, inspiration and expiration"],
+        ["resp-volumes", "10, 12–19", "Lung volumes and capacities, spirometry, FEV₁"],
+        ["resp-compliance", "21, 23–28", "Lung and chest-wall recoil, compliance, surfactant"],
+        ["resp-airways", "20–22, 29–31", "Airway structure, resistance and the work of breathing"],
+        ["resp-ventilation", "6, 32–34, 64–66, 128", "Air composition, regional ventilation, dead space, alveolar gas"],
+        ["pulmonary", "35–37", "Pulmonary circulation (shared with Cardiovascular Physiology)"],
+        ["resp-diffusion", "62–63, 67–72", "Partial pressures, the respiratory membrane, diffusing capacity"],
+        ["resp-vq", "73–80", "Ventilation–perfusion ratios, dead space and shunt"],
+        ["resp-oxygen-transport", "38–47, 52", "Oxygen delivery, haemoglobin, the dissociation curve"],
+        ["resp-curve-shifts", "48–56", "Curve shifts, 2,3-DPG, fetal haemoglobin, myoglobin, carbon monoxide"],
+        ["resp-co2-transport", "57–61", "Carbon dioxide carriage, chloride shift, Haldane effect"],
+        ["resp-neural-control", "81–88, 92–94, 99–103", "Respiratory centres, Hering–Breuer reflex, cough and sneeze"],
+        ["resp-chemical-control", "89–91, 95–98, 104–105", "Chemoreceptors, CO₂ narcosis, breath holding, exercise"],
+        ["resp-hypoxia", "106–112, 114, 120–124, 127", "Types of hypoxia, cyanosis, oxygen therapy, asphyxia"],
+        ["resp-altitude", "113, 115–119", "High altitude, mountain sickness, acclimatisation"],
+        ["resp-acid-base", "125–126, 135–137", "Hypercapnia, hypocapnia and respiratory acid–base balance"],
+        ["resp-environments", "129–134", "Diving, decompression sickness, drowning, resuscitation"]
+      ]
+    }
+  ]
+}

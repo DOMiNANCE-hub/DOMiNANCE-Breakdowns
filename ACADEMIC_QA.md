@@ -18,3 +18,16 @@ These items are **quality-review flags**, not claims that the lecturer is necess
 14. **Copyright/images**: lecture slides include third-party diagrams and photographs. For a public site, use independently produced or licensed diagrams; do not publish entire slide image collections without permission.
 
 For every topic, retain source filename/page range, distinguish lectures from supplementary material, and confirm all figures/equations before public launch.
+
+## Respiratory Physiology (Respiration.pdf, 137 slides)
+
+Full slide-by-slide and syllabus-by-syllabus audits are in `audits/respiratory/`. Lecture statements corrected or clarified in the chapters, checked against the official reading list (Ganong 26e, Guyton & Hall 14e, Vander 16e, Costanzo 7e, Berne & Levy 8e):
+
+| Slide | Lecture says | What we teach | Chapter |
+| --- | --- | --- | --- |
+| 9 | Internal intercostals and abdominal muscles contract in expiration | Only in forced expiration; quiet expiration is passive recoil | 1 (lecture note) |
+| 11 | Intrapleural pressure keeps the lung "collapsing" | It keeps the lung from collapsing | 1 (lecture note) |
+| 15 | FEV1/VC of about 47% in restrictive disease | A low ratio is obstructive; restrictive disease keeps it normal or high | 2 (planned) |
+| 53 | Exercise (pH and temperature) raises 2,3-DPG | Explain each factor's real mechanism; acidosis on its own lowers DPG formation | 9 (planned) |
+| 71 | CO2 diffusing capacity about 20% more than O2 | About 20 times greater | 6 (planned) |
+| 74 | V/Q = 1 is normal; at V/Q = 0 "high CO2 excreted" | Normal overall V/Q is about 0.8; at V/Q = 0 no CO2 is excreted from that unit | 7 (planned) |

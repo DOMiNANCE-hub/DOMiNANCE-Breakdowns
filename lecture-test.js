@@ -1,5 +1,5 @@
 /* DOMiNANCE Breakdowns — lecture tests.
- * One comprehensive test per lecture document, opened at #/physiology/cvs/lecture/<lecture>/test.
+ * One comprehensive test per lecture document, opened at #/physiology/<subject>/lecture/<lecture>/test.
  * Two modes: "Mark as you go" (answer and explanation after every question) and "Submit at the end"
  * (exam style: answer everything, then see the score and review). Question order and option order are
  * shuffled on every attempt; explanations follow the options wherever they move.
@@ -13,7 +13,8 @@
   const LETTERS = ['A', 'B', 'C', 'D'];
   const QUICK = 20;
 
-  function mount(root, {test, lecture, topics, chapterUrl, lectureUrl}) {
+  function mount(root, {test, lecture, topics, chapterUrl, lectureUrl, subject}) {
+    const subjectLink = subject ? `<a href="#/physiology/${esc(subject.route)}">${esc(subject.crumb)}</a>` : '<a href="#/physiology/cvs">Cardiovascular System</a>';
     const key = 'dom-test-' + lecture.slug;
     const store = () => read(key) || {};
     const save = patch => write(key, {...store(), ...patch});
@@ -28,7 +29,7 @@
       const chapters = test.chapters.map(c => `<li>${esc(title(c))}</li>`).join('');
       const resume = s.run && s.run.ids.length && !s.run.done ? `<button type="button" class="btn btn-primary lt-resume">Resume: question ${s.run.index + 1} of ${s.run.ids.length}</button>` : '';
       root.innerHTML = `<div class="lt-wrap">
-        <nav class="breadcrumb"><a href="#/">Home</a> / <a href="#/physiology/cvs">Cardiovascular System</a> / <a href="${lectureUrl}">${esc(lecture.name)}</a></nav>
+        <nav class="breadcrumb"><a href="#/">Home</a> / ${subjectLink} / <a href="${lectureUrl}">${esc(lecture.name)}</a></nav>
         <section class="lt-intro">
           <p class="lt-kicker">Lecture test</p>
           <h1>${esc(lecture.name)}</h1>

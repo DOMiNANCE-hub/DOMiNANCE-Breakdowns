@@ -6,7 +6,26 @@ from pathlib import Path
 import mistune
 
 ROOT=Path(__file__).resolve().parent
-with (ROOT/'CVS_TOPIC_MAP.csv').open(encoding='utf-8') as f: rows=list(csv.DictReader(f))
+# Subjects: subjects/<id>.json describes each subject (chapters or the CSV that lists them, parts, lecture documents).
+SUBJECTS=sorted((json.loads(p.read_text(encoding='utf-8')) for p in (ROOT/'subjects').glob('*.json')),key=lambda s:(s.get('order',99),s['id']))
+def subject_rows(sub):
+    if sub.get('chapterSource'):
+        with (ROOT/sub['chapterSource']).open(encoding='utf-8') as f:
+            return [dict(r,file=f"{r['slug']}.md",status='published') for r in csv.DictReader(f)]
+    out=[]
+    for c in sub['chapters']:
+        if c.get('status','planned')=='planned': continue   # listed on the subject page as in preparation; not built
+        out.append({'slug':c['slug'],'title':c['title'],'group':c['group'],'source_primary':c.get('source',''),
+                    'source_pages':c.get('slides',''),'coverage_type':c.get('coverage','lecture'),'priority':'core',
+                    'file':f"{sub['chapterDir']}/{c['slug']}.md",'status':c['status']})
+    return out
+rows=[]
+for sub in SUBJECTS:
+    for r in subject_rows(sub): rows.append(dict(r,subject=sub['id']))
+_seen=set()
+for r in rows:
+    assert r['slug'] not in _seen, f"chapter slug {r['slug']} is used twice: slugs must be unique across subjects (saved progress is keyed by slug)"
+    _seen.add(r['slug'])
 md=mistune.create_markdown(escape=False, plugins=['table','strikethrough'])
 
 def slug(s):
@@ -15,11 +34,84 @@ def slug(s):
 def make_sections(html):
     sections=[]
     def repl(m):
-        text=re.sub(r'<[^>]+>','',m.group(1))
+        text=re.sub(r'<[^>]+>','',m.group(2))
         anchor=slug(text)
-        sections.append({'id':anchor,'title':text})
-        return f'<h2 id="{anchor}">{m.group(1)}</h2>'
-    return re.sub(r'<h2>(.*?)</h2>',repl,html,flags=re.S), sections
+        sec={'id':anchor,'title':text}
+        if m.group(1): sec['depth']='deep'
+        sections.append(sec)
+        return f'<h2 id="{anchor}"{m.group(1) or ""}>{m.group(2)}</h2>'
+    html=re.sub(r'<h2( data-depth="deep")?>(.*?)</h2>',repl,html,flags=re.S)
+    assert len({x['id'] for x in sections})==len(sections), 'two sections share a heading'
+    return html, sections
+
+# ---------- Learning depth (Core Breakdown / Deep Dive) and teaching components ----------
+# One manuscript per chapter. Authoring syntax (Markdown):
+#   ## Heading {deep}            a whole section that only Deep Dive shows
+#   :::deep Title {syllabus}     a passage only Deep Dive shows; with a title, Core shows an "Explore deeper" opener
+#   :::core                      a bridging passage only Core shows
+#   :::big-picture / :::concept-builder / :::connect / :::think / :::clinical / :::dont-confuse / :::lecture-note
+#   :::                          closes the innermost block
+# <!--deep-->...<!--/deep--> markers let the build and the audit read the Core version on its own.
+COMPONENTS={'big-picture':'The big picture','concept-builder':'Concept builder','connect':'Make the connection',
+    'think':'Think about it','clinical':'Clinical connection','dont-confuse':"Don't confuse",'lecture-note':'Lecture note'}
+def esc_attr(x): return html_module.escape(x,quote=True)
+def depth_markdown(text):
+    lines=text.split('\n'); out=[]; deep_open=False
+    for line in lines:
+        if line.startswith('## ') or line.startswith('# '):
+            if deep_open: out.append(':::'); deep_open=False
+            m=re.match(r'^## (.*?)\s*\{deep\}\s*(\{syllabus\})?\s*$',line)
+            if m:
+                out.append(':::deep-section '+(m.group(2) or '')); out.append('## '+m.group(1)); deep_open=True; continue
+        out.append(line)
+    if deep_open: out.append(':::')
+    return '\n'.join(out)
+def render_blocks(text):
+    """Markdown with ::: containers -> HTML."""
+    lines=text.split('\n'); out=[]; buf=[]; i=0
+    def flush():
+        if buf: out.append(md('\n'.join(buf))); buf.clear()
+    while i<len(lines):
+        m=re.match(r'^:::([a-z-]+)\s*(.*)$',lines[i])
+        if not m: buf.append(lines[i]); i+=1; continue
+        flush(); name,args=m.group(1),m.group(2).strip(); depth=1; j=i+1
+        while j<len(lines):
+            if re.match(r'^:::[a-z-]+',lines[j]): depth+=1
+            elif lines[j].strip()==':::':
+                depth-=1
+                if depth==0: break
+            j+=1
+        assert j<len(lines), f'unclosed :::{name} block'
+        inner=render_blocks('\n'.join(lines[i+1:j])); i=j+1
+        syllabus='{syllabus}' in args; title=args.replace('{syllabus}','').strip()
+        badge='<span class="syllabus-tag" title="Required by the syllabus; not on the lecture slides">Syllabus</span>' if syllabus else ''
+        if name in ('deep','deep-section') and '<!--deep-->' in inner:
+            raise ValueError(':::deep blocks cannot be nested')
+        if name=='deep-section':
+            inner=re.sub(r'<h2>(.*?)</h2>',lambda m: f'<h2 data-depth="deep">{m.group(1)}</h2>'+(badge.replace('<span','<p class="syllabus-line"><span').replace('</span>','</span> Required by the syllabus; not on the lecture slides.</p>',1) if badge else ''),inner,count=1)
+            assert '<!--deep-->' not in inner, 'a {deep} section cannot contain :::deep blocks (it is already Deep Dive only)'
+            out.append(f'<!--deep--><div class="depth-deep deep-section">{inner}</div><!--/deep-->')
+        elif name=='deep':
+            if title:
+                out.append(f'<!--deep--><section class="depth-deep deep-block explorable"><button type="button" class="explore-toggle" aria-expanded="false"><span class="explore-kicker">Explore deeper</span><span class="explore-title">{html_module.escape(title)}</span></button>'
+                           f'<div class="deep-body"><h3 class="deep-title">{html_module.escape(title)}{badge}</h3>{inner}</div></section><!--/deep-->')
+            else:
+                out.append(f'<!--deep--><div class="depth-deep deep-block">{badge}{inner}</div><!--/deep-->')
+        elif name=='core':
+            out.append(f'<div class="depth-core">{inner}</div>')
+        elif name in COMPONENTS:
+            label=title or COMPONENTS[name]
+            out.append(f'<aside class="tc tc-{name}"><p class="tc-label">{html_module.escape(label)}</p>{inner}</aside>')
+        else:
+            raise ValueError(f'unknown block :::{name}')
+    flush()
+    return ''.join(out)
+def core_only(html):
+    return re.sub(r'<!--deep-->.*?<!--/deep-->','',html,flags=re.S)
+def chapter_html(text):
+    if ':::' in text or '{deep}' in text:
+        return render_blocks(depth_markdown(text))
+    return md(text)
 
 
 def readable_math(html):
@@ -107,15 +199,24 @@ def search_text(html):
     return re.sub(r' ([,.;:!?)\]])',r'\1',text).strip()
 
 topics=[]
+SECTION_CONCEPTS={}
 for row in rows:
-    fp=ROOT/f'{row["slug"]}.md'
+    fp=ROOT/row['file']
     text=fp.read_text(encoding='utf-8')
-    html=readable_math(md(text))
+    html=readable_math(chapter_html(text))
     html,sections=make_sections(html)
-    topics.append({'slug':row['slug'],'title':row['title'],'group':row['group'],
+    # <!-- concepts: id, id --> straight after a heading tags that section (not shown to students)
+    for sec in sections:
+        start=html.find('<h2 id="'+sec['id']+'"'); nxt=html.find('<h2 ',start+5)
+        m=re.search(r'<!--\s*concepts:\s*(.*?)-->',html[start:nxt if nxt>0 else len(html)],re.S)
+        if m: SECTION_CONCEPTS[(row['slug'],sec['id'])]=[c.strip() for c in m.group(1).split(',') if c.strip()]
+    t={'slug':row['slug'],'title':row['title'],'group':row['group'],'subject':row['subject'],
       'source':row['source_primary'],'pages':row['source_pages'],
       'coverage':row['coverage_type'],'priority':row['priority'],
-      'sections':sections,'html':html,'plain':search_text(html)})
+      'sections':sections,'html':html,'plain':search_text(html)}
+    if '<!--deep-->' in html: t['depth']=True
+    if row.get('status')=='draft': t['draft']=True
+    topics.append(t)
 # Phone-sized Wikimedia images: the original files can be several megabytes.
 COMMONS='https://commons.wikimedia.org/wiki/Special:FilePath/'
 def responsive_images(html):
@@ -134,7 +235,7 @@ def html_escape(x):
 def reading_layout(html):
     html=re.sub(r'(<h2 id="[^"]+">)(\d+\.)\s+',r'\1<span class="sec-num">\2</span> ',html)
     out=[];pos=0
-    starts=[m for m in re.finditer(r'<p><strong>Understanding Check[^<]*</strong></p>|<h2 id="[^"]+"><span class="sec-num">\d+\.</span> Understanding Check[^<]*</h2>',html)]
+    starts=[m for m in re.finditer(r'<p><strong>Understanding Check[^<]*</strong></p>|<h2 id="[^"]+"(?: data-depth="deep")?>(?:<span class="sec-num">\d+\.</span> )?Understanding Check[^<]*</h2>',html)]
     for m in starts:
         if m.start()<pos: continue
         end=len(html)
@@ -149,11 +250,13 @@ def reading_layout(html):
         title=re.sub(r'<[^>]+>','',m.group(0))
         title=re.sub(r'^\s*\d+\.\s*','',title).strip()
         part=re.sub(r'^Understanding Check\s*[:—–-]?\s*','',title).strip()
-        n=len(re.findall(r'<details(?![^>]*figure-attribution)',body))
-        sub=(part+' · ' if part else '')+f'{n} question'+('s' if n!=1 else '')
+        count=lambda b: len(re.findall(r'<details(?![^>]*figure-attribution)',b))
+        n=count(body); nc=count(core_only(body))
+        label_n=lambda k: f'{k} question'+('s' if k!=1 else '')
+        sub=html_escape(part+' · ' if part else '')+(label_n(n) if n==nc else f'<span class="depth-core">{label_n(nc)}</span><span class="depth-deep">{label_n(n)}</span>')
         launch=(f'<button type="button" class="check-launch" aria-haspopup="dialog" data-questions="{n}" data-part="{html_escape(part)}">'
                 '<span class="cl-badge" aria-hidden="true">?</span><span class="cl-text"><strong>Understanding Check</strong>'
-                f'<span class="cl-sub">{html_escape(sub)}</span></span><span class="cl-go">Start</span></button>')
+                f'<span class="cl-sub">{sub}</span></span><span class="cl-go">Start</span></button>')
         out.append('<section class="check-block">'+launch+'<div class="check-body">'+label+body.rstrip('\n')+'</div></section>\n'); pos=end
     out.append(html[pos:])
     return ''.join(out)
@@ -162,7 +265,7 @@ def reading_layout(html):
 def question_ids(html, slug):
     def add(m):
         before=html[:m.start()]
-        p=before.rfind('<p>')
+        p=max(before.rfind('<p>'),before.rfind('<p '))
         stem=re.sub(r'<[^>]+>','',before[p:].split('<span class="mcq-options">')[0])
         stem=re.sub(r'^\s*\d+\.\s*','',stem).strip()
         qid=slug+':'+hashlib.sha1(stem.encode('utf-8')).hexdigest()[:8]
@@ -262,9 +365,60 @@ for path in sorted((ROOT/'lecture-tests').glob('*.md')):
     tests[lecture]={'count':len(data['questions']),'chapters':data['chapters'],'file':emit('test-'+lecture,'(window.DOM_TESTS=window.DOM_TESTS||{})['+json.dumps(lecture)+']='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')}
 # The browser never reads a topic's source, pages, coverage or priority, so the home catalogue leaves them out.
 catalogue=[{k:v for k,v in t.items() if k not in ('html','plain','source','pages','coverage','priority')} for t in topics]
+# Subjects as the browser needs them (chapters not yet written are listed as in preparation).
+def client_subject(sub):
+    keep={k:v for k,v in sub.items() if k not in ('chapterSource','chapterDir','chapters','order')}
+    if sub.get('chapters'):
+        keep['plan']=[{'slug':c['slug'],'title':c['title'],'group':c['group'],'slides':c.get('slides',''),'status':c.get('status','planned')} for c in sub['chapters']]
+    return keep
+subjects_client=[client_subject(sub) for sub in SUBJECTS]
+lecture_slugs=[l['slug'] for sub in SUBJECTS for l in sub.get('lectures',[])]
+assert len(lecture_slugs)==len(set(lecture_slugs)), 'lecture slugs must be unique across subjects'
+known={t['slug'] for t in topics}
+for sub in SUBJECTS:
+    for l in sub.get('lectures',[]):
+        for m in l['modules']:
+            assert m[0] in known or any(c['slug']==m[0] for c in sub.get('chapters',[])), f"lecture {l['slug']}: unknown chapter {m[0]}"
+
+# ---------- Machine-readable academic catalogue (catalogue/knowledge.json) ----------
+# Academic content only (no student data): subjects, chapters, sections with depth and concepts, questions with
+# their concepts, and the concept registry (concepts/<subject>.json) with sources, syllabus references and verification.
+concepts={}
+for cp in sorted((ROOT/'concepts').glob('*.json')):
+    for c in json.loads(cp.read_text(encoding='utf-8'))['concepts']:
+        assert c['id'] not in concepts, f'concept {c["id"]} defined twice'
+        concepts[c['id']]=c
+def question_index(t):
+    qs=[]
+    for m in re.finditer(r'<details class="mcq-answer" data-qid="([^"]+)"([^>]*)>',t['html']):
+        before=t['html'][:m.start()]
+        deep=before.count('<!--deep-->')>before.count('<!--/deep-->')
+        cs=re.search(r'data-concepts="([^"]*)"',m.group(2))
+        qs.append({'id':m.group(1),'depth':'deep' if deep else 'core','concepts':[c.strip() for c in cs.group(1).split(',')] if cs else []})
+    return qs
+problems=[]
+knowledge={'schema':'dominance-knowledge/1','institution':'KNUST School of Medicine and Dentistry','subjects':[],'concepts':list(concepts.values())}
+for sub in SUBJECTS:
+    chs=[]
+    for t in [t for t in topics if t['subject']==sub['id']]:
+        secs=[dict(x,concepts=SECTION_CONCEPTS.get((t['slug'],x['id']),[]),depth=x.get('depth','core')) for x in t['sections']]
+        qs=question_index(t)
+        for ref in [c for x in secs for c in x['concepts']]+[c for q in qs for c in q['concepts']]:
+            if ref not in concepts: problems.append(f"{t['slug']}: unknown concept id {ref}")
+        chs.append({'id':f"{sub['id']}/{t['slug']}",'slug':t['slug'],'title':t['title'],'part':t['group'],
+                    'lectureSource':t['source'],'slides':t['pages'],'hasDeepDive':bool(t.get('depth')),
+                    'status':'draft' if t.get('draft') else 'published','sections':secs,'questions':qs})
+    knowledge['subjects'].append({'id':sub['id'],'name':sub['name'],'lectures':[{'slug':l['slug'],'file':l['file'],'chapters':[m[0] for m in l['modules']]} for l in sub.get('lectures',[])],'chapters':chs})
+for c in concepts.values():
+    for k in ('related','buildsOn'):
+        for ref in c.get(k,[]):
+            if ref not in concepts: problems.append(f"concept {c['id']}: {k} names unknown concept {ref}")
+assert not problems, 'Concept catalogue problems:\n'+'\n'.join(problems)
+(ROOT/'catalogue').mkdir(exist_ok=True)
+(ROOT/'catalogue'/'knowledge.json').write_text(json.dumps(knowledge,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 assets=sorted('assets/'+str(f.relative_to(ROOT/'assets')).replace('\\','/') for f in (ROOT/'assets').rglob('*') if f.is_file() and f.suffix in ('.jpg','.png','.webp','.svg'))
 bundle={'chapters':chapters,'search':search,'core':core,'widgets':widgets,'assets':assets,'tests':tests,'testApp':ver('lecture-test.js')}
-index='window.DOMINANCE_TOPICS='+json.dumps(catalogue,ensure_ascii=False,separators=(',',':'))+';\nwindow.DOM_BUNDLE='+json.dumps(bundle,separators=(',',':'))+';\n'
+index='window.DOMINANCE_TOPICS='+json.dumps(catalogue,ensure_ascii=False,separators=(',',':'))+';\nwindow.DOM_SUBJECTS='+json.dumps(subjects_client,ensure_ascii=False,separators=(',',':'))+';\nwindow.DOM_BUNDLE='+json.dumps(bundle,separators=(',',':'))+';\n'
 (out/'index.js').write_text(index,encoding='utf-8')
 for f in out.glob('*.js'):
     if f.name!='index.js' and f.name not in keep: f.unlink()

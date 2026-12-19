@@ -152,8 +152,12 @@
   function checkProgress(block) {
     const launch = block.querySelector('.check-launch');
     if (!launch) return;
-    const total = Number(launch.dataset.questions) || 0;
-    const done = block.querySelectorAll('.check-body details[open]:not(.figure-attribution)').length;
+    // Only questions that belong to the current learning mode (Core Breakdown / Deep Dive) are counted.
+    const body = block.querySelector('.check-body') || (block === checkBlock ? checkSheet?.querySelector('.check-body') : null);
+    const hidden = document.documentElement.dataset.depth === 'deep' ? '.depth-core' : '.depth-deep';
+    const questions = body ? [...body.querySelectorAll('details:not(.figure-attribution)')].filter(d => !d.closest(hidden)) : [];
+    const total = body && body.querySelector('.depth-deep, .depth-core') ? questions.length : Number(launch.dataset.questions) || 0;
+    const done = questions.filter(d => d.open).length;
     const part = launch.dataset.part;
     const sub = launch.querySelector('.cl-sub'), go = launch.querySelector('.cl-go');
     const count = done ? `${done} of ${total} answered` : `${total} question${total === 1 ? '' : 's'}`;
@@ -230,6 +234,7 @@
     buildCheckSheet();
     blocks.forEach(checkProgress);
   }
+  window.addEventListener('dom:depth', () => main.querySelectorAll('.article-sheet:not(.is-skeleton) .check-block').forEach(checkProgress));
   // ---------- keyboard shortcuts (desktop) ----------
   // [ and ] move between sections, / jumps to search on the library pages.
   document.addEventListener('keydown', e => {

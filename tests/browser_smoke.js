@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Browser regression suite for DOMiNANCE Breakdowns (all 27 CVS chapters).
+ * Browser regression suite for DOMiNANCE Breakdowns (every chapter of every subject).
  *
  * Run from the repository root:  node tests/browser_smoke.js
  * Requires the `playwright` package and a Chromium build (installed in CI).
@@ -72,15 +72,15 @@ async function answerFirstCheck(page) {
   const sheeted = await launch.isVisible().catch(() => false);
   if (sheeted) { await launch.click(); await page.waitForTimeout(260); }
   const scope = sheeted ? page.locator('.check-sheet') : page.locator('.article-text');
-  const option = scope.locator('button.mcq-option').first();
-  let opened;
-  if (await option.count()) {
-    await option.click();
-    opened = await scope.locator('details:not(.figure-attribution)').first().evaluate(d => d.open);
-  } else {
-    await scope.locator('details:not(.figure-attribution) summary').first().click();
-    opened = await scope.locator('details:not(.figure-attribution)').first().evaluate(d => d.open);
-  }
+  // Answer the first question, whatever its kind (multiple choice, recall-first or written answer).
+  const details = scope.locator('details:not(.figure-attribution)').first();
+  const question = details.locator('xpath=preceding-sibling::p[1]');
+  const reveal = question.locator('.recall-reveal');
+  if (await reveal.count()) await reveal.click();
+  const option = question.locator('button.mcq-option').first();
+  if (await option.count()) await option.click();
+  else await details.locator('summary').click();
+  const opened = await details.evaluate(d => d.open);
   if (sheeted) { await page.locator('.check-sheet .cs-done').click(); await page.waitForTimeout(260); }
   return opened;
 }
@@ -89,7 +89,9 @@ async function openReader(page) {
   if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
 }
 
-const chapterUrl = slug => '#/physiology/cvs/' + slug;
+const GUARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'content_guards.json'), 'utf8'));
+const subjectOf = {};   // slug → subject route, filled from the catalogue
+const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
 
 (async () => {
   const server = await serve();
@@ -106,10 +108,12 @@ const chapterUrl = slug => '#/physiology/cvs/' + slug;
     const checks = [...doc.querySelectorAll('details')].filter(d => !d.classList.contains('figure-attribution')).length;
     // Last words of the chapter as rendered, independent of the search index being tested.
     const words = doc.body.textContent.replace(/\s+/g, ' ').trim().split(' ');
-    return { slug: t.slug, title: t.title, checks, tail: words.slice(-6).join(' ').toLowerCase() };
+    return { slug: t.slug, subject: t.subject || 'cvs', title: t.title, checks, tail: words.slice(-6).join(' ').toLowerCase() };
   }));
   await probe.context().close();
-  check(topics.length === 27, `catalogue has ${topics.length} chapters, expected 27`);
+  topics.forEach(t => { subjectOf[t.slug] = t.subject; });
+  check(topics.length === GUARDS.expected_chapters, `catalogue has ${topics.length} chapters, expected ${GUARDS.expected_chapters}`);
+  check(topics.filter(t => t.subject === 'cvs').length === 27, 'CVS should keep its 27 chapters');
 
   // ---------- 1. Every chapter at every width ----------
   section('All chapters render inside the article at 320–1280 px');
@@ -342,9 +346,9 @@ const chapterUrl = slug => '#/physiology/cvs/' + slug;
     const page = await newPage(browser, base, { viewport: { width: 390, height: 800 } });
     await page.goto(base + '/#/', { waitUntil: 'load' });
     check((await page.locator('h1').innerText()).includes('Complex concepts.'), 'platform home heading missing');
-    check(await page.locator('.platform-available').count() === 1, 'CVS system card missing');
+    check(await page.locator('.platform-available').count() === 2 && await page.locator('.platform-available[href="#/physiology/cvs"]').count() === 1, 'CVS and Respiratory system cards missing');
     check(await page.locator('.platform-upcoming a').count() === 0, 'unavailable systems are linked');
-    await page.locator('.platform-available').click(); await page.waitForTimeout(60);
+    await page.locator('.platform-available[href="#/physiology/cvs"]').click(); await page.waitForTimeout(60);
     check((await page.locator('h1').innerText()).includes('Cardiovascular Physiology'), 'CVS landing heading missing');
     check((await page.locator('.hero-chip').innerText()).includes('6 lecture documents'), 'CVS lecture count missing');
     check(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 2, 'CVS landing overflows');
@@ -390,7 +394,7 @@ const chapterUrl = slug => '#/physiology/cvs/' + slug;
       return page.locator('.topic-card h3').allTextContents();
     };
     check((await search('Bainbridge')).includes('Cardiovascular Reflexes'), 'search for "Bainbridge" failed');
-    for (const t of topics) {
+    for (const t of topics.filter(t => t.subject === 'cvs')) {
       check((await search(t.tail)).includes(t.title), `${t.slug}: search cannot find text at the end of the chapter ("${t.tail}")`);
     }
     check((await search('zzzz-no-such-topic')).length === 0 && await page.locator('.empty').count() === 1, 'empty search state missing');
@@ -514,7 +518,7 @@ const chapterUrl = slug => '#/physiology/cvs/' + slug;
     check(landed.hash.includes('cardiac-conduction') && Math.abs(landed.top ?? 999) < 160, `"Learn it fully" did not open Cardiac Conduction §5 (${JSON.stringify(landed)})`);
     const ids = await page.evaluate(() => Object.fromEntries(window.DOMINANCE_TOPICS.map(t => [t.slug, t.sections.map(s => s.id)])));
     const badLinks = await page.evaluate(ids => Object.entries(window.DOM_GLOSSARY).filter(([, v]) => v[3]).filter(([, v]) => {
-      const m = v[3].match(/cvs\/([a-z0-9-]+)\?section=(.+)$/); return !m || !(ids[m[1]] || []).includes(m[2]); }).map(([k]) => k), ids);
+      const m = v[3].match(/physiology\/[a-z-]+\/([a-z0-9-]+)\?section=(.+)$/); return !m || !(ids[m[1]] || []).includes(m[2]); }).map(([k]) => k), ids);
     check(badLinks.length === 0, `tooltip links to missing sections: ${badLinks.join(', ')}`);
     const unlinked = await page.evaluate(() => Object.entries(window.DOM_GLOSSARY).filter(([, v]) => !v[3]).map(([k]) => k));
     check(unlinked.length === 0, `tooltips without a "Learn it fully" section: ${unlinked.join(', ')}`);
@@ -872,6 +876,81 @@ const chapterUrl = slug => '#/physiology/cvs/' + slug;
     }
     check(page.pageErrors.length === 0, `offline: page errors ${page.pageErrors.join('; ')}`);
     await ctx.close();
+  }
+
+  // ---------- Learning modes: Core Breakdown and Deep Dive ----------
+  section('Respiratory preview: subject page, Core Breakdown / Deep Dive, explore deeper, recall-first questions');
+  {
+    const page = await newPage(browser, base, { viewport: { width: 1280, height: 860 } });
+    await openRoute(page, base, '#/');
+    check(await page.locator('a[href="#/physiology/respiratory"]').count() >= 1, 'home page does not link to Respiratory');
+    await openRoute(page, base, '#/physiology/respiratory?view=topics');
+    check(await page.locator('.subject-overview .so-step').count() === 5, 'Respiratory overview should show 5 linked steps');
+    check(await page.locator('.topic-card[href*="resp-mechanics"]').count() === 1, 'Chapter 1 card missing');
+    check(await page.locator('.topic-planned').count() === 15, 'planned chapters should show as in preparation');
+    check(await page.locator('.topic-planned a, a.topic-planned').count() === 0, 'planned chapters must not link anywhere');
+    await openRoute(page, base, chapterUrl('resp-mechanics'));
+    const depth = () => page.evaluate(() => document.documentElement.dataset.depth);
+    const visible = sel => page.locator(sel).evaluateAll(els => els.filter(e => e.getClientRects().length).length);
+    check(await depth() === 'core', `a new student should start in Core Breakdown (got ${await depth()})`);
+    check(await page.locator('.article-sheet .depth-switch button[data-depth-set="core"]').getAttribute('aria-pressed') === 'true', 'Core button not pressed');
+    check(await visible('.deep-section') === 0, 'Deep Dive sections are visible in Core Breakdown');
+    check(await visible('.toc a.depth-deep') === 0, 'Deep Dive sections are listed in the Core contents');
+    const explore = page.locator('.explorable .explore-toggle').first();
+    check(await explore.isVisible(), 'Explore deeper opener is not visible in Core');
+    check(!(await page.locator('.explorable .deep-body').first().isVisible()), 'Explore deeper content should start closed');
+    await explore.click();
+    check(await page.locator('.explorable .deep-body').first().isVisible() && await explore.getAttribute('aria-expanded') === 'true', 'Explore deeper did not open');
+    check(await depth() === 'core', 'opening one Explore deeper block should not switch the whole chapter');
+    // Switching keeps the reading position.
+    const anchor = page.locator('#inspiration-step-by-step');
+    await anchor.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    const before = await anchor.evaluate(el => el.getBoundingClientRect().top);
+    // Click the switch in the sticky contents panel, as a student would mid-chapter.
+    const tocDeep = page.locator('.toc .depth-switch button[data-depth-set="deep"]');
+    check(await tocDeep.isVisible(), 'the contents panel should offer the learning-mode switch');
+    await tocDeep.click();
+    await page.waitForTimeout(80);
+    check(await depth() === 'deep', 'Deep Dive button did not switch mode');
+    const after = await anchor.evaluate(el => el.getBoundingClientRect().top);
+    check(Math.abs(after - before) < 40, `switching to Deep Dive lost the reading position (${before} → ${after})`);
+    check(await visible('.deep-section') === 2, 'Deep Dive sections did not appear');
+    check(await visible('.explore-toggle') === 0, 'Explore deeper buttons should not show in Deep Dive');
+    check(/13 questions/.test(await page.locator('.check-launch .cl-sub').first().innerText()), 'Deep Dive question count should be 13');
+    await page.reload(); await page.waitForTimeout(150);
+    check(await depth() === 'deep', 'learning mode was not remembered');
+    await openRoute(page, base, '#/physiology/respiratory?view=topics');
+    await page.fill('#search', 'transpulmonary');
+    await page.waitForFunction(() => window.DOM_SEARCH, null, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(30);
+    check((await page.locator('.topic-card h3').allTextContents()).some(x => /How We Breathe/.test(x)), 'Respiratory search cannot find Chapter 1');
+    await openRoute(page, base, chapterUrl('resp-mechanics'));
+    await page.locator('.article-sheet .depth-switch button[data-depth-set="core"]').click();
+    check(/10 questions/.test(await page.locator('.check-launch .cl-sub').first().innerText()), 'Core question count should be 10');
+    // ?depth= link opens a mode without changing the saved choice for other chapters.
+    await openRoute(page, base, chapterUrl('resp-mechanics') + '?depth=deep');
+    check(await depth() === 'deep', '?depth=deep did not open Deep Dive');
+    // Recall first.
+    await page.locator('.article-sheet .depth-switch button[data-depth-set="core"]').click();
+    await page.locator('.check-launch').first().click(); await page.waitForTimeout(260);
+    const recall = page.locator('.check-sheet p[data-recall]').first();
+    check(!(await recall.locator('button.mcq-option').first().isVisible()), 'recall-first question shows its options before the student tries');
+    await recall.locator('.recall-reveal').click();
+    check(await recall.locator('button.mcq-option').first().isVisible(), 'Show options did not reveal the options');
+    await page.locator('.check-sheet .sheet-close').click(); await page.waitForTimeout(200);
+    // Breathing-cycle widget and pneumothorax option.
+    const w = page.locator('[data-widget="breathing-cycle"]');
+    check(await w.getAttribute('data-ready') === '1', 'breathing-cycle widget did not render');
+    await w.locator('.br-next').click(); await w.locator('.br-next').click();
+    check(/End of inspiration/.test(await w.locator('.tw-step-title').innerText()), 'breathing-cycle step 3 should be end of inspiration');
+    check(/−6/.test(await w.locator('.br-bars').textContent()), 'end of inspiration should show −6 mmHg');
+    await w.locator('.br-pneumo').click();
+    check(/Pneumothorax/.test(await w.locator('.tw-step-title').innerText()) && await w.locator('.br-next').isDisabled(), 'pneumothorax option failed');
+    // A CVS chapter is unaffected by the depth engine.
+    await openRoute(page, base, chapterUrl('cardiac-cycle'));
+    check(await page.locator('.depth-switch').count() === 0, 'CVS chapters should not show the learning-mode switch yet');
+    check(page.pageErrors.length === 0, `learning modes: page errors ${page.pageErrors.join('; ')}`);
+    await page.context().close();
   }
 
   await browser.close();

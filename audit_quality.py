@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic structural audit for the CVS chapters.
+"""Deterministic structural audit for every subject's chapters (CVS, Respiratory, ...).
 
 Checks markup integrity, Understanding Check completeness, section anchors,
 figure accessibility/credits, student-facing wording and regression guards.
@@ -26,7 +26,7 @@ DEVELOPER_PHRASES = [
 ]
 
 CHECK_RE = re.compile(
-    r'<p>(?P<question>(?:(?!</?p\b).)*?)</p>\s*'
+    r'<p(?:\s[^>]*)?>(?P<question>(?:(?!</?p\b).)*?)</p>\s*'
     r'<details(?P<attrs>[^>]*)>\s*<summary[^>]*>(?P<summary>.*?)</summary>(?P<answer>.*?)</details>',
     re.S)
 DETAILS_OPEN_RE = re.compile(r'<details(?![^>]*figure-attribution)(?:\s[^>]*)?>')
@@ -113,8 +113,8 @@ def audit_chapter(slug, html, sections, guards=None):
         elif words < 8:
             warnings.append(f'{slug}: check {n} answer is very brief ({words} words); review for explanation quality')
 
-    if 'Chapter Essentials' not in html:
-        errors.append(f'{slug}: missing closing Chapter Essentials summary')
+    if 'Chapter Essentials' not in html and 'Lock It In' not in html:
+        errors.append(f'{slug}: missing closing summary (Chapter Essentials or Lock It In)')
 
     if not sections:
         errors.append(f'{slug}: no sections')
@@ -154,37 +154,83 @@ def audit_chapter(slug, html, sections, guards=None):
     return errors, warnings, stats
 
 
+def audit_depth(slug, topic, guards):
+    """Checks for chapters written with Core Breakdown / Deep Dive markers."""
+    errors = []
+    html = topic['html']
+    if html.count('<!--deep-->') != html.count('<!--/deep-->'):
+        errors.append(f'{slug}: unbalanced Deep Dive markers')
+    for leftover in (':::', '{deep}', '{syllabus}'):
+        if leftover in strip_tags(html):
+            errors.append(f'{slug}: unrendered authoring marker "{leftover}" in student text')
+    core = re.sub(r'<!--deep-->.*?<!--/deep-->', '', html, flags=re.S)
+    if nesting_errors(core):
+        errors.append(f'{slug}: Core Breakdown markup is broken once Deep Dive passages are removed')
+    core_checks = len(CHECK_RE.findall(core))
+    if core_checks < guards.get('minimum_core_checks', 1):
+        errors.append(f'{slug}: Core Breakdown has {core_checks} Understanding Checks; '
+                      f'expected at least {guards.get("minimum_core_checks", 1)}')
+    for s in topic['sections']:
+        inside_deep = s.get('depth') == 'deep'
+        if not inside_deep and f'id="{s["id"]}"' not in core:
+            errors.append(f'{slug}: core section #{s["id"]} disappears in Core Breakdown')
+    return errors, core_checks
+
+
 def run(root=ROOT):
     with (root / 'CVS_TOPIC_MAP.csv').open(encoding='utf-8') as f:
         rows = list(csv.DictReader(f))
     topics = load_bundle(root / 'content.js')
     guards = json.loads((root / 'tests' / 'content_guards.json').read_text(encoding='utf-8'))
     diagrams = load_diagrams(root / 'figures.js')
+    subjects = {}
+    for path in sorted((root / 'subjects').glob('*.json')):
+        subj = json.loads(path.read_text(encoding='utf-8'))
+        subjects[subj['id']] = subj
     errors, warnings, inventory = [], [], []
+    words = lambda text: re.findall(r'\w+', html_lib.unescape(text).lower())
 
-    if len(rows) != len(topics):
-        errors.append(f'CVS_TOPIC_MAP.csv lists {len(rows)} chapters but content.js has {len(topics)}')
-    if len(rows) != guards.get('expected_chapters', len(rows)):
-        errors.append(f'expected {guards["expected_chapters"]} chapters, found {len(rows)}')
-
-    for row, topic in zip(rows, topics):
-        slug = row['slug']
-        if topic['slug'] != slug:
-            errors.append(f'{slug}: content.js order does not match CVS_TOPIC_MAP.csv ({topic["slug"]})')
+    cvs_topics = [t for t in topics if t.get('subject', 'cvs') == 'cvs']
+    if len(rows) != len(cvs_topics):
+        errors.append(f'CVS_TOPIC_MAP.csv lists {len(rows)} chapters but content.js has {len(cvs_topics)} CVS chapters')
+    if len(topics) != guards.get('expected_chapters', len(topics)):
+        errors.append(f'expected {guards["expected_chapters"]} chapters in total, found {len(topics)}')
+    for row, topic in zip(rows, cvs_topics):
+        if topic['slug'] != row['slug']:
+            errors.append(f'{row["slug"]}: content.js order does not match CVS_TOPIC_MAP.csv ({topic["slug"]})')
         if not row['source_primary'] or not row['source_pages']:
-            errors.append(f'{slug}: missing lecture source metadata')
-        source = (root / f'{slug}.md').read_text(encoding='utf-8')
-        words = lambda text: re.findall(r'\w+', html_lib.unescape(text).lower())
+            errors.append(f'{row["slug"]}: missing lecture source metadata')
+
+    for topic in topics:
+        slug = topic['slug']
+        subj = subjects.get(topic.get('subject', 'cvs'))
+        if subj is None:
+            errors.append(f'{slug}: unknown subject "{topic.get("subject")}"')
+            continue
+        source_path = root / subj.get('chapterDir', '.') / f'{slug}.md'
+        if not source_path.exists():
+            errors.append(f'{slug}: source file {source_path.relative_to(root)} missing')
+            continue
+        source = source_path.read_text(encoding='utf-8')
         if words(strip_tags(topic['html']))[-25:] != words(topic['plain'])[-25:]:
             errors.append(f'{slug}: search text does not include the end of the chapter')
-        e, w, stats = audit_chapter(slug, topic['html'], topic['sections'], guards['chapters'].get(slug))
+        chapter_guards = guards['chapters'].get(slug)
+        if subj['id'] != 'cvs' and chapter_guards is None:
+            errors.append(f'{slug}: no regression guard in tests/content_guards.json')
+        e, w, stats = audit_chapter(slug, topic['html'], topic['sections'], chapter_guards)
+        if topic.get('depth'):
+            de, core_checks = audit_depth(slug, topic, chapter_guards or {})
+            e += de
+            stats['core_checks'] = core_checks
         errors += e
         warnings += w
-        inventory.append({'chapter': int(row['order']), 'slug': slug,
+        order = next((i for i, r in enumerate(rows, 1) if r['slug'] == slug), None) if subj['id'] == 'cvs' else \
+            next((i for i, c in enumerate(subj.get('chapters', []), 1) if c['slug'] == slug), None)
+        inventory.append({'subject': subj['id'], 'chapter': order, 'slug': slug,
                           'words': len(re.findall(r'\b[\w-]+\b', source)), **stats})
 
     for slug, html in diagrams.items():
-        if slug not in {r['slug'] for r in rows}:
+        if slug not in {t['slug'] for t in topics}:
             errors.append(f'figures.js: diagram for unknown chapter "{slug}"')
         for problem in nesting_errors(html):
             errors.append(f'figures.js[{slug}]: markup {problem}')

@@ -1,0 +1,41 @@
+syllabus_ref,objective,target_breakdown,status,notes
+4.0,Balance between alveolar ventilation and perfusion (stressed throughout),resp-vq; resp-ventilation,planned,Thread through Parts 2–3; Chapter 7 is the anchor.
+4.1,"Basic structures: ribs, intercostal muscles, pleurae, diaphragm",resp-mechanics,covered (draft),§ The parts of the respiratory pump
+4.1,A single breath,resp-mechanics,covered (draft),"§ Inspiration, step by step; breathing-cycle visual"
+4.1,The need to change alveolar pressure,resp-mechanics,covered (draft),§ The one rule; § Four pressures
+4.1,Muscular forces involved in inspiration,resp-mechanics,covered (draft),§ The parts of the respiratory pump; § Inspiration
+4.1,Expiration and significance of FRC,resp-mechanics,covered (draft),§ Expiration; Deep Dive: why FRC matters (syllabus)
+4.1,Intrapleural and intraoesophageal pressure at the beginning of inspiration,resp-mechanics,covered (draft),Deep Dive section: intraoesophageal pressure (−5 cmH2O at FRC)
+4.1,Concept of opposing recoil from lungs and chest wall,resp-mechanics,covered (draft),§ Why the lung stays open: two springs and a seal
+4.1,Compliance: definition and measurement,resp-compliance,planned,Include static pressure–volume curve via oesophageal balloon (syllabus gap).
+4.1,Elastic fibres in the lung; surface tension; surfactant,resp-compliance,planned,
+4.1,Law of Laplace,resp-compliance,planned,Syllabus gap: not in lecture. Deep Dive with worked example.
+4.1,Resistance: intraoesophageal and alveolar pressure during respiration,resp-airways,planned,Intraoesophageal and alveolar curves introduced in Chapter 1 (Deep Dive); developed here.
+4.1,Total pulmonary resistance; airway and lung tissue resistance,resp-airways,planned,
+4.1,Work of ventilation: how calculated; inspiration vs elastic recoil and resistance; expiration from recoil; why expiration is passive; work moving the chest wall,resp-airways,planned,Why expiration is passive is already taught in Chapter 1.
+4.2,O2 in solution; partial pressure,resp-oxygen-transport,planned,"Syllabus gap: O2 content, saturation, capacity and partial pressure defined separately."
+4.2,"Hb structure and reactions; O2 capacity, saturation, content; anaemia and polycythaemia",resp-oxygen-transport,planned,
+4.2,Dissociation curve: saturation and content; cause of shape; significance of shape,resp-oxygen-transport,planned,
+4.2,"Fetal Hb and myoglobin; Bohr shift; 2,3-DPG; working range in tissues",resp-curve-shifts,planned,"Slide 53 flag (exercise and 2,3-DPG)."
+4.2,Carbon monoxide: consequences of its chemical properties,resp-curve-shifts,planned,
+4.3,"CO2 carriage: solution, bicarbonate, carbamino; carbonic anhydrase; role of Hb; interaction with O2 transport",resp-co2-transport,planned,
+4.3,Consequences for diffusion and for the effect of ventilation changes,resp-co2-transport,planned,
+4.3,pH regulation: quantitative acid production and elimination; short-term buffering of respiratory acid; longer-term buffering of metabolic acids; role of ventilation,resp-acid-base,planned,Syllabus gap: quantitative acid–base and buffering (Henderson–Hasselbalch).
+4.3,"Gas exchange ratio and respiratory quotient (fuel, ventilation, acid–base)",resp-co2-transport; resp-ventilation,planned,Syllabus gap: not in lecture.
+4.4,Gas changes in alveolar ventilation and in blood passing the lungs,resp-ventilation; resp-diffusion,planned,
+4.4,Fick equation and pulmonary blood flow (cardiac output),resp-diffusion,planned,Syllabus gap: quantitative Fick equations. Link to CVS cardiac output measurement chapter.
+4.4,"Pulmonary diffusing capacity: concept, measurement, inadequacy",resp-diffusion,planned,Syllabus gap: measurement (CO single-breath). Slide 71 flag.
+4.5,Need for V/Q balance; gradients of ventilation and perfusion; consequences for O2 and CO2; local reflexes reducing mismatch,resp-vq,planned,Slide 74 flag. Local reflexes link to CVS pulmonary chapter §5.
+4.6,"Transection experiments and the basic centre model (inspiratory, expiratory, apneustic, pneumotaxic)",resp-neural-control,planned,
+4.6,"Evidence for the model and modern views of a ""centre""",resp-neural-control,planned,"Syllabus gap: modern control (pre-Bötzinger complex, central pattern generator)."
+4.6,Hering–Breuer reflexes and their role in humans,resp-neural-control,planned,
+4.7,"Whole-body responses to hypercapnia, acidaemia, asphyxia and hypoxia; difficulty testing a single stimulus",resp-chemical-control,planned,
+4.7,"Peripheral and central chemoreceptors: site, environment, sensitivity, mechanism",resp-chemical-control,planned,Syllabus gap: sensitivity curves and interactions.
+4.7,Interaction of chemoreceptors; cardiovascular effects,resp-chemical-control,planned,Link to CVS chemoreceptor reflexes.
+4.7,Cough and sneeze reflex,resp-neural-control,planned,
+4.7,Hypoxia; oxygen treatment; hypercapnia and hypocapnia,resp-hypoxia; resp-acid-base,planned,Oxygen therapy is clinically sensitive: verify against current guidance before release.
+4.8,Asphyxia; drowning,resp-hypoxia; resp-environments,planned,
+4.8,Periodic breathing; Cheyne–Stokes respiration,resp-chemical-control,planned,Syllabus gap: not in lecture.
+4.9,Altitude (>3000 m): low alveolar PO2; acute and chronic ventilatory response; natives,resp-altitude,planned,Syllabus gap: comprehensive acclimatisation.
+4.9,"Altitude: gas transfer, polycythaemia, curve shift; cardiovascular response; hypoxic vasoconstriction and pulmonary hypertension",resp-altitude,planned,
+4.9,Diving and hyperbaric chambers: barotrauma; nitrogen narcosis; oxygen toxicity; work of breathing; decompression sickness,resp-environments,planned,Syllabus gap: barotrauma and hyperbaric chambers.

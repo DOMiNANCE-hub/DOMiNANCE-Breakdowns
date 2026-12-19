@@ -1,6 +1,6 @@
 {
   "_about": "Regression guards carried over from the retired milestone workflows. Edit deliberately: when a chapter is rebuilt, update its entry in the same pull request and explain why. minimum_checks prevents accidental loss of Understanding Checks; it is not a target and may be changed when a chapter is redesigned.",
-  "expected_chapters": 27,
+  "expected_chapters": 28,
   "minimum_figure_credits": 21,
   "chapters": {
     "cv-introduction": {
@@ -280,6 +280,22 @@
         "ductus venosus",
         "Ligamentum arteriosum",
         "2,3-BPG"
+      ]
+    },
+    "resp-mechanics": {
+      "minimum_checks": 13,
+      "minimum_core_checks": 10,
+      "required": [
+        "transpulmonary pressure",
+        "−2.5 mmHg",
+        "Boyle",
+        "pneumothorax",
+        "C3–C5",
+        "intraoesophageal"
+      ],
+      "forbidden": [
+        "{deep}",
+        ":::"
       ]
     }
   }
