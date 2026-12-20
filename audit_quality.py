@@ -29,7 +29,8 @@ CHECK_RE = re.compile(
     r'<p(?:\s[^>]*)?>(?P<question>(?:(?!</?p\b).)*?)</p>\s*'
     r'<details(?P<attrs>[^>]*)>\s*<summary[^>]*>(?P<summary>.*?)</summary>(?P<answer>.*?)</details>',
     re.S)
-DETAILS_OPEN_RE = re.compile(r'<details(?![^>]*figure-attribution)(?:\s[^>]*)?>')
+# Figure credits and the optional breathing model are disclosures outside the quiz.
+DETAILS_OPEN_RE = re.compile(r'<details(?![^>]*(?:figure-attribution|breath-model))(?:\s[^>]*)?>')
 
 
 def strip_tags(html):

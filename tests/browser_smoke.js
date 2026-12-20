@@ -108,7 +108,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
   await probe.addScriptTag({ url: base + '/content.js' });
   const topics = await probe.evaluate(() => window.DOMINANCE_TOPICS.map(t => {
     const doc = new DOMParser().parseFromString(t.html, 'text/html');
-    const checks = [...doc.querySelectorAll('details')].filter(d => !d.classList.contains('figure-attribution')).length;
+    const checks = [...doc.querySelectorAll('details')].filter(d => !d.matches('.figure-attribution,.breath-model')).length;
     // Last words of the chapter as rendered, independent of the search index being tested.
     const words = doc.body.textContent.replace(/\s+/g, ' ').trim().split(' ');
     return { slug: t.slug, subject: t.subject || 'cvs', title: t.title, checks, tail: words.slice(-6).join(' ').toLowerCase() };
@@ -127,7 +127,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       const r = await page.evaluate(() => {
         const sheet = document.querySelector('.article-sheet');
         const text = document.querySelector('.article-text');
-        const checks = [...document.querySelectorAll('#main details')].filter(d => !d.classList.contains('figure-attribution'));
+        const checks = [...document.querySelectorAll('#main details')].filter(d => !d.matches('.figure-attribution,.breath-model'));
         return {
           h1: document.querySelector('.article-sheet h1')?.textContent.trim(),
           overflow: document.documentElement.scrollWidth - innerWidth,
@@ -913,7 +913,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     check(await visible('.toc a.depth-deep') === 0, 'Deep Dive sections are listed in the Core contents');
     check(await visible('.explore-toggle,.deep-block')===0,'Core interrupted by Deep Dive material');
     check((await page.locator('#reader-panel .article-source').textContent()).includes('Respiration.pdf · Slides 2–4, 7–9, 11'),'missing slide references');
-    check(await visible('.breath-guide svg')===4,'missing explanatory diagrams');
+    check(await visible('.breath-guide svg')===2,'expected diaphragm and pleural diagrams');
     check(await page.locator('#reader-panel select').count()===0,'native menu in preferences');
     await openReader(page);
     await page.click('.reader-focus');
@@ -932,7 +932,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     check(await depth() === 'deep', 'Deep Dive button did not switch mode');
     const after = await anchor.evaluate(el => el.getBoundingClientRect().top);
     check(Math.abs(after - before) < 40, `switching to Deep Dive lost the reading position (${before} → ${after})`);
-    check(await visible('.deep-block h3')===3,'missing explanation in Deep Dive');
+    check(await visible('.deep-block h3')===4,'missing explanation in Deep Dive');
     check(await visible('.deep-section') === 2, 'Deep Dive sections did not appear');
     check(await visible('.explore-toggle') === 0, 'Explore deeper buttons should not show in Deep Dive');
     check(/13 questions/.test(await page.locator('.check-launch .cl-sub').first().innerText()), 'Deep Dive question count should be 13');
@@ -974,6 +974,9 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     // Breathing-cycle widget and pneumothorax option.
     const w = page.locator('[data-widget="breathing-cycle"]');
     check(await w.getAttribute('data-ready') === '1', 'breathing-cycle widget did not render');
+    check(!await w.isVisible(), 'breathing model should be optional');
+    await page.locator('.breath-model > summary').click();
+    check(await w.isVisible(), 'optional model failed to open');
     await w.locator('.br-next').click(); await w.locator('.br-next').click();
     check(/End of inspiration/.test(await w.locator('.tw-step-title').innerText()), 'breathing-cycle step 3 should be end of inspiration');
     check(/−6/.test(await w.locator('.br-bars').textContent()), 'end of inspiration should show −6 mmHg');

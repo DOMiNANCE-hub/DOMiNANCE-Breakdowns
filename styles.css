@@ -1161,7 +1161,7 @@ html:has(#reader-panel[open]){overflow:hidden}
 /* Lesson diagrams inherit the reading theme. */
 .breath-guide{max-width:400px;margin:1.35em auto;color:var(--text)}
 .breath-guide svg{display:block;width:100%;font:650 14px "DM Sans",sans-serif}
-.breath-answer summary{cursor:pointer;font-weight:700;color:var(--blue);padding:10px 0}
+.breath-model > summary{cursor:pointer;font-weight:700;color:var(--blue);padding:10px 0}
 .auto-number .deep-block{background:transparent;border:0;padding:0;margin:1em 0}
 .auto-number .syllabus-line,.auto-number h2[data-depth="deep"]::after{display:none}
 .article-sheet:has(.auto-number)>.article-summary{display:none}
