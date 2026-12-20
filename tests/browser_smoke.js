@@ -86,7 +86,10 @@ async function answerFirstCheck(page) {
 }
 async function openReader(page) {
   const toggle = page.locator('.reader-toggle');
-  if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+  if (await page.locator('#reader-panel[open]').count()) return;
+  await toggle.focus(); // scrolling down hides the mobile header until focus or upward movement
+  await toggle.click();
+  await page.locator('#reader-panel[open]').waitFor();
 }
 
 const GUARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'content_guards.json'), 'utf8'));
@@ -248,7 +251,9 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
         return m ? { label: m[1], index: Number(m[2]), total: Number(m[3]) } : null;
       };
       for (const [mode, label] of [['section', 'Section'], ['presentation', 'Card']]) {
+        await openReader(page);
         await page.locator(`button[data-reader-mode="${mode}"]`).click();
+        await page.locator('.reader-done').click();
         const at = await position();
         check(at && at.label === label && at.total === expected,
           `${where}: ${mode} shows "${await page.locator('#reader-position').innerText()}", expected "${label} n of ${expected}"`);
@@ -258,7 +263,9 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
           await page.locator('#reader-next').click();
           check((await position())?.index === at.index + 1, `${where}: ${mode} next failed`);
         }
+        await openReader(page);
         await page.locator('button[data-reader-mode="continuous"]').click();
+        await page.locator('.reader-done').click();
         check((await visibleGroups()).hidden === 0, `${where}: continuous mode did not restore all content after ${mode}`);
       }
       if (check(await page.locator('.article-text .check-block').count() > 0, `${where}: no Understanding Check inside the article`)) {
@@ -269,12 +276,15 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     await openRoute(page, base, chapterUrl('cardiac-cycle'));
     await openReader(page);
     await page.locator('button[data-reader-mode="presentation"]').click();
+    await page.locator('.reader-done').click();
+    if (await page.locator('#reader-prev').isDisabled()) await page.locator('#reader-next').click();
     await page.locator('#reader-prev').click();
     const before = Number((await page.locator('#reader-position').innerText()).match(/Card (\d+)/)[1]);
     // Known limitation (pre-existing): arrow keys are only handled while focus is inside the article on a
     // non-button element, so the handler is exercised directly here rather than through real focus.
     await page.locator('.article-sheet').dispatchEvent('keydown', { key: 'ArrowRight' });
     check((await page.locator('#reader-position').innerText()).startsWith(`Card ${before + 1} of`), 'Cards mode: ArrowRight did not advance');
+    await openReader(page);
     await page.locator('#reader-size').selectOption('120');
     check(await page.locator('html').getAttribute('data-reader-scale') === '120', 'text size control failed');
     await page.reload(); await page.waitForTimeout(100);
@@ -938,6 +948,20 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     await recall.locator('.recall-reveal').click();
     check(await recall.locator('button.mcq-option').first().isVisible(), 'Show options did not reveal the options');
     await page.locator('.check-sheet .sheet-close').click(); await page.waitForTimeout(200);
+    // In-reader preferences and the mobile contents must follow the chosen depth.
+    const firstHeading=page.locator('.article-text > h2').first();
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    await page.waitForTimeout(250);
+    const y0=await firstHeading.evaluate(el=>el.getBoundingClientRect().top);
+    await openReader(page);
+    check(Math.abs(await firstHeading.evaluate(el=>el.getBoundingClientRect().top)-y0)<2,'settings displaced the text');
+    check(await page.locator('#section-sheet a').count()===9,'expected nine Core links');
+    await page.click('.reader-depth [data-depth-set="deep"]');
+    await page.keyboard.press('Escape');
+    check(!await page.locator('#reader-panel').isVisible(),'Escape failed to close preferences');
+    check(await page.locator('#section-sheet a').count()===11,'Deep Dive chapters missing in mobile contents');
+    await page.click('.article-sheet .depth-switch [data-depth-set="core"]');
+    check(await page.locator('#section-sheet a').count()===9,'Core retained Deep Dive chapters');
     // Breathing-cycle widget and pneumothorax option.
     const w = page.locator('[data-widget="breathing-cycle"]');
     check(await w.getAttribute('data-ready') === '1', 'breathing-cycle widget did not render');

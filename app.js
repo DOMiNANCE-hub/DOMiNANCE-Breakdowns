@@ -229,7 +229,7 @@
       `<div class="article-layout"><article class="article-sheet${skeleton ? ' is-skeleton' : ''}"${skeleton ? ' aria-busy="true"' : ''}>` +
       `<p class="article-kicker">${esc(groupName)} · Chapter ${chapterNo} of ${chapterOf}</p><h1>${esc(t.title)}</h1>` +
       (t.depth ? depthSwitch() : '') +
-      `<div class="article-summary"><span class="article-meta">${meta}</span>${skeleton ? '<span class="reader-toolbar-space" aria-hidden="true"></span>' : ''}${sourceLecture ? `<span class="article-source">From ${esc(sourceLecture.file)}${scope ? `, slides ${esc(scope[1])}` : ''}</span>` : ''}</div>` +
+      `<div class="article-summary"><span class="article-meta">${meta}</span>${sourceLecture ? `<span class="article-source">From ${esc(sourceLecture.file)}${scope ? `, slides ${esc(scope[1])}` : ''}</span>` : ''}</div>` +
       `<div class="mobile-sections"><label for="sections-select" class="group-label">Jump to a section</label><select id="sections-select"><option value="">Select section…</option>${t.sections.map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')}</select></div>` +
       `<div class="article-text${S.depthModes ? ' auto-number' : ''}">${window.DOM_DIAGRAMS?.[t.slug] || ''}${skeleton ? '<p class="skeleton-note" role="status">Loading this breakdown…</p><div class="skeleton-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : html}</div>` +
       `<footer class="article-end">${next ? `<a class="next-card" href="${topicUrl(next.slug, sourceLecture?.slug)}"><span class="next-label">Next breakdown</span><span class="next-title">${esc(next.title)}</span></a>` : `<a class="next-card" href="${baseUrl}"><span class="next-label">You’ve reached the last breakdown</span><span class="next-title">Back to all ${esc(S.short)} topics</span></a>`}` +
@@ -267,7 +267,7 @@
     const text = main.querySelector('.article-text'), meta = main.querySelector('.article-meta');
     if (!text || !meta || !main.querySelector('.depth-switch')) return;   // only chapters written in two learning modes
     const visible = el => !el.closest(currentDepth() === 'core' ? '.depth-deep' : '.depth-core');
-    const words = (text.innerText || text.textContent || '').split(/\s+/).filter(Boolean).length;
+    const words = [...text.querySelectorAll('p,li,td')].filter(el=>visible(el)&&!el.closest('.check-block')&&!el.parentElement.closest('li,td')).reduce((sum,el)=>sum+el.textContent.trim().split(/\s+/).length,0);
     const sections = [...text.querySelectorAll('h2[id]')].filter(visible).length;
     const qs = [...main.querySelectorAll('.check-body details:not(.figure-attribution)')].filter(visible).length;
     meta.textContent = [`${sections} sections`, `about ${Math.max(3, Math.round(words / 200))} min`, qs ? `${qs} questions` : ''].filter(Boolean).join(' · ');

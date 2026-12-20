@@ -3,57 +3,53 @@
 ## Start here: what breathing really is
 <!-- concepts: resp.basics.respiration, resp.mechanics.pressure-gradient -->
 
-:::big-picture
-Your lungs cannot move themselves. They contain no skeletal muscle. Every breath happens because muscles change the **volume of the chest**, the **pleura** makes the lungs follow the chest wall, and the change in volume changes the **pressure** of the air inside the lungs. Air then does what gases always do: it flows from higher pressure to lower pressure.
+Take a quiet breath in. Just as you finish breathing in, your chest is still expanded, yet the air has stopped moving. **What made the air come in, and why did it stop?**
 
-So the whole chapter is one chain: **muscles → chest volume → pleural pressure → lung volume → alveolar pressure → airflow**. Once you can explain each arrow, you can answer almost any question on the mechanics of breathing.
+Start with the tiny air sacs at the ends of your airways, the **alveoli**. As your chest expands, the lungs follow. For a moment, the air already in the alveoli has more space to occupy. Its pressure falls slightly below the pressure outside your body. That difference drives fresh air in.
+
+As the alveoli fill, their pressure rises again. At the end of the breath in, the pressures match. With the airway open, there is now **no pressure difference to drive airflow**. Your lungs are larger than they were a moment ago, yet no more air enters.
+
+That leaves a second puzzle. The lungs are elastic and tend to shrink. What keeps them expanded when the airflow stops? To answer that, we need to look at the pressure **around** the lungs as well as the pressure inside them.
+
+:::big-picture
+Follow the air from the atmosphere to the alveoli to explain **airflow**. Compare the pressure inside the lung with the pressure around it to explain **lung expansion**.
 :::
 
-**Respiration** has two meanings, and your lecture uses both:
+**Where does breathing fit into respiration?** Moving air into and out of the lungs is *ventilation*. Once that air reaches the alveoli, oxygen crosses into the blood and carbon dioxide crosses the other way. Your lecture calls this gas exchange **external respiration**.
 
-- **External respiration**: exchanging gases with the outside world. The lungs take up oxygen (O₂) and get rid of carbon dioxide (CO₂).
-- **Internal respiration**: what the cells do with that oxygen. Mitochondria use O₂ to release energy from fuel, and CO₂ is the by-product.
-
-The lungs serve the cells. Every chapter in this subject is about getting enough O₂ to the cells and enough CO₂ away from them.
+Blood delivers oxygen to the tissues. Cells use it to release energy from fuel and produce carbon dioxide in the process. Slide 2 calls this **internal respiration**. You may also see the term *cellular respiration* for this step, with *internal respiration* reserved for gas exchange between blood and tissues.
 
 ## The parts of the respiratory pump
 <!-- concepts: resp.mechanics.respiratory-muscles -->
 
-Think of the system as a **pump** (the chest wall and its muscles) driving a pair of **elastic bags** (the lungs), with a **control centre** in the brainstem switching the pump on and off.
+Your diaphragm sits beneath the lungs. When it contracts, it moves **down**, away from most of the lung. So how can it make the lung expand?
 
-| Part | What it is | What it does in breathing |
-| --- | --- | --- |
-| Lungs | Spongy, elastic organs with millions of alveoli | Exchange gas; their elastic tissue always tries to shrink them |
-| Pleura | Two thin layers: visceral (on the lung) and parietal (lining the chest wall), with a film of fluid between | Couples the lungs to the chest wall, so the lungs follow every movement |
-| Chest wall | Ribs, sternum, vertebrae and intercostal muscles | Changes the size of the chest |
-| Diaphragm | Dome-shaped muscle between chest and abdomen | The main muscle of quiet breathing |
-| Respiratory centre | Neurons in the medulla and pons | Sets the rhythm and depth (Chapter 11) |
+The answer lies in the two layers of **pleura**. The visceral pleura covers the lung. The parietal pleura lines the chest wall and covers the upper surface of the diaphragm. A thin film of fluid separates them. Think of two wet glass slides. You can slide one over the other easily, but pulling them directly apart takes effort.
+
+As the diaphragm descends, it carries the parietal pleura with it. Pressure in the sealed pleural space falls, increasing the outward stretch on the lung. The lung expands even though it has no skeletal muscle of its own to drive that movement.
+
+The **respiratory pump** consists of the chest wall and the muscles that move it. Centres in the medulla and pons coordinate the rhythm and depth of breathing. The lungs provide the surface for gas exchange.
 
 **The muscles of inspiration**
 
 - **Diaphragm.** When it contracts, its dome flattens and moves down, lengthening the chest from top to bottom. It does most of the work of quiet breathing. It moves only about 1 cm in a quiet breath, but up to about 10 cm in a deep one. Its nerve, the **phrenic nerve**, arises from spinal segments **C3–C5**.
 - **External intercostals.** Their fibres run **downward and forward** between the ribs. Contracting, they lift the ribs. The upper ribs swing forward and up like a pump handle, pushing the sternum forward and **increasing the front-to-back (anteroposterior) diameter**. The lower ribs swing outward like a bucket handle, **widening the chest from side to side**.
-- **Accessory muscles** (sternocleidomastoid, scalenes and, as your lecture lists, serratus anterior) lift the sternum and upper ribs further. They join in only when breathing is hard: exercise, asthma, or any lung disease that makes breathing difficult. Seeing a patient use their neck muscles to breathe tells you breathing has become hard work.
+- **Accessory muscles.** When more effort is needed, the sternocleidomastoid helps lift the sternum and the scalenes elevate the upper ribs. The scalenes can also be active in quiet breathing. Your lecture includes serratus anterior, which can help lift the ribs when the shoulder girdle is fixed.
 
-**The muscles of expiration**
+**What changes when you breathe out?** In a quiet breath, relaxing the inspiratory muscles lets the stretched respiratory system recoil. Try blowing out a candle and you can feel the difference. Your abdominal muscles contract, pushing the abdominal contents against the diaphragm and moving it upwards. The interosseous parts of the internal intercostals draw the ribs down. Their fibres run downward and backwards.
 
-- Quiet expiration needs **no muscle at all**. The lungs and chest recoil by themselves (see below).
-- In **forced expiration** (exercise, coughing, blowing out candles), the **internal intercostals** pull the ribs down; their fibres run **downward and backward**, at right angles to the external intercostals. The **abdominal muscles** squeeze the abdominal contents up against the diaphragm.
-
-:::clinical
-A spinal cord injury **below C5** leaves the phrenic nerves intact, so the diaphragm still works and the patient can breathe, although coughing is weak because the abdominal and intercostal muscles are paralysed. An injury **above C3** cuts off the diaphragm's nerve supply, and the patient needs a ventilator.
+:::clinical Why might someone breathe but struggle to cough?
+Consider a complete cord injury at C7. The motor neurons supplying the diaphragm lie higher up, at **C3–C5**, so the patient may still draw air in. An effective cough also needs forceful expiration. Loss of descending control over the abdominal and intercostal muscles weakens that second step. A complete injury above C3 can interrupt the drive to the diaphragm itself.
 :::
 
 ## The one rule: air flows down a pressure gradient
 <!-- concepts: resp.mechanics.boyles-law, resp.mechanics.pressure-gradient -->
 
-Everything in this chapter follows from two simple facts about gases.
+Imagine pulling back the plunger of a syringe while its tip is sealed. The same number of gas molecules now occupies a larger volume. They strike each unit of wall area less often, so the pressure falls. Uncover the tip and air enters until the pressures match.
 
-**1. Changing the volume of a gas changes its pressure.** Gas molecules exert pressure by hitting the walls of their container. Spread the same molecules through a bigger space and they hit each wall less often, so the pressure falls. This is **Boyle's law**: at constant temperature, pressure × volume stays constant, so pressure rises when volume falls, and falls when volume rises. Your lecture writes the gas law as P ∝ T/V. Inside the body the temperature hardly changes during a breath, so what matters is P ∝ 1/V.
+This is where **Boyle’s law** helps. Slide 4 gives P ∝ T/V for a fixed amount of gas. If temperature stays constant, doubling the volume halves the absolute pressure. In a real breath, air starts entering as soon as a gradient develops. The amount of gas changes, so the pressure drop stays small.
 
-**2. Gas flows from higher to lower pressure.** Air moves into the lungs only when the pressure in the alveoli is **below** atmospheric pressure, and out only when it is **above** it.
-
-So the lungs never "suck" air in. The chest makes the alveoli bigger, Boyle's law lowers their pressure, and the atmosphere pushes air in.
+There are two different movements on slide 4. **Bulk flow** carries air along an open airway because of a difference in total pressure. **Diffusion** moves each gas across the alveolar membrane down its own partial pressure gradient. Even at the instant airflow stops, oxygen can still diffuse into blood. A thicker membrane slows that transfer.
 
 :::connect
 This is the same law that drives blood round the circulation: **flow = pressure difference ÷ resistance**. Because the airways offer very little resistance, a pressure difference of **less than 1 mmHg** is enough to move half a litre of air in about two seconds. *(<a href="#/physiology/cvs/hemodynamics?section=2-what-actually-determines-flow">→ Blood Flow and Haemodynamics</a>)*
@@ -64,7 +60,9 @@ This is the same law that drives blood round the circulation: **flow = pressure 
 ## Four pressures, defined once
 <!-- concepts: resp.mechanics.alveolar-pressure, resp.mechanics.intrapleural-pressure, resp.mechanics.transpulmonary-pressure -->
 
-Most confusion about breathing comes from mixing up these four pressures. Learn where each one is measured, and the rest follows.
+Imagine placing one pressure sensor inside an alveolus and a second just outside the lung in the pleural space. Compare the first reading with room air to predict which way air will move. Subtract the second reading from the first to find the pressure stretching the lung.
+
+Here are the lecture’s approximate values in **mmHg**, with room air set to zero. The last column describes the change over a quiet inspiration.
 
 | Pressure | Where it is | At rest (end of quiet expiration) | During quiet inspiration |
 | --- | --- | --- | --- |
@@ -77,7 +75,12 @@ The one to understand best is **<span data-term="transpulmonary-pressure">transp
 
 <div class="equation-block"><span class="equation-label">Transpulmonary pressure</span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>P</mi><mtext>transpulmonary</mtext></msub><mo>=</mo><msub><mi>P</mi><mtext>alveolar</mtext></msub><mo>−</mo><msub><mi>P</mi><mtext>intrapleural</mtext></msub></math><span class="equation-example">At the end of a quiet inspiration: 0 − (−6) = <strong>+6 mmHg</strong></span></div>
 
-It is the pressure **inside the lung minus the pressure outside it**, so it is the pressure that **holds the lung open**, like the pressure difference that holds a balloon inflated. The bigger the transpulmonary pressure, the more the lung is stretched. At rest it is 0 − (−2.5) = **+2.5 mmHg**. At the end of a quiet inspiration it is 0 − (−6) = **+6 mmHg**, which is why the lung is now bigger.
+Try the calculation halfway through a breath. Suppose alveolar pressure is −0.75 mmHg and intrapleural pressure is −5 mmHg.
+
+- **Which way is air moving?** Room pressure is 0, higher than −0.75. Air moves in.
+- **What is stretching the lung?** Subtract the pressure outside the lung from the pressure inside it. The result is −0.75 − (−5) = **+4.25 mmHg**.
+
+Now return to the opening puzzle. At the end of inspiration the alveolar reading has returned to 0. The pleural reading is still −6. The gradient driving airflow is zero, while the pressure holding the lung open is **+6 mmHg**. Both statements can be true at the same time.
 
 ## Why the lung stays open: two springs and a seal
 <!-- concepts: resp.mechanics.opposing-recoil, resp.mechanics.intrapleural-pressure, resp.mechanics.frc -->
@@ -89,9 +92,7 @@ If you take a lung out of the chest, it shrinks to a small, almost airless mass.
 
 The chest wall does the opposite. At the resting position of the chest it is slightly compressed, so it tends to **spring outward**.
 
-So in the chest there are two springs pulling in opposite directions: the lung pulling inward and the chest wall pulling outward. Between them is the **pleural fluid**. It is only a few micrometres thick and it cannot expand. The two pleural layers can slide over each other easily, but they cannot be pulled apart, in the same way that two wet glass slides slide but resist being separated.
-
-Because the lung pulls one way and the chest wall the other, the fluid between them is under a slight **suction**: the intrapleural pressure is **below atmospheric**, about −2.5 mmHg at rest. This negative pressure is what keeps the lung stretched open (a transpulmonary pressure of +2.5 mmHg). Your lecture puts it this way: the lung always tends to collapse, and the negative intrapleural pressure stops it collapsing, so the lung always expands to fill the chest.
+At the end of a quiet expiration these opposing pulls tend to separate the pleural layers. In the sealed space between them, the pressure falls below atmospheric pressure. Using the lecture example, pleural pressure is **−2.5 mmHg** while alveolar pressure is 0. That leaves a positive distending pressure of +2.5 mmHg even before the next breath starts.
 
 :::lecture-note
 Slide 11 says the intrapleural pressure is "needed to keep the lung collapsing". It means the opposite: the negative pressure is needed to keep the lung **from** collapsing.
@@ -110,27 +111,22 @@ The FRC is not just a number on a spirogram; it is the volume the respiratory sy
 :::
 
 :::clinical Clinical connection: pneumothorax
-If air enters the pleural space, through a chest wound or a ruptured bleb on the lung surface, the seal is broken. Intrapleural pressure rises to atmospheric (0), so transpulmonary pressure falls to **0**. Nothing now holds the lung open: it **recoils and collapses**. Freed from the lung's pull, the chest wall on that side **springs outward** slightly. This is a **pneumothorax**. The other lung, in its own pleural cavity, keeps working.
+Suppose a chest wound lets air enter one pleural cavity. What happens to the pressure stretching that lung?
 
-Treatment aims to remove the pleural air (for example with a chest drain), restoring the negative intrapleural pressure, and the lung re-expands.
+In a simplified open pneumothorax, pleural pressure approaches atmospheric pressure. When alveolar pressure is also 0, the difference across the lung approaches **0 − 0 = 0 mmHg**. The lung recoils inward and the chest wall on that side can spring outward. The extent of collapse depends on how much air enters and whether it can escape. The other lung has its own pleural cavity.
 :::
 
 ## Inspiration, step by step
 <!-- concepts: resp.mechanics.inspiration, resp.mechanics.intrapleural-pressure, resp.mechanics.transpulmonary-pressure, resp.mechanics.alveolar-pressure -->
 
-Now put the pieces together. Each step causes the next.
+Trace a single breath from the first nerve impulse to the last millilitre of incoming air. The pressures below follow the example on slide 8.
 
-:::concept-builder The chain of inspiration
-1. **The brainstem fires.** Inspiratory neurons in the medulla send impulses down the <span data-term="phrenic-nerve">phrenic</span> and intercostal nerves.
-2. **The muscles contract.** The diaphragm flattens and descends; the external intercostals lift the ribs and push the sternum forward.
-3. **The chest gets bigger.** Its volume increases in all three directions: top to bottom, front to back and side to side.
-4. **Intrapleural pressure falls**, from about **−2.5 to −6 mmHg**. The chest wall pulls the parietal pleura outward, but the fluid layer cannot expand, so the pull is felt as a stronger suction.
-5. **Transpulmonary pressure rises**, from about **+2.5 to +6 mmHg**. The pressure holding the lung open is now larger.
-6. **The lung expands.** It is stretched to a larger volume by the larger distending pressure.
-7. **Alveolar pressure falls below atmospheric.** The same air now occupies a bigger space (Boyle's law), so its pressure drops, by less than 1 mmHg.
-8. **Air flows in** from the atmosphere, down the pressure gradient.
-9. **Flow stops at the end of inspiration.** As air enters, alveolar pressure climbs back to 0. When it equals atmospheric pressure there is no gradient, and flow stops, even though the muscles are still holding the chest expanded. About **500 mL** (the tidal volume) has entered.
-:::
+1. **The chest enlarges.** Signals from the brainstem reach spinal motor neurons. The <span data-term="phrenic-nerve">phrenic nerves</span> activate the diaphragm and the intercostal nerves activate the external intercostals. The diaphragm descends and the ribs rise. The chest becomes taller, wider and deeper.
+2. **The lungs follow.** The expanding chest draws the parietal pleura outwards. Intrapleural pressure becomes more negative, moving from about −2.5 towards −6 mmHg. Transpulmonary pressure rises, stretching the lungs.
+3. **Air enters.** As the alveoli expand, alveolar pressure dips slightly below atmospheric pressure. Even a difference of less than 1 mmHg is enough to move air in during quiet breathing.
+4. **The gradient disappears.** By the end of inspiration about 500 mL has entered in this example. This volume is called the *tidal volume*. Alveolar pressure is back at 0 and airflow stops. The diaphragm is still contracted.
+
+**Predict before you advance.** In the model, compare steps 1 and 3. Which pressure is identical at both points even though lung volume has changed?
 
 <figure class="learning-figure teaching-widget" data-widget="breathing-cycle" data-desc="sr"><figcaption>One quiet breath: what the muscles, the lung and the four pressures are doing</figcaption><p>Five steps through one quiet breath. At rest, intrapleural pressure is −2.5 mmHg, transpulmonary pressure +2.5 mmHg, alveolar pressure 0 and there is no airflow. As inspiration begins, the diaphragm descends and intrapleural pressure falls; alveolar pressure dips below 0 and air flows in, fastest at mid-inspiration. At the end of inspiration intrapleural pressure is −6 mmHg, transpulmonary pressure +6 mmHg, alveolar pressure is back to 0, flow has stopped and about 500 mL has entered. During expiration the muscles relax, the lung recoils, alveolar pressure rises slightly above 0 and air flows out until the system is back at rest. A pneumothorax option shows intrapleural pressure rising to 0, transpulmonary pressure falling to 0 and the lung collapsing.</p></figure>
 
@@ -156,7 +152,7 @@ Alveolar pressure shows only the resistive part: it is 0 whenever flow is 0 (at 
 ## Expiration: usually passive
 <!-- concepts: resp.mechanics.expiration -->
 
-Quiet expiration is the inspiration chain run backwards, with **no muscle contraction needed**.
+Stretch a rubber band and then release it. You did work to stretch it, and the band returns using energy you stored in it. Quiet expiration works on the same principle. The inspiratory muscles did the work during the previous phase.
 
 1. The inspiratory muscles **relax**.
 2. The stretched lung **recoils**, like a released balloon, and the chest wall and diaphragm return to their resting position.
@@ -164,7 +160,7 @@ Quiet expiration is the inspiration chain run backwards, with **no muscle contra
 4. The lung becomes smaller, so alveolar pressure rises **slightly above atmospheric** (less than 1 mmHg).
 5. Air flows **out**, until alveolar pressure is back to 0 and the system is at rest at FRC.
 
-**Why can expiration be passive?** Because the work was stored during inspiration. Stretching the lung against its recoil is like stretching a spring: the energy stays in the elastic tissue and is released when the muscles let go. Your lecture makes the same point when describing control of breathing (slide 83): in quiet breathing the expiratory neurons are silent, because expiration needs no drive.
+At this point the lungs still contain air. You have returned to **functional residual capacity**, where the inward and outward recoils balance. The next quiet inspiration begins here.
 
 **Forced expiration** is different. When you need to breathe out faster or further than recoil allows, the internal intercostals and abdominal muscles contract. They actively shrink the chest, and intrapleural pressure can rise **above** atmospheric.
 
@@ -183,11 +179,11 @@ In healthy lungs, the compression happens in the large cartilage-supported airwa
 
 The pleural space is only a few micrometres wide. Pushing a needle into it to measure the pressure risks puncturing the lung and causing a pneumothorax. Physiologists measure it indirectly instead.
 
-**The oesophageal balloon.** A thin catheter with a small, partly filled balloon on its tip is passed through the nose into the **lower third of the oesophagus**. The oesophagus is a soft, collapsible tube lying inside the chest between the two pleural cavities, so the pressure around it is essentially the pressure in the pleural space. Its wall is too floppy to hold any pressure of its own, so the balloon reads the surrounding pressure. **Intraoesophageal pressure is therefore used as the measure of intrapleural pressure.**
+**The oesophageal balloon.** A small, partly inflated balloon on a catheter sits in the lower third of the oesophagus. The flexible oesophageal wall transmits changes in surrounding pressure to the balloon. This gives an estimate of local pleural pressure. Posture, balloon filling and the weight of nearby structures can affect the reading.
 
 At the beginning of a quiet inspiration (at FRC), intraoesophageal pressure is about **−5 cmH₂O**, close to the lecture's −2.5 to −4 mmHg range (1 mmHg ≈ 1.36 cmH₂O). It falls to about −8 cmH₂O at the end of inspiration.
 
-**Why measure it?** With intrapleural pressure from the balloon and volume from a spirometer, you can calculate lung **compliance** (the volume change per unit change in transpulmonary pressure, Chapter 3) and the **work of breathing** (Chapter 4). Alveolar pressure, the other half of the transpulmonary pressure, is measured in a sealed **body plethysmograph**, or taken as 0 whenever airflow is stopped.
+**Why measure it?** With intrapleural pressure from the balloon and volume from a spirometer, you can calculate lung **compliance** (the volume change per unit change in transpulmonary pressure, Chapter 3) and the **work of breathing** (Chapter 4). Alveolar pressure, the other half of the transpulmonary pressure, is measured in a sealed **body plethysmograph**, or estimated from airway opening pressure once flow stops and pressures equilibrate. With an open airway to room air, that value is 0.
 
 **Intrapleural pressure is not the same everywhere.** In an upright person, the weight of the lung pulls down on the pleural space at the top and presses on it at the bottom. Intrapleural pressure is about −10 cmH₂O at the **apex** but only about −2.5 cmH₂O at the **base**. So the alveoli at the apex are held more stretched, while those at the base are smaller and on a steeper part of their pressure–volume curve. That is why the bases **ventilate more** per breath, as your lecture notes on slide 32 (Chapter 5). The oesophageal balloon reads an average, mid-chest value.
 
@@ -200,7 +196,7 @@ The pressure changes you have just learned also move **blood**. During inspirati
 The same mechanism explains why the second heart sound splits more widely on inspiration: the right ventricle fills more and takes longer to empty. *(<a href="#/physiology/cvs/cardiac-cycle?section=10-right-versus-left-heart-s2-splitting-and-heart-rate">→ The Cardiac Cycle</a>)*
 :::
 
-A mechanical ventilator reverses all of this. It pushes air in with **positive** pressure, so intrathoracic pressure rises during inspiration, venous return falls and blood pressure can drop. Clinicians anticipate this when they start ventilating a patient who is short of fluid.
+During **positive-pressure ventilation**, inspiration raises intrathoracic pressure. The gradient driving venous return can fall and blood pressure can drop. Clinicians anticipate this when they start ventilating a patient who is short of fluid.
 
 ## Understanding Check
 
@@ -238,7 +234,7 @@ A mechanical ventilator reverses all of this. It pushes air in with **positive**
 
 :::deep
 <p><strong>11.</strong> Why can a balloon in the lower oesophagus be used to measure intrapleural pressure?</p>
-<details><summary>Reveal answer</summary><p>The oesophagus lies inside the chest between the pleural cavities and has a soft, collapsible wall that holds no pressure of its own. So the pressure inside it matches the pressure around it, which is intrapleural pressure. It avoids the risk of puncturing the lung with a needle.</p></details>
+<details><summary>Reveal answer</summary><p>The flexible oesophageal wall transmits surrounding pressure changes to the balloon. This gives an estimate of regional pleural pressure. It avoids the risk of puncturing the lung with a needle.</p></details>
 
 <p data-recall><strong>12.</strong> What happens to venous return to the right heart during a normal spontaneous inspiration?<span class="mcq-options"><span class="mcq-option" data-option="A">A. It falls, because the expanding lungs compress the great veins</span><span class="mcq-option" data-option="B">B. It rises, because chest pressure falls and abdominal pressure rises</span><span class="mcq-option" data-option="C">C. It is unchanged, because venous return depends only on the heart</span><span class="mcq-option" data-option="D">D. It falls, because the descending diaphragm traps blood in the abdomen</span></span></p>
 <details class="mcq-answer" data-answer="B" data-concepts="resp.mechanics.thoracic-pump"><summary>Show answer and explanation</summary><p><em>Answer: B.</em> Falling intrathoracic pressure lowers right atrial pressure, and the descending diaphragm squeezes abdominal veins, so more blood returns. On a positive-pressure ventilator the effect reverses.</p></details>
@@ -249,18 +245,15 @@ A mechanical ventilator reverses all of this. It pushes air in with **positive**
 
 ## Lock It In
 
-1. **The lungs are passive.** Muscles change chest volume; the pleura makes the lungs follow; Boyle's law turns the volume change into a pressure change; air flows down the pressure gradient.
-2. **Inspiratory muscles:** the diaphragm (phrenic nerve, C3–C5) does most of quiet breathing; the external intercostals lift the ribs, increasing the front-to-back and side-to-side diameters; accessory muscles join in when breathing is hard.
-3. **Quiet expiration is passive** elastic recoil. Internal intercostals and abdominal muscles act only in forced expiration.
-4. **Four pressures:** atmospheric (0, the reference); alveolar (0 at rest, slightly negative in inspiration, slightly positive in expiration); intrapleural (about −2.5 mmHg at rest, about −6 mmHg at the end of inspiration); transpulmonary = alveolar − intrapleural.
-5. **Transpulmonary pressure holds the lung open.** It rises from about +2.5 to +6 mmHg during inspiration, and that is why the lung gets bigger.
-6. **Intrapleural pressure is negative** because the lung recoils inward and the chest wall springs outward against a fluid seal that cannot expand.
-7. **Airflow stops at the end of each breath** because alveolar pressure returns to atmospheric, not because the muscles stop.
-8. **At FRC** the inward recoil of the lung balances the outward recoil of the chest wall: this is the resting position of the respiratory system.
-9. **Pneumothorax:** air in the pleural space makes intrapleural pressure 0, so transpulmonary pressure is 0; the lung collapses and the chest wall springs outward.
+1. **What moves first?** The diaphragm descends (phrenic nerves, C3–C5) and the external intercostals lift the ribs. The chest enlarges and pleural pressure falls.
+2. **What expands the lung?** Transpulmonary pressure = alveolar − intrapleural pressure. It rises from about +2.5 to +6 mmHg in the lecture example.
+3. **What moves air?** Compare alveolar pressure with the atmosphere. Below 0, air enters. Above 0, air leaves. At 0 with the airway open, flow stops.
+4. **Why does quiet expiration happen?** Inspiratory muscles relax and elastic recoil releases stored energy. Forced expiration recruits the abdominals and internal intercostals.
+5. **Where does the breath end?** At FRC, lung and chest wall recoils balance. The lung still contains air and the pleural pressure is still negative.
+6. **What fails in a pneumothorax?** Air in the pleural space reduces the pressure stretching the affected lung, allowing it to recoil.
 
 :::deep
-10. **Intraoesophageal pressure**, measured with a balloon in the lower oesophagus, is used as the measure of intrapleural pressure (about −5 cmH₂O at FRC).
-11. **Intrapleural pressure is less negative at the base** of the upright lung, so basal alveoli are smaller and ventilate more per breath.
-12. **Inspiration increases venous return** (the thoracic pump); positive-pressure ventilation reverses this.
+7. **Intraoesophageal pressure**, measured with a balloon in the lower oesophagus, estimates intrapleural pressure (about −5 cmH₂O at FRC).
+8. **Intrapleural pressure is less negative at the base** of the upright lung, so basal alveoli are smaller and ventilate more per breath.
+9. **Inspiration increases venous return** (the thoracic pump); positive-pressure ventilation can reduce venous return.
 :::
