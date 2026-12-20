@@ -5,8 +5,8 @@
  * - Versioned files (content/*, *.js?v=, *.css?v=) never change, so they are served from the cache first.
  * - Pages always try the network first, so new content appears as soon as it is published. */
 'use strict';
-const VERSION = '8492b55e56';
-const SHELL = ["/", "styles.css?v=42c4f8a12b", "content/index.js?v=8976a6d467", "app.js?v=3dae14023e", "mobile-ui.js?v=aee17cfab7", "offline.js?v=23e9e4814e", "reader.js?v=6b0d2f9f3d", "feedback.js?v=bce6f94a23", "figures.js?v=ff998896a1", "teaching-widgets.js?v=4dc01d2c63", "glossary.js?v=8f456f19ec", "media.js?v=9c30e13a5d", "image-viewer.js?v=52914a2cbb"];
+const VERSION = '7052d7c2d3';
+const SHELL = ["/", "styles.css?v=9c1b198daf", "content/index.js?v=8ffef00166", "app.js?v=aa1aba56ba", "mobile-ui.js?v=1d19c2384a", "offline.js?v=23e9e4814e", "reader.js?v=628ab2581f", "feedback.js?v=19ad843d32", "figures.js?v=ff998896a1", "teaching-widgets.js?v=4dc01d2c63", "glossary.js?v=8f456f19ec", "media.js?v=9c30e13a5d", "image-viewer.js?v=52914a2cbb"];
 const SHELL_CACHE = 'dom-shell-' + VERSION;
 const CONTENT_CACHE = 'dom-content';       // chapters, widgets, images: kept across versions (file names are versioned)
 const IMAGE_HOSTS = ['commons.wikimedia.org', 'upload.wikimedia.org'];

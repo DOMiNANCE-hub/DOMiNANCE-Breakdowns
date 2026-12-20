@@ -71,13 +71,25 @@
     bar = sheet = backdrop = null;
     document.documentElement.classList.remove('sheet-open', 'has-chapter-bar');
   }
+  function chapterHeadings(){
+    return [...main.querySelectorAll('.article-text > h2[id],.article-text > .deep-section h2[id]')]
+      .filter(h=>document.documentElement.dataset.depth==='deep'||!h.closest('.depth-deep'));
+  }
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const sectionLinks=()=>headings.map(h=>`<li><a href="#${h.id}" data-sheet="${h.id}">${esc(h.textContent.trim())}</a></li>`).join('');
+  window.addEventListener('dom:depth',()=>{
+    if(!sheet)return;
+    headings=chapterHeadings();
+    sheet.querySelector('ol').innerHTML=sectionLinks();
+    activeId='';
+    requestAnimationFrame(()=>{spyNow();progress()});
+  });
   function mount() {
     teardown();
     setHeader(false);
     const article = main.querySelector('.article-sheet:not(.is-skeleton)');
     if (!article) return;
-    headings = [...article.querySelectorAll('.article-text > h2[id]')];
-    const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+    headings = chapterHeadings();
     bar = document.createElement('nav');
     bar.className = 'chapter-bar';
     bar.setAttribute('aria-label', 'Chapter navigation');
@@ -90,7 +102,7 @@
     sheet.className = 'section-sheet'; sheet.id = 'section-sheet'; sheet.hidden = true;
     sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'section-sheet-title');
     sheet.innerHTML = `<div class="sheet-grip" aria-hidden="true"></div><div class="sheet-head"><h2 id="section-sheet-title">In this breakdown</h2><button type="button" class="sheet-close" aria-label="Close sections">✕</button></div>` +
-      `<ol>${headings.map(h => `<li><a href="#${h.id}" data-sheet="${h.id}">${esc(h.textContent.trim())}</a></li>`).join('')}</ol>`;
+      `<ol>${sectionLinks()}</ol>`;
     document.body.append(backdrop, sheet, bar);
     document.documentElement.classList.add('has-chapter-bar');
     bar.querySelector('.cb-sections').addEventListener('click', () => sheetOpen() ? closeSheet() : openSheet());
@@ -125,7 +137,7 @@
     if (!headings.length) return;
     let current = '';
     const line = window.innerHeight * 0.35;
-    for (const h of headings) { if (!h.hidden && h.getBoundingClientRect().top < line) current = h.id; }
+    for (const h of headings) { if (h.getClientRects().length && h.getBoundingClientRect().top < line) current = h.id; }
     if (current !== activeId) setActive(current);
   }
   function setActive(id) {

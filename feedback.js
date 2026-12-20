@@ -106,14 +106,31 @@
     dialog.setAttribute('aria-labelledby', 'fb-title');
     dialog.innerHTML = `<form method="dialog" class="fb-form">
       <h2 id="fb-title">${esc(title)}</h2>
-      ${choices.length ? `<label class="fb-label" for="fb-where">${question ? 'Which question?' : 'Which part?'}</label>
-      <select id="fb-where">${choices.map(([v, l]) => `<option value="${esc(v)}"${v === chosen ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>` : ''}
+      ${choices.length ? `<div class="fb-label" id="where-label">${question ? 'Which question?' : 'Which part?'}</div>
+      <details class="where-picker"><summary aria-labelledby="where-label where-choice"><span id="where-choice"></span></summary>
+      <div id="fb-where" role="group" aria-labelledby="where-label">${choices.map(([v,l])=>`<button type="button" value="${esc(v)}" aria-pressed="${v===chosen}">${esc(l)}</button>`).join('')}</div></details>` : ''}
       <label class="fb-label" for="fb-text">${kind === 'unclear' ? 'What was confusing? The more specific, the better.' : 'What is wrong or confusing?'}</label>
-      <textarea id="fb-text" rows="4" maxlength="1000" required placeholder="${kind === 'unclear' ? 'For example: I didn’t follow why the heart slows in the Cushing reflex.' : 'For example: the answer to question 2 seems to contradict section 3.'}"></textarea>
+      <textarea id="fb-text" rows="4" maxlength="1000" required placeholder="${kind === 'unclear' ? 'Which step did you find difficult?' : 'For example: the answer to question 2 seems to contradict section 3.'}"></textarea>
       <p class="fb-privacy">Anonymous: please don’t include your name or contact details.</p>
       <div class="fb-actions"><button type="button" class="btn fb-cancel">Cancel</button><button type="submit" class="btn btn-primary fb-send">Send</button></div>
     </form>`;
     document.body.append(dialog);
+    const picker=dialog.querySelector('.where-picker');
+    if(picker){
+      const buttons=[...picker.querySelectorAll('button')];
+      const summary=picker.querySelector('summary');
+      const choose=button=>{
+        chosen=button.value;
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        picker.querySelector('#where-choice').textContent=button.textContent;
+        picker.open=false;
+      };
+      choose(buttons.find(b=>b.value===chosen)||buttons[0]);
+      buttons.forEach(b=>b.onclick=()=>{choose(b);summary.focus()});
+      dialog.onkeydown=e=>{
+        if(e.key==='Escape'&&picker.open){e.preventDefault();picker.open=false;summary.focus()}
+      };
+    }
     const close = () => { dialog.close(); dialog.remove(); dialog = null; };
     dialog.querySelector('.fb-cancel').addEventListener('click', close);
     dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
@@ -122,7 +139,7 @@
       e.preventDefault();
       const text = dialog.querySelector('#fb-text').value.trim();
       if (text.length < 2) { dialog.querySelector('#fb-text').focus(); return; }
-      const where = dialog.querySelector('#fb-where')?.value || '';
+      const where = chosen;
       const [section, q] = question ? where.split('|') : [where, ''];
       const note = {t: 'note', k: kind, c: chapter, s: section || '', q: q || '', x: text};
       const say = (heading, message) => {
@@ -139,9 +156,10 @@
       });
     });
     dialog.showModal();
-    dialog.querySelector('#fb-text').focus();
+    if(picker)picker.querySelector('summary').focus({preventScroll:true});
   }
-  const sectionChoices = article => [['', 'The whole chapter'], ...[...article.querySelectorAll('.article-text > h2[id]')].map(h => [h.id, h.textContent.trim()])];
+  const sectionChoices = article => [['', 'The whole chapter'], ...[...article.querySelectorAll('.article-text > h2[id],.article-text > .deep-section h2[id]')]
+    .filter(h=>document.documentElement.dataset.depth==='deep'||!h.closest('.depth-deep')).map(h => [h.id, h.textContent.trim()])];
 
   // ---------- on each chapter ----------
   function mount() {
@@ -197,7 +215,7 @@
         let h = block.previousElementSibling;
         while (h && !(h.tagName === 'H2' && h.id)) h = h.previousElementSibling;
         const section = h?.id || '';
-        const qs = [...body.querySelectorAll('details.mcq-answer[data-qid]')];
+        const qs = [...body.querySelectorAll('details.mcq-answer[data-qid]')].filter(d=>document.documentElement.dataset.depth==='deep'||!d.closest('.depth-deep'));
         const choices = qs.length ? [[section + '|', 'The questions in general'], ...qs.map((d, i) => [section + '|' + d.dataset.qid, `Question ${i + 1}: ${(d.previousElementSibling?.childNodes ? [...d.previousElementSibling.childNodes].filter(n => !(n.classList && n.classList.contains('mcq-options')) && !(n.classList && n.classList.contains('mcq-feedback'))).map(n => n.textContent).join('') : '').replace(/^\s*\d+\.\s*/, '').trim().slice(0, 70)}…`])] : [];
         form({title: 'Report a problem with these questions', kind: 'question', chapter: slug, choices, chosen: '', question: true});
       });

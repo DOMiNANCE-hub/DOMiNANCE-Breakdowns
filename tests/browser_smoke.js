@@ -86,7 +86,10 @@ async function answerFirstCheck(page) {
 }
 async function openReader(page) {
   const toggle = page.locator('.reader-toggle');
-  if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+  if (await page.locator('#reader-panel[open]').count()) return;
+  await toggle.focus(); // scrolling down hides the mobile header until focus or upward movement
+  await toggle.click();
+  await page.locator('#reader-panel[open]').waitFor();
 }
 
 const GUARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'content_guards.json'), 'utf8'));
@@ -105,7 +108,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
   await probe.addScriptTag({ url: base + '/content.js' });
   const topics = await probe.evaluate(() => window.DOMINANCE_TOPICS.map(t => {
     const doc = new DOMParser().parseFromString(t.html, 'text/html');
-    const checks = [...doc.querySelectorAll('details')].filter(d => !d.classList.contains('figure-attribution')).length;
+    const checks = [...doc.querySelectorAll('details')].filter(d => !d.matches('.figure-attribution,.breath-model')).length;
     // Last words of the chapter as rendered, independent of the search index being tested.
     const words = doc.body.textContent.replace(/\s+/g, ' ').trim().split(' ');
     return { slug: t.slug, subject: t.subject || 'cvs', title: t.title, checks, tail: words.slice(-6).join(' ').toLowerCase() };
@@ -124,7 +127,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       const r = await page.evaluate(() => {
         const sheet = document.querySelector('.article-sheet');
         const text = document.querySelector('.article-text');
-        const checks = [...document.querySelectorAll('#main details')].filter(d => !d.classList.contains('figure-attribution'));
+        const checks = [...document.querySelectorAll('#main details')].filter(d => !d.matches('.figure-attribution,.breath-model'));
         return {
           h1: document.querySelector('.article-sheet h1')?.textContent.trim(),
           overflow: document.documentElement.scrollWidth - innerWidth,
@@ -248,7 +251,9 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
         return m ? { label: m[1], index: Number(m[2]), total: Number(m[3]) } : null;
       };
       for (const [mode, label] of [['section', 'Section'], ['presentation', 'Card']]) {
+        await openReader(page);
         await page.locator(`button[data-reader-mode="${mode}"]`).click();
+        await page.locator('.reader-done').click();
         const at = await position();
         check(at && at.label === label && at.total === expected,
           `${where}: ${mode} shows "${await page.locator('#reader-position').innerText()}", expected "${label} n of ${expected}"`);
@@ -258,7 +263,9 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
           await page.locator('#reader-next').click();
           check((await position())?.index === at.index + 1, `${where}: ${mode} next failed`);
         }
+        await openReader(page);
         await page.locator('button[data-reader-mode="continuous"]').click();
+        await page.locator('.reader-done').click();
         check((await visibleGroups()).hidden === 0, `${where}: continuous mode did not restore all content after ${mode}`);
       }
       if (check(await page.locator('.article-text .check-block').count() > 0, `${where}: no Understanding Check inside the article`)) {
@@ -269,13 +276,16 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     await openRoute(page, base, chapterUrl('cardiac-cycle'));
     await openReader(page);
     await page.locator('button[data-reader-mode="presentation"]').click();
+    await page.locator('.reader-done').click();
+    if (await page.locator('#reader-prev').isDisabled()) await page.locator('#reader-next').click();
     await page.locator('#reader-prev').click();
     const before = Number((await page.locator('#reader-position').innerText()).match(/Card (\d+)/)[1]);
     // Known limitation (pre-existing): arrow keys are only handled while focus is inside the article on a
     // non-button element, so the handler is exercised directly here rather than through real focus.
     await page.locator('.article-sheet').dispatchEvent('keydown', { key: 'ArrowRight' });
     check((await page.locator('#reader-position').innerText()).startsWith(`Card ${before + 1} of`), 'Cards mode: ArrowRight did not advance');
-    await page.locator('#reader-size').selectOption('120');
+    await openReader(page);
+    await page.locator('#reader-size button[value="120"]').click();
     check(await page.locator('html').getAttribute('data-reader-scale') === '120', 'text size control failed');
     await page.reload(); await page.waitForTimeout(100);
     check(await page.locator('button[data-reader-mode="presentation"]').getAttribute('aria-pressed') === 'true', 'reading mode did not persist');
@@ -612,7 +622,12 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       await page.locator('.article-end').scrollIntoViewIfNeeded();
       await page.locator('.cf-btn[data-vote="down"]').click();
       check(await page.locator('dialog.fb-dialog[open]').count() === 1, `feedback @${width}: "Not really" did not open the form`);
-      check(await page.locator('#fb-where option').count() === 9, `feedback @${width}: the form should list the whole chapter and its 8 sections`);
+      check(await page.locator('#fb-where button').count() === 9, `feedback @${width}: the form should list the whole chapter and its 8 sections`);
+      await page.click('.where-picker summary');
+      const part=page.locator('#fb-where button').nth(2);
+      const partId=await part.getAttribute('value');
+      await part.click();
+      check(!await page.locator('#fb-where').isVisible(),'part picker stayed open');
       await page.locator('#fb-text').fill('The Cushing reflex section lost me at step 3.');
       await page.locator('.fb-send').click();
       await page.waitForTimeout(200);
@@ -628,7 +643,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       const answer = sent.find(e => e.t === 'answer');
       check(answer && /^reflexes:[0-9a-f]{8}$/.test(answer.q) && /^[A-D]$/.test(answer.o), `feedback @${width}: answer event lacks a question id and option`);
       const note = sent.find(e => e.t === 'note');
-      check(note && note.k === 'unclear' && note.c === 'reflexes' && note.x.includes('Cushing'), `feedback @${width}: note not sent correctly`);
+      check(note && note.k === 'unclear' && note.c === 'reflexes' && note.s === partId && note.x.includes('Cushing'), `feedback @${width}: note not sent correctly`);
       check(!JSON.stringify(sent).match(/@|name/i), `feedback @${width}: events should carry nothing personal`);
       // Report a problem with a set of questions
       await openRoute(page, base, chapterUrl('reflexes'));
@@ -636,7 +651,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       await page.waitForTimeout(260);
       const scope = '.check-sheet';
       await page.locator(`${scope} .check-report`).first().click();
-      check(await page.locator('#fb-where option').count() === 4, `feedback @${width}: question report should offer "in general" + 3 questions`);
+      check(await page.locator('#fb-where button').count() === 4, `feedback @${width}: question report should offer "in general" + 3 questions`);
       // Before the database is connected the form says so instead of pretending.
       status = 503;
       await page.locator('#fb-text').fill('Question 2 option C looks right too.');
@@ -879,7 +894,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
   }
 
   // ---------- Learning modes: Core Breakdown and Deep Dive ----------
-  section('Respiratory preview: subject page, Core Breakdown / Deep Dive, explore deeper, recall-first questions');
+  section('Respiratory preview: subject page, Core Breakdown / Deep Dive, focus mode, recall-first questions');
   {
     const page = await newPage(browser, base, { viewport: { width: 1280, height: 860 } });
     await openRoute(page, base, '#/');
@@ -896,12 +911,15 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     check(await page.locator('.article-sheet .depth-switch button[data-depth-set="core"]').getAttribute('aria-pressed') === 'true', 'Core button not pressed');
     check(await visible('.deep-section') === 0, 'Deep Dive sections are visible in Core Breakdown');
     check(await visible('.toc a.depth-deep') === 0, 'Deep Dive sections are listed in the Core contents');
-    const explore = page.locator('.explorable .explore-toggle').first();
-    check(await explore.isVisible(), 'Explore deeper opener is not visible in Core');
-    check(!(await page.locator('.explorable .deep-body').first().isVisible()), 'Explore deeper content should start closed');
-    await explore.click();
-    check(await page.locator('.explorable .deep-body').first().isVisible() && await explore.getAttribute('aria-expanded') === 'true', 'Explore deeper did not open');
-    check(await depth() === 'core', 'opening one Explore deeper block should not switch the whole chapter');
+    check(await visible('.explore-toggle,.deep-block')===0,'Core interrupted by Deep Dive material');
+    check((await page.locator('#reader-panel .article-source').textContent()).includes('Respiration.pdf · Slides 2–4, 7–9, 11'),'missing slide references');
+    check(await visible('.breath-guide svg')===2,'expected diaphragm and pleural diagrams');
+    check(await page.locator('#reader-panel select').count()===0,'native menu in preferences');
+    await openReader(page);
+    await page.click('.reader-focus');
+    check(await page.locator('html.reading-focus').count()===1,'focus mode did not start');
+    await page.click('.reader-focus');
+    await page.click('.reader-done');
     // Switching keeps the reading position.
     const anchor = page.locator('#inspiration-step-by-step');
     await anchor.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
@@ -914,6 +932,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     check(await depth() === 'deep', 'Deep Dive button did not switch mode');
     const after = await anchor.evaluate(el => el.getBoundingClientRect().top);
     check(Math.abs(after - before) < 40, `switching to Deep Dive lost the reading position (${before} → ${after})`);
+    check(await visible('.deep-block h3')===4,'missing explanation in Deep Dive');
     check(await visible('.deep-section') === 2, 'Deep Dive sections did not appear');
     check(await visible('.explore-toggle') === 0, 'Explore deeper buttons should not show in Deep Dive');
     check(/13 questions/.test(await page.locator('.check-launch .cl-sub').first().innerText()), 'Deep Dive question count should be 13');
@@ -938,9 +957,26 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     await recall.locator('.recall-reveal').click();
     check(await recall.locator('button.mcq-option').first().isVisible(), 'Show options did not reveal the options');
     await page.locator('.check-sheet .sheet-close').click(); await page.waitForTimeout(200);
+    // In-reader preferences and the mobile contents must follow the chosen depth.
+    const firstHeading=page.locator('.article-text > h2').first();
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    await page.waitForTimeout(250);
+    const y0=await firstHeading.evaluate(el=>el.getBoundingClientRect().top);
+    await openReader(page);
+    check(Math.abs(await firstHeading.evaluate(el=>el.getBoundingClientRect().top)-y0)<2,'settings displaced the text');
+    check(await page.locator('#section-sheet a').count()===9,'expected nine Core links');
+    await page.click('.reader-depth [data-depth-set="deep"]');
+    await page.keyboard.press('Escape');
+    check(!await page.locator('#reader-panel').isVisible(),'Escape failed to close preferences');
+    check(await page.locator('#section-sheet a').count()===11,'Deep Dive chapters missing in mobile contents');
+    await page.click('.article-sheet .depth-switch [data-depth-set="core"]');
+    check(await page.locator('#section-sheet a').count()===9,'Core retained Deep Dive chapters');
     // Breathing-cycle widget and pneumothorax option.
     const w = page.locator('[data-widget="breathing-cycle"]');
     check(await w.getAttribute('data-ready') === '1', 'breathing-cycle widget did not render');
+    check(!await w.isVisible(), 'breathing model should be optional');
+    await page.locator('.breath-model > summary').click();
+    check(await w.isVisible(), 'optional model failed to open');
     await w.locator('.br-next').click(); await w.locator('.br-next').click();
     check(/End of inspiration/.test(await w.locator('.tw-step-title').innerText()), 'breathing-cycle step 3 should be end of inspiration');
     check(/−6/.test(await w.locator('.br-bars').textContent()), 'end of inspiration should show −6 mmHg');

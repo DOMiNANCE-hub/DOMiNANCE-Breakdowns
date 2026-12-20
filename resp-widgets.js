@@ -29,7 +29,7 @@
   ];
   const PNEUMO = {pip: 0, pa: 0, vol: 0, flow: 0, collapsed: true,
     title: 'Pneumothorax: the seal is broken',
-    text: 'Air has entered the pleural space, so intrapleural pressure rises to atmospheric (0). Transpulmonary pressure falls to 0, nothing holds the lung open, and it recoils and collapses. Freed from the lung’s pull, the chest wall springs slightly outwards.'};
+    text: 'On the patient’s right (your left), air enters the pleural space. In this open model, pleural pressure reaches atmospheric pressure. With 0 mmHg on both sides of the lung, the distending pressure falls to zero. The right lung recoils. The left pleural cavity remains sealed.'};
 
   const ZERO = 150, SCALE = 13;           // pressure panel: y of 0 mmHg, pixels per mmHg
   const fmt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + String(Math.abs(v)).replace(/\.0$/, '');
@@ -37,19 +37,22 @@
   function thorax(s, id) {
     const e = s.collapsed ? 7 : s.vol / 50;                  // chest wall expansion
     const apexCtrl = s.collapsed ? 160 : 160 + s.vol / 12;   // diaphragm descends as it contracts
-    const lung = s.collapsed ? {rx: 22, ry: 34, cy: 112} : {rx: 40 + s.vol / 60, ry: 60 + s.vol / 33, cy: 140};
+    // Anterior view. Preserve the opposite lung's resting contour in the unilateral example.
+    const base=205+s.vol/22, edge=56-s.vol/50;
+    const right=s.collapsed?'M130 87 C100 91 82 123 90 150 Q102 160 134 136 Z':
+      `M129 72 C96 59 ${edge} 124 ${edge} ${base+28} Q87 ${base-3} 136 ${base} Q145 134 129 72 Z`;
+    const left=`M171 72 C204 59 ${300-edge} 124 ${300-edge} ${base+28} Q213 ${base-3} 173 ${base} Q200 159 162 144 Q161 99 171 72 Z`;
     const flow = s.flow ? `<path d="${s.flow > 0 ? 'M178 14 V64' : 'M178 64 V14'}" class="br-flow" marker-end="url(#${id}-arrow)"/><text x="188" y="34" class="tw-tiny tw-strong br-flow-text">air ${s.flow > 0 ? 'in' : 'out'}</text>` : '<text x="188" y="34" class="tw-tiny tw-muted">no airflow</text>';
     return `<rect x="${44 - e}" y="58" width="${212 + 2 * e}" height="${212}" rx="46" class="br-wall"/>` +
       `<rect x="${52 - e}" y="66" width="${196 + 2 * e}" height="${196}" rx="40" class="br-pleura${s.collapsed ? ' is-air' : ''}"/>` +
-      `<ellipse cx="${100 - (s.collapsed ? -8 : 0)}" cy="${lung.cy}" rx="${lung.rx}" ry="${lung.ry}" class="br-lung"/>` +
-      `<ellipse cx="${200 + (s.collapsed ? 0 : 0)}" cy="${lung.cy}" rx="${lung.rx}" ry="${lung.ry}" class="br-lung"/>` +
+      `<path d="${right}" class="br-lung"/><path d="${left}" class="br-lung"/>` +
       `<rect x="144" y="6" width="12" height="${s.collapsed ? 86 : 74}" rx="5" class="br-airway"/>` +
-      `<path d="M150 ${s.collapsed ? 92 : 80} L${s.collapsed ? 110 : 108} ${lung.cy - lung.ry / 3} M150 ${s.collapsed ? 92 : 80} L${s.collapsed ? 198 : 192} ${lung.cy - lung.ry / 3}" class="br-bronchus"/>` +
+      `<path d="M150 ${s.collapsed ? 92 : 80} L${s.collapsed ? 110 : 108} 120 M150 ${s.collapsed ? 92 : 80} L${s.collapsed ? 198 : 192} 120" class="br-bronchus"/>` +
       `<path d="M${58 - e} 262 Q150 ${apexCtrl} ${242 + e} 262" class="br-diaphragm${s.vol > 0 && s.flow >= 0 && !s.collapsed ? ' is-on' : ''}"/>` +
       `<text x="150" y="292" text-anchor="middle" class="tw-tiny tw-muted">diaphragm${s.collapsed ? '' : s.flow > 0 || (s.vol === 500) ? ' (contracted)' : ' (relaxed)'}</text>` +
-      (s.collapsed ? `<text x="150" y="214" text-anchor="middle" class="tw-tiny tw-strong br-warn">air in the pleural space</text>` : '') +
+      (s.collapsed ? `<text x="97" y="185" text-anchor="middle" class="tw-tiny tw-strong br-warn">pleural air</text>` : '') +
       flow +
-      `<text x="20" y="310" class="tw-tiny tw-strong">${s.collapsed ? 'Lung collapsed' : `Volume breathed in: ${s.vol} mL`}</text>`;
+      `<text x="20" y="310" class="tw-tiny tw-strong">${s.collapsed ? 'Right lung collapsed' : `Volume breathed in: ${s.vol} mL`}</text>`;
   }
 
   function bars(s) {
@@ -74,7 +77,7 @@
     const id = nextId('br');
     const axis = [6, 3, 0, -3, -6].map(v => `<line x1="326" x2="586" y1="${ZERO - v * SCALE}" y2="${ZERO - v * SCALE}" class="${v === 0 ? 'br-zero' : 'tw-grid'}"/><text x="320" y="${ZERO - v * SCALE + 4}" text-anchor="end" class="tw-tiny tw-muted">${fmt(v)}</text>`).join('');
     const arrow = `<defs><marker id="${id}-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="br-head"/></marker></defs>`;
-    // Two drawings side by side on wide screens, stacked on phones, so labels stay readable.
+    // On phones replace the bar chart with the same values alongside the lung.
     const chest = svgOpen(300, 320, 'A chest with two lungs, the airway and the diaphragm. Step through one quiet breath, or switch on a pneumothorax, to see the diaphragm move and the lungs fill, empty or collapse.') +
       arrow + `<g class="br-thorax"></g></svg>`;
     const chart = svgOpen(290, 300, 'Bar chart of atmospheric, alveolar, intrapleural and transpulmonary pressure in mmHg, relative to atmospheric pressure, for the current step of the breath.').replace('viewBox="0 0 290 300"', 'viewBox="296 0 290 300"') +
@@ -82,7 +85,7 @@
       `<g class="br-bars"></g></svg>`;
     const wrap = document.createElement('div');
     wrap.className = 'tw-stepper br-wrap';
-    wrap.innerHTML = `<div class="tw-stage br-stage"><div class="br-panel">${chest}</div><div class="br-panel">${chart}</div></div>` +
+    wrap.innerHTML = `<div class="tw-stage br-stage"><div class="br-panel">${chest}</div><div class="br-panel">${chart}<dl class="br-values"></dl></div></div>` +
       `<div class="tw-step-copy" aria-live="polite"><strong class="tw-step-title"></strong><span class="tw-step-text"></span></div>` +
       `<div class="tw-controls"><span class="tw-dots br-dots">${STEPS.map((s, j) => `<button type="button" class="tw-dot br-dot" aria-label="Step ${j + 1}: ${s.title}">${j + 1}</button>`).join('')}</span>` +
       `<span class="br-nav"><button type="button" class="tw-btn br-prev">← Back</button><button type="button" class="tw-btn br-next">Next →</button></span>` +
@@ -93,13 +96,16 @@
       const s = pneumo ? PNEUMO : STEPS[k];
       q('.br-thorax').innerHTML = thorax(s, id);
       q('.br-bars').innerHTML = bars(s);
+      q('.br-values').innerHTML = [['Atmospheric',0],['Alveolar',s.pa],['Intrapleural',s.pip],['Transpulmonary',s.pa-s.pip]]
+        .map(([name,value])=>`<dt>${name}</dt><dd>${fmt(value)} mmHg</dd>`).join('');
       q('.tw-step-title').textContent = pneumo ? s.title : `${k + 1} of ${STEPS.length}. ${s.title}`;
       q('.tw-step-text').textContent = s.text;
       wrap.querySelectorAll('.br-dot').forEach((d, i) => { d.setAttribute('aria-current', !pneumo && i === k ? 'step' : 'false'); d.disabled = pneumo; });
       q('.br-prev').disabled = pneumo || k === 0;
       q('.br-next').disabled = pneumo || k === STEPS.length - 1;
+      q('.br-panel:nth-child(2) svg text').textContent = pneumo ? 'Right lung (mmHg)' : 'Pressure (mmHg)';
       q('.br-pneumo').setAttribute('aria-pressed', String(pneumo));
-      q('.br-pneumo').textContent = pneumo ? 'Seal the pleura again' : 'Pneumothorax';
+      q('.br-pneumo').textContent = pneumo ? 'Return to normal' : 'Pneumothorax';
     };
     const show = j => { k = Math.max(0, Math.min(STEPS.length - 1, j)); render(); };
     q('.br-prev').addEventListener('click', () => show(k - 1));
