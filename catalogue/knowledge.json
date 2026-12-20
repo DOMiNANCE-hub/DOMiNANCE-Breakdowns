@@ -3000,7 +3000,7 @@
      "sections": [
       {
        "id": "start-here-what-breathing-really-is",
-       "title": "Start here: what breathing really is",
+       "title": "How does air get into your lungs?",
        "concepts": [
         "resp.basics.respiration",
         "resp.mechanics.pressure-gradient"
@@ -3008,16 +3008,8 @@
        "depth": "core"
       },
       {
-       "id": "the-parts-of-the-respiratory-pump",
-       "title": "The parts of the respiratory pump",
-       "concepts": [
-        "resp.mechanics.respiratory-muscles"
-       ],
-       "depth": "core"
-      },
-      {
        "id": "the-one-rule-air-flows-down-a-pressure-gradient",
-       "title": "The one rule: air flows down a pressure gradient",
+       "title": "How can you lower the pressure of air?",
        "concepts": [
         "resp.mechanics.boyles-law",
         "resp.mechanics.pressure-gradient"
@@ -3025,22 +3017,30 @@
        "depth": "core"
       },
       {
-       "id": "four-pressures-defined-once",
-       "title": "Four pressures, defined once",
+       "id": "the-parts-of-the-respiratory-pump",
+       "title": "What does the diaphragm actually do?",
        "concepts": [
-        "resp.mechanics.alveolar-pressure",
-        "resp.mechanics.intrapleural-pressure",
-        "resp.mechanics.transpulmonary-pressure"
+        "resp.mechanics.respiratory-muscles"
        ],
        "depth": "core"
       },
       {
        "id": "why-the-lung-stays-open-two-springs-and-a-seal",
-       "title": "Why the lung stays open: two springs and a seal",
+       "title": "Why do the lungs follow the chest wall?",
        "concepts": [
         "resp.mechanics.opposing-recoil",
         "resp.mechanics.intrapleural-pressure",
         "resp.mechanics.frc"
+       ],
+       "depth": "core"
+      },
+      {
+       "id": "four-pressures-defined-once",
+       "title": "Which pressure moves air, and which keeps the lung open?",
+       "concepts": [
+        "resp.mechanics.alveolar-pressure",
+        "resp.mechanics.intrapleural-pressure",
+        "resp.mechanics.transpulmonary-pressure"
        ],
        "depth": "core"
       },

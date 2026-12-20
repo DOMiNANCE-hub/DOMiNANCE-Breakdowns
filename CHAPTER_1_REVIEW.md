@@ -28,3 +28,11 @@ Close the breathing diagram and explain why the lung remains expanded when air s
 - Confirm nine Core sections with ten checks and eleven Deep Dive sections with thirteen checks. Switch depth, revisit an answer, try Cards and reload. Check that the contents and learning mode agree.
 - At steps 1 and 3 compare zero alveolar pressure with different pleural pressures. Confirm the unilateral model preserves the opposite lung. Look for legible values in both themes.
 - Build and audit with python3 build.py and python3 audit_quality.py. Run node tests/browser_smoke.js and node tests/perf_budget.js with Playwright installed. Review generated bundles and offline cache changes together.
+
+## Revision after PJ’s phone review · 20 December 2026
+
+Begin with the student’s own breath. Ask whether air pushes the chest out or chest expansion draws air in. Establish the outside and inside pressures before using a syringe to explain volume. Explain why diaphragm movement needs a coupling mechanism before naming the pleural layers. Distinguish airway flow from lung expansion with the two pressure comparisons, then assemble the sequence. Keep each question connected to the preceding paragraph.
+
+Four small inline diagrams support the prose. Keep the simulation and unilateral comparison for the point where the student can predict them. Core should read without extra invitations to switch depth. Deep Dive adds its explanations inline. Use an explicit {#stable-anchor} suffix when a section title changes so old links continue to work.
+
+On Android, verify that text size and feedback section selection stay in the DOMiNANCE panel. Test both themes, with long titles and extra-large text. In Focus mode, scroll up to bring Aa back into view. Keep statistics and source references inside reading options.

@@ -217,7 +217,8 @@
     const next = bySlug.get(relevant[rIdx + 1]) || (!sourceLecture ? sTopics[idx + 1] : null);
     const plan = S.plan || [], planIdx = plan.findIndex(c => c.slug === t.slug);
     const chapterNo = planIdx >= 0 ? planIdx + 1 : idx + 1, chapterOf = plan.length || sTopics.length;
-    const scope = sourceLecture?.modules.find(m => m[0] === t.slug);
+    const reference = sourceLecture || (S.lectures || []).find(l => l.modules.some(m => m[0] === t.slug));
+    const scope = reference?.modules.find(m => m[0] === t.slug);
     const parent = sourceLecture ? {href: lectureUrl(sourceLecture.slug), label: sourceLecture.name} : {href: baseUrl, label: 'All ' + S.short + ' topics'};
     const toc = t.sections.map(s => `<a href="#${esc(s.id)}" data-scroll="${esc(s.id)}"${s.depth === 'deep' ? ' class="depth-deep"' : ''}>${esc(s.title)}</a>`).join('');
     const html = skeleton ? '' : chapterHtml(t.slug);
@@ -229,7 +230,7 @@
       `<div class="article-layout"><article class="article-sheet${skeleton ? ' is-skeleton' : ''}"${skeleton ? ' aria-busy="true"' : ''}>` +
       `<p class="article-kicker">${esc(groupName)} · Chapter ${chapterNo} of ${chapterOf}</p><h1>${esc(t.title)}</h1>` +
       (t.depth ? depthSwitch() : '') +
-      `<div class="article-summary"><span class="article-meta">${meta}</span>${sourceLecture ? `<span class="article-source">From ${esc(sourceLecture.file)}${scope ? `, slides ${esc(scope[1])}` : ''}</span>` : ''}</div>` +
+      `<div class="article-summary"><span class="article-meta">${meta}</span>${reference && (sourceLecture || t.depth) ? `<span class="article-source">${esc(reference.file)}${scope ? ` · Slides ${esc(scope[1])}` : ''}${t.slug==='resp-mechanics'?' · Syllabus 4.1':''}</span>` : ''}</div>` +
       `<div class="mobile-sections"><label for="sections-select" class="group-label">Jump to a section</label><select id="sections-select"><option value="">Select section…</option>${t.sections.map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')}</select></div>` +
       `<div class="article-text${S.depthModes ? ' auto-number' : ''}">${window.DOM_DIAGRAMS?.[t.slug] || ''}${skeleton ? '<p class="skeleton-note" role="status">Loading this breakdown…</p><div class="skeleton-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : html}</div>` +
       `<footer class="article-end">${next ? `<a class="next-card" href="${topicUrl(next.slug, sourceLecture?.slug)}"><span class="next-label">Next breakdown</span><span class="next-title">${esc(next.title)}</span></a>` : `<a class="next-card" href="${baseUrl}"><span class="next-label">You’ve reached the last breakdown</span><span class="next-title">Back to all ${esc(S.short)} topics</span></a>`}` +

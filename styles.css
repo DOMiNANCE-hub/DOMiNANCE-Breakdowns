@@ -208,13 +208,9 @@ display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;background:var(--shee
 :is(.article-text,.cs-body) .pulse-mechanism span,:is(.article-text,.cs-body) .vr-flow span,:is(.article-text,.cs-body) .micro-path span,:is(.article-text,.cs-body) .edema-balance span,:is(.article-text,.cs-body) .lymph-flow span{font-size:10.8px}
 }
 @media(max-width:350px){:is(.article-text,.cs-body) .edema-balance span{flex-basis:auto}}
-.reader-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px 16px;padding:10px 12px;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--sheet2)}
 .reader-modes{display:flex;gap:4px;flex-wrap:wrap}
 .reader-modes button{border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text);padding:7px 11px;font-size:.85rem;font-weight:650}
 .reader-modes button[aria-pressed="true"]{color:#fff;background:var(--blue)}
-.reader-adjust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.reader-adjust label{font-size:.77rem;color:var(--muted);font-weight:650}
-.reader-adjust select{font:inherit;font-size:.84rem;max-width:120px;border:1px solid var(--line);background:var(--sheet);color:var(--text);border-radius:8px;padding:5px}
 .reader-section-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 2px;border-top:1px solid var(--line)}
 .reader-section-nav button{border:1px solid var(--line);border-radius:10px;background:var(--sheet2);color:var(--text);padding:8px 12px;font-weight:650}
 .reader-section-nav button:disabled{opacity:.45;cursor:not-allowed}
@@ -624,7 +620,6 @@ html{scrollbar-gutter:stable}
   .small-icon{height:44px;min-width:44px}
   .mobile-sections{display:none}
   .reader-modes button{min-height:44px}
-  .reader-adjust select{min-height:44px;font-size:16px;min-width:10.5em}
   html.has-chapter-bar body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   .chapter-bar{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--sheet);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,35,70,.08)}
   .chapter-bar button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--sheet2);color:var(--text);font-weight:700;cursor:pointer}
@@ -1139,9 +1134,6 @@ html:has(#reader-panel[open]){overflow:hidden}
 .reader-label{font-size:14px;margin:14px 0 7px}
 #reader-panel :is(.reader-modes,.reader-depth){display:grid;grid-template-columns:1.25fr 1fr .8fr;background:var(--sheet2);border-radius:12px;padding:4px;gap:2px}
 #reader-panel button{cursor:pointer;min-height:44px;padding:5px;font-size:13px}
-#reader-panel .reader-adjust{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin:16px 0}
-#reader-panel select{width:100%;min-width:0;max-width:none;height:44px;font-size:16px}
-#reader-panel label{font-size:14px}
 #reader-panel .reader-depth{grid-template-columns:1fr 1fr}
 .reader-depth button{color:var(--text);background:none;border:none;border-radius:9px}
 .reader-depth button[aria-pressed=true]{background:var(--sheet);box-shadow:inset 0 -3px var(--gold)}
@@ -1157,7 +1149,6 @@ html:has(#reader-panel[open]){overflow:hidden}
  .article-sheet .article-summary{font-size:13px;margin-bottom:16px}
  .article-sheet .article-kicker{font-size:13px;margin-bottom:6px}
  .article-sheet>h1{font-size:clamp(23px,6.6vw,28px);letter-spacing:-.03em;line-height:1.2;margin-bottom:12px}
- #reader-panel label[for=reader-width],#reader-width{display:none}
 }
 @media(max-width:590px){
  .br-wrap .br-stage{display:grid;grid-template-columns:minmax(0,1fr) 119px;align-items:center;gap:6px}
@@ -1165,4 +1156,39 @@ html:has(#reader-panel[open]){overflow:hidden}
  .br-values{display:block;font-size:12px;line-height:1.3;margin:0}
  .br-values dt{color:var(--muted)}
  .br-values dd{margin:0 0 7px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+}
+
+/* Lesson diagrams inherit the reading theme. */
+.breath-guide{max-width:400px;margin:1.35em auto;color:var(--text)}
+.breath-guide svg{display:block;width:100%;font:650 14px "DM Sans",sans-serif}
+.breath-answer summary{cursor:pointer;font-weight:700;color:var(--blue);padding:10px 0}
+.auto-number .deep-block{background:transparent;border:0;padding:0;margin:1em 0}
+.auto-number .syllabus-line,.auto-number h2[data-depth="deep"]::after{display:none}
+.article-sheet:has(.auto-number)>.article-summary{display:none}
+#reader-panel .article-summary{display:grid;margin:16px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);gap:2px;font-size:13px}
+.reader-choices{display:flex;gap:4px}
+.reader-choices button,.reader-focus,.where-picker summary,#fb-where button{border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--text);font:650 14px/1.3 'DM Sans',sans-serif;cursor:pointer;min-height:44px}
+.reader-choices button{flex:1}
+.reader-choices button[aria-pressed=true],#fb-where button[aria-pressed=true]{border-color:var(--blue);background:var(--sheet2);color:var(--blue)}
+.reader-focus,.where-picker summary{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.reader-focus{border:none;margin:8px 0}
+.reader-focus span{width:40px;border-radius:20px;padding:3px;background:var(--muted)}
+.reader-focus span::before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:white}
+.reader-focus[aria-checked=true] span{background:var(--blue)}
+.reader-focus[aria-checked=true] span::before{margin-left:auto}
+.reading-focus :is(.chapter-bar,.toc,.brand,.nav-link,.breadcrumb,.article-kicker,.article-sheet>.article-summary){display:none}
+.reading-focus .topbar-inner{justify-content:flex-end}
+.reading-focus .article-layout{display:block;max-width:760px;margin:auto}
+.where-picker summary{padding:12px;text-align:left}
+.where-picker summary::-webkit-details-marker{display:none}
+.where-picker summary::after{content:'⌄';color:var(--blue)}
+.where-picker[open] summary::after{transform:rotate(180deg)}
+#fb-where{display:grid;gap:4px;max-height:33dvh;overflow:auto;overscroll-behavior:contain;margin-top:6px}
+#fb-where button{text-align:left;padding:10px 12px;overflow-wrap:anywhere}
+.fb-form{grid-template-columns:minmax(0,1fr)}
+.fb-dialog{max-height:94dvh;overscroll-behavior:contain}
+@media(max-width:760px){
+ .width-label,#reader-width{display:none}
+ #reader-panel{margin:auto auto 0;border-radius:22px 22px 0 0;width:100%;max-width:100%;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+ #reader-panel .reader-choices button{font-size:12px;padding:4px 1px}
 }

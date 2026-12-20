@@ -34,12 +34,14 @@ def slug(s):
 def make_sections(html):
     sections=[]
     def repl(m):
-        text=re.sub(r'<[^>]+>','',m.group(2))
-        anchor=slug(text)
+        # Authors can retain a shared/bookmarked URL when improving a heading.
+        label, _, key=m.group(2).partition(' {#')
+        text=re.sub(r'<[^>]+>','',label)
+        anchor=key[:-1] if re.fullmatch(r'[a-z0-9-]+}',key) else slug(text)
         sec={'id':anchor,'title':text}
         if m.group(1): sec['depth']='deep'
         sections.append(sec)
-        return f'<h2 id="{anchor}"{m.group(1) or ""}>{m.group(2)}</h2>'
+        return f'<h2 id="{anchor}"{m.group(1) or ""}>{label}</h2>'
     html=re.sub(r'<h2( data-depth="deep")?>(.*?)</h2>',repl,html,flags=re.S)
     assert len({x['id'] for x in sections})==len(sections), 'two sections share a heading'
     return html, sections
