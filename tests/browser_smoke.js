@@ -472,6 +472,15 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     await off.goto(app + chapterUrl('cardiac-cycle'), { waitUntil: 'load' });
     await off.waitForSelector('.article-sheet:not(.is-skeleton)');
     check(await off.evaluate(() => navigator.serviceWorker.ready.then(r => new URL(r.scope).pathname)) === '/breakdowns/', 'in app: the service worker reaches outside /breakdowns/');
+    // The app's own service worker at / already controls a first visit here. That is not an update.
+    const first = await browser.newContext({ viewport: { width: 390, height: 800 } }), fp = await first.newPage();
+    await fp.goto(base + '/', { waitUntil: 'load' });
+    await fp.waitForFunction(() => navigator.serviceWorker.controller);
+    await fp.goto(app, { waitUntil: 'load' });
+    await fp.waitForFunction(() => navigator.serviceWorker.controller?.scriptURL.includes('/breakdowns/'));
+    await fp.waitForTimeout(300);
+    check(await fp.locator('.dom-toast').count() === 0, 'in app: a first visit offers "New content is available"');
+    await first.close();
     await off.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 5000 }).catch(() => {});
     await off.reload({ waitUntil: 'load' }); await off.waitForSelector('.article-sheet:not(.is-skeleton)'); await off.waitForTimeout(300);
     check((await off.evaluate(() => caches.keys())).every(k => k.startsWith('dom-')), 'in app: unexpected cache names');

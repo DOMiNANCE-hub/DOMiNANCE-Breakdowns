@@ -33,11 +33,11 @@
           action: 'Refresh', persist: true,
           onAction: () => { updateRequested = true; worker.postMessage('skip-waiting'); }
         });
-        if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+        if (reg.waiting && reg.active) offerUpdate(reg.waiting);
         reg.addEventListener('updatefound', () => {
           const worker = reg.installing;
           worker?.addEventListener('statechange', () => {
-            if (worker.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(worker);
+            if (worker.state === 'installed' && reg.active) offerUpdate(worker);
           });
         });
       }).catch(() => {});
