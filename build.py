@@ -46,15 +46,21 @@ def make_sections(html):
 
 # ---------- Learning depth (Core Breakdown / Deep Dive) and teaching components ----------
 # One manuscript per chapter. Authoring syntax (Markdown):
-#   ## Heading {deep}            a whole section that only Deep Dive shows
-#   :::deep Title {syllabus}     a passage only Deep Dive shows; with a title, Core shows an "Explore deeper" opener
-#   :::core                      a bridging passage only Core shows
+#   ## Heading {deep}            a whole section that is a Deep Dive: its heading shows, the rest opens
+#   :::deep Title {syllabus}     a passage that opens beside the idea it extends; {syllabus} adds the Syllabus label
+#   :::core                      a bridging passage shown only when Deep Dives start closed
 #   :::big-picture / :::concept-builder / :::connect / :::think / :::clinical / :::dont-confuse / :::lecture-note
 #   :::                          closes the innermost block
 # <!--deep-->...<!--/deep--> markers let the build and the audit read the Core version on its own.
 COMPONENTS={'big-picture':'The big picture','concept-builder':'Concept builder','connect':'Make the connection',
     'think':'Think about it','clinical':'Clinical connection','dont-confuse':"Don't confuse",'lecture-note':'Lecture note'}
 def esc_attr(x): return html_module.escape(x,quote=True)
+deep_ids=set()   # Deep Dive ids of the chapter being built: they stay the same while its title does
+def deep_id(title):
+    base='deep-'+slug(re.sub(r'<[^>]+>','',title)); out=base; n=2
+    while out in deep_ids: out=f'{base}-{n}'; n+=1
+    deep_ids.add(out)
+    return out
 def depth_markdown(text):
     lines=text.split('\n'); out=[]; deep_open=False
     for line in lines:
@@ -84,24 +90,30 @@ def render_blocks(text):
         assert j<len(lines), f'unclosed :::{name} block'
         inner=render_blocks('\n'.join(lines[i+1:j])); i=j+1
         syllabus='{syllabus}' in args; title=args.replace('{syllabus}','').strip()
-        badge='<span class="syllabus-tag" title="Required by the syllabus; not on the lecture slides">Syllabus</span>' if syllabus else ''
+        badge='<span class="syllabus-tag">Syllabus</span>' if syllabus else ''
         if name in ('deep','deep-section') and '<!--deep-->' in inner:
             raise ValueError(':::deep blocks cannot be nested')
+        # A Deep Dive is always on the page, closed or open, beside the idea it extends. Its Syllabus label shows either way.
+        note='<span class="deep-note">On the official syllabus but not in the lecture slides, so it may be examined.</span>' if syllabus else ''
         if name=='deep-section':
-            inner=re.sub(r'<h2>(.*?)</h2>',lambda m: f'<h2 data-depth="deep">{m.group(1)}</h2>'+(badge.replace('<span','<p class="syllabus-line"><span').replace('</span>','</span> Required by the syllabus; not on the lecture slides.</p>',1) if badge else ''),inner,count=1)
-            assert '<!--deep-->' not in inner, 'a {deep} section cannot contain :::deep blocks (it is already Deep Dive only)'
-            out.append(f'<!--deep--><div class="depth-deep deep-section">{inner}</div><!--/deep-->')
+            m=re.search(r'<h2>(.*?)</h2>',inner)
+            assert m, 'a {deep} section needs its heading'
+            assert '<!--deep-->' not in inner, 'a {deep} section cannot contain :::deep blocks (it is already a Deep Dive)'
+            did=deep_id(m.group(1))
+            out.append(f'<!--deep--><section class="deep-section explorable" id="{did}"><h2 data-depth="deep">{m.group(1)}</h2>'
+                       f'<button type="button" class="explore-toggle" aria-expanded="false" aria-controls="{did}-body"><span class="explore-kicker">Deep Dive{badge}</span><span class="explore-title"><span class="when-closed">Open this section</span><span class="when-open">Close this section</span></span>{note}</button>'
+                       f'<div class="deep-body" id="{did}-body">{inner[:m.start()]}{inner[m.end():]}</div></section><!--/deep-->')
         elif name=='deep':
-            if title:
-                out.append(f'<!--deep--><section class="depth-deep deep-block explorable"><button type="button" class="explore-toggle" aria-expanded="false"><span class="explore-kicker">Explore deeper</span><span class="explore-title">{html_module.escape(title)}</span></button>'
-                           f'<div class="deep-body"><h3 class="deep-title">{html_module.escape(title)}{badge}</h3>{inner}</div></section><!--/deep-->')
-            else:
-                out.append(f'<!--deep--><div class="depth-deep deep-block">{badge}{inner}</div><!--/deep-->')
+            title=title or 'More for the Deep Dive'
+            did=deep_id(title)
+            out.append(f'<!--deep--><section class="deep-block explorable" id="{did}"><button type="button" class="explore-toggle" aria-expanded="false" aria-controls="{did}-body"><span class="explore-kicker">Deep Dive{badge}</span><span class="explore-title">{html_module.escape(title)}</span>{note}</button>'
+                       f'<div class="deep-body" id="{did}-body">{inner}</div></section><!--/deep-->')
         elif name=='core':
             out.append(f'<div class="depth-core">{inner}</div>')
         elif name in COMPONENTS:
             label=title or COMPONENTS[name]
-            out.append(f'<aside class="tc tc-{name}"><p class="tc-label">{html_module.escape(label)}</p>{inner}</aside>')
+            first=' id="big-picture"' if name=='big-picture' else ''
+            out.append(f'<aside{first} class="tc tc-{name}"><p class="tc-label">{html_module.escape(label)}</p>{inner}</aside>')
         else:
             raise ValueError(f'unknown block :::{name}')
     flush()
@@ -109,6 +121,7 @@ def render_blocks(text):
 def core_only(html):
     return re.sub(r'<!--deep-->.*?<!--/deep-->','',html,flags=re.S)
 def chapter_html(text):
+    deep_ids.clear()
     if ':::' in text or '{deep}' in text:
         return render_blocks(depth_markdown(text))
     return md(text)
@@ -253,7 +266,7 @@ def reading_layout(html):
         count=lambda b: len(re.findall(r'<details(?![^>]*figure-attribution)',b))
         n=count(body); nc=count(core_only(body))
         label_n=lambda k: f'{k} question'+('s' if k!=1 else '')
-        sub=html_escape(part+' · ' if part else '')+(label_n(n) if n==nc else f'<span class="depth-core">{label_n(nc)}</span><span class="depth-deep">{label_n(n)}</span>')
+        sub=html_escape(part+' · ' if part else '')+(label_n(n) if n==nc else f'{label_n(nc)} and {n-nc} more in the Deep Dive')
         launch=(f'<button type="button" class="check-launch" aria-haspopup="dialog" data-questions="{n}" data-part="{html_escape(part)}">'
                 '<span class="cl-badge" aria-hidden="true">?</span><span class="cl-text"><strong>Understanding Check</strong>'
                 f'<span class="cl-sub">{sub}</span></span><span class="cl-go">Start</span></button>')
@@ -310,7 +323,14 @@ def video_cards(html):
     html=re.sub(r'<div class="media-resource video-resource"([^>]*)>(.*?<p class="media-credit">.*?</p>)</div>',card,html,flags=re.S)
     # Other media labels in sentence case, not capitals
     return re.sub(r'<span class="media-eyebrow">([^<]*)</span>',lambda m: '<span class="media-eyebrow">'+m.group(1)[:1]+m.group(1)[1:].lower()+'</span>',html)
-for t in topics: t['html']=responsive_images(question_ids(video_cards(reading_layout(t['html'])),t['slug']))
+# The big picture: a short opening for each chapter, kept apart from the chapter text in chapters/big-pictures.json.
+# A chapter that writes its own (:::big-picture) keeps it.
+BIG=json.loads((ROOT/'chapters'/'big-pictures.json').read_text(encoding='utf-8'))
+assert set(BIG)<=set(t['slug'] for t in topics), 'big-pictures.json names an unknown chapter'
+def big_picture(t):
+    if t['slug'] not in BIG or 'id="big-picture"' in t['html']: return t['html']
+    return '<aside id="big-picture" class="tc tc-big-picture"><p class="tc-label">The big picture</p>'+md('\n\n'.join(BIG[t['slug']])).strip()+'</aside>\n'+t['html']
+for t in topics: t['html']=responsive_images(question_ids(video_cards(reading_layout(big_picture(t))),t['slug']))
 
 # Full bundle: used by the structural audit and the browser test suite (not loaded by the site).
 script='window.DOMINANCE_TOPICS = '+json.dumps(topics,ensure_ascii=False,separators=(',',':'))+';\n'
@@ -334,7 +354,7 @@ widgets={}
 for js in sorted(ROOT.glob('*-widgets.js')):
     if js.name=='teaching-widgets.js': continue
     for name in re.findall(r"register\('([a-z0-9-]+)'",js.read_text(encoding='utf-8')): widgets[name]=ver(js.name)
-core=[ver(f) for f in ['figures.js','teaching-widgets.js','glossary.js','media.js','image-viewer.js']]
+core=[ver(f) for f in ['figures.js','teaching-widgets.js','tools.js','glossary.js','media.js','image-viewer.js']]
 # Lecture tests: lecture-tests/<lecture-slug>.md (reviewed question files) → one file each, loaded only
 # when a student opens that test. Every question keeps a stable id (hash of its wording) for answer statistics.
 def lecture_test(path):
@@ -426,11 +446,11 @@ for f in out.glob('*.js'):
 # Point index.html at the current versions of every file it loads.
 for html_page in ['index.html','stats.html']:
     page=(ROOT/html_page).read_text(encoding='utf-8')
-    for f in ['content/index.js','shell.js','art.js','app.js','mobile-ui.js','offline.js','reader.js','feedback.js','styles.css']:
+    for f in ['content/index.js','shell.js','place.js','art.js','app.js','mobile-ui.js','offline.js','reader.js','feedback.js','styles.css']:
         page=re.sub(r'(["\'])'+re.escape(f)+r'(\?v=[0-9a-f]+)?\1',lambda m: m.group(1)+ver(f)+m.group(1),page)
     (ROOT/html_page).write_text(page,encoding='utf-8')
 # Offline reading: the service worker is generated with the current shell file versions.
-shell=['./','styles.css','content/index.js','shell.js','art.js','app.js','mobile-ui.js','offline.js','reader.js','feedback.js']
+shell=['./','styles.css','content/index.js','shell.js','place.js','art.js','app.js','mobile-ui.js','offline.js','reader.js','feedback.js']
 shell=['./','assets/fonts/inter.woff2']+[ver(f) for f in shell[1:]]+core
 sw=(ROOT/'sw-template.js').read_text(encoding='utf-8')
 sw=sw.replace('__SHELL__',json.dumps(shell)).replace('__VERSION__',h(json.dumps(shell)+sw))

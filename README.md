@@ -13,16 +13,17 @@ Each chapter is a Markdown file in the repository root (`<slug>.md`, listed in o
 ## Subjects
 Each subject is described by one file in `subjects/` (`cvs.json`, `respiratory.json`): its route, name, groups, lecture documents and, for new subjects, its planned chapter list. The build reads these files, so adding a subject needs no change to `app.js`. CVS chapters stay in the repository root (listed in `CVS_TOPIC_MAP.csv`) so their URLs and students' saved progress are unchanged. New subjects keep their chapters in `chapters/<subject>/<slug>.md`; a chapter with `"status": "planned"` shows as "In preparation" and is not linked.
 
-## Core Breakdown and Deep Dive
-Respiratory chapters are written once, with Deep Dive passages marked in the same file. Students switch between the two learning modes at any time; the choice is remembered (`dom-depth`) and the reading position is kept.
+## Deep Dives and the big picture
+A chapter is one continuous page. Deep Dives are marked in the same file and sit beside the idea they extend, closed or open. The student chooses how they start (Aa panel, `dom-depth`), and any opened or closed by hand are remembered (`dom-deep`).
 
-- `## Heading {deep}` makes a whole section Deep Dive only; add `{syllabus}` when it teaches syllabus content beyond the lecture.
-- `:::deep Title` … `:::` is a Deep Dive passage. With a title, Core Breakdown shows an "Explore deeper" opener so one idea can be explored without switching modes. `:::core` … `:::` appears in Core only.
+- `## Heading {deep}` makes a whole section a Deep Dive: its heading always shows. Add `{syllabus}` when it teaches official syllabus content that is not in the lecture: a Syllabus label and a note that it may be examined then show even while it is closed.
+- `:::deep Title` … `:::` is a Deep Dive passage. Its id (`deep-<title>`) stays the same while its title does. `:::core` … `:::` shows only when Deep Dives start closed.
+- `chapters/big-pictures.json` holds the short opening of each chapter, apart from the chapter text. A chapter with its own `:::big-picture` does not need one.
 - Teaching components: `:::big-picture`, `:::concept-builder`, `:::connect`, `:::think`, `:::clinical`, `:::dont-confuse`, `:::lecture-note`.
 - In Understanding Checks, `<p data-recall>` hides the options until the student has tried to answer from memory.
 - `<!-- concepts: id, id -->` under a heading and `data-concepts="id"` on an answer link the text to the concept registry in `concepts/<subject>.json`.
 
-`audit_quality.py` checks that each chapter still makes sense in Core Breakdown alone (balanced markers, no stray authoring syntax, core questions and sections present).
+`audit_quality.py` checks that each chapter still makes sense with every Deep Dive closed (balanced markers, no stray authoring syntax, core questions and sections present).
 
 ## Catalogue for other DOMiNANCE apps
 `python build.py` also writes `catalogue/knowledge.json`: every subject, chapter, section and question with stable ids, depth, lecture slide references, syllabus references, concept links and verification status. It contains academic content only, never student data. Slide-by-slide and syllabus-by-syllabus audits for Respiratory are in `audits/respiratory/`.
@@ -33,7 +34,11 @@ The app (DOMiNANCE-Q-bank) serves this site at its own address under `/breakdown
 - **Two homes, one build.** Every path is relative, including the service worker and `api/collect`. The app layout (tab bar, the app's theme) applies when the path contains `/breakdowns/`.
 - **Look.** Colours, type and components at the end of `styles.css` match the app's `styles.css`. `dq.theme`, `dq.colour`, `dq.text` and `dq.motion` belong to the app and are only read.
 - **Way back.** The app opens `/breakdowns/?back=<encoded app hash>#/physiology/<subject>/<chapter>`. Only a hash that starts with `#/` is accepted. Chapter ids are the app's topic ids (`app` in `subjects/*.json`).
-- **Aa panel.** `dom-reader-scale`, `dom-reader-space`, `dom-reader-bg`, `dom-reader-mode`, `dom-reader-width`.
+- **Aa panel.** `dom-reader-scale`, `dom-reader-space`, `dom-reader-font`, `dom-reader-bg`, `dom-reader-width`, `dom-depth`. The older `dom-reader-mode` is ignored: a chapter is always one continuous page.
+- **Place and Back.** `place.js` keeps the paragraph being read, for each chapter (`dom-places`) and each step of the browser's history. It carries over the single place older versions kept (`dom-last`, still written). Back retraces the steps inside the reader, then returns to the app's page through the browser's history, so the app comes back as it was left. Next and Previous take the place of the current step.
+- **Reading tools.** `tools.js` has definitions, highlights, private notes, copying and making a card. It needs no other file, and the app's summaries use a copy of it. Notes stay on the device in `dom-marks`, never in a link.
+- **Shared with the app.** The reader reads `/data/learn.json` (which summaries and Understanding Checks exist) and `dq.learn` (results). It writes only these app records: `dq.marks` (bookmarks), `dq.cardinbox` (cards waiting to be added) and `dq.terms` (terms looked up lately). `dom-later` holds checks put off with "I’ll do this later". What does not exist is not offered.
+- **Updates and offline.** After an update, a chapter saved in its previous version still opens without a connection, and is replaced in the background once online.
 - **Saved progress.** Browsers keep each address's data apart. `MOVED` in `shell.js` is off until release. Turned on, the old address offers "Open in the app" and passes its `dom-*` records in the link after `#`, which is not sent to a server. The app's copy merges them: reviewed chapters are combined, the best test score wins, and an unfinished test is kept. Add `?move=1` to the old address to try it.
 
 ## Automated checks
@@ -41,7 +46,7 @@ Every pull request and every push to `main` runs `.github/workflows/ci.yml` on G
 - rebuilds `content.js` and fails if the committed file is out of date;
 - runs `audit_quality.py` (markup nesting, Understanding Check completeness, anchors, alt text, figure credits, student-facing wording, and the regression guards in `tests/content_guards.json`) and its self-tests in `tests/test_audit_quality.py`;
 - syntax-checks every script;
-- runs `tests/browser_smoke.js` in Chromium: every chapter of every subject at 320, 360, 390, 768 and 1280 px plus phone emulation, reading modes, equations, lecture pages, search, theme, reviewed status, glossary, media players, the figure viewer, and blocked or corrupted browser storage.
+- runs `tests/browser_smoke.js` in Chromium: every chapter of every subject at 320, 360, 390, 768 and 1280 px plus phone emulation, the reader (contents, options, saved place, Back, notes and cards, the end of a chapter), equations, lecture pages, search, theme, reviewed status, glossary, media players, the figure viewer, and blocked or corrupted browser storage.
 
 The workflow only reads the repository; it never commits or deploys.
 

@@ -31,3 +31,6 @@ Full slide-by-slide and syllabus-by-syllabus audits are in `audits/respiratory/`
 | 53 | Exercise (pH and temperature) raises 2,3-DPG | Explain each factor's real mechanism; acidosis on its own lowers DPG formation | 9 (planned) |
 | 71 | CO2 diffusing capacity about 20% more than O2 | About 20 times greater | 6 (planned) |
 | 74 | V/Q = 1 is normal; at V/Q = 0 "high CO2 excreted" | Normal overall V/Q is about 0.8; at V/Q = 0 no CO2 is excreted from that unit | 7 (planned) |
+
+## Big picture openings (Batch 02)
+`chapters/big-pictures.json` holds a two-paragraph opening for each of the 27 cardiovascular chapters. They restate what each chapter already teaches and add no new facts, but they are new wording and have not had an academic review yet. The cardiovascular chapters have no Deep Dives yet, because no approved extension material exists for them.

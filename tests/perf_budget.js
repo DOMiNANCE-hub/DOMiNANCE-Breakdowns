@@ -16,8 +16,8 @@ const { chromium, devices } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
 const BUDGET = {
-  homeKB: 70,          // everything needed to show the home page (66 with two subjects; the app's look, tab bar and colour themes add about 1 KB and the card pictures in art.js 2 KB, while Google's font styles are no longer fetched)
-  chapterKB: 140,      // home + chapter + its interactives + shared chapter scripts, heaviest chapter
+  homeKB: 73,          // everything needed to show the home page (66 with two subjects; the app's look, tab bar and colour themes add about 1 KB and the card pictures in art.js 2 KB, while Google's font styles are no longer fetched; remembering the exact place in every chapter, place.js, adds 3 KB, partly paid for by removed reading modes)
+  chapterKB: 143,      // home + chapter + its interactives + shared chapter scripts, heaviest chapter (highlights, notes, cards and definitions, tools.js, add 9.5 KB)
   chapterFileKB: 30,   // a single chapter file
   cls: 0.05,           // layout shift while a chapter loads slowly
 };

@@ -138,11 +138,12 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
           articleTexts: document.querySelectorAll('.article-text').length,
           checksInside: checks.filter(d => text?.contains(d)).length,
           checksOutside: checks.filter(d => !text?.contains(d)).length,
-          headingsOutside: [...(sheet?.querySelectorAll('h2') || [])].filter(h => !text.contains(h)).length,
+          headingsOutside: [...(sheet?.querySelectorAll('h2') || [])].filter(h => !text.contains(h) && !h.closest('.article-end')).length,
           strayAfterSheet: sheet ? [...sheet.parentElement.children].filter(e => !e.matches('.article-sheet, .toc')).length : -1,
           missingAlt: [...(text?.querySelectorAll('img') || [])].filter(i => !(i.getAttribute('alt') || '').trim()).length,
           unzoomable: [...(text?.querySelectorAll('figure img') || [])].filter(i => !i.closest('.figure-zoom, .media-resource')).length,
-          sectionOptions: document.querySelectorAll('#sections-select option').length - 1,
+          bigPicture: document.querySelectorAll('.article-text #big-picture').length,
+          duplicateIds: (ids => ids.filter((x, i) => ids.indexOf(x) !== i))([...document.querySelectorAll('.article-text [id]')].filter(e => !e.closest('svg')).map(e => e.id)),
         };
       });
       const where = `${t.slug} @${width}px`;
@@ -157,7 +158,8 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
         `${where}: content escaped the article (${r.headingsOutside} headings outside .article-text, ${r.strayAfterSheet} stray blocks)`);
       check(r.missingAlt === 0, `${where}: ${r.missingAlt} images without alt text`);
       check(r.unzoomable === 0, `${where}: ${r.unzoomable} figure images without the enlarge control`);
-      check(r.sectionOptions >= 2, `${where}: section picker has ${r.sectionOptions} entries`);
+      check(r.bigPicture === 1, `${where}: ${r.bigPicture} big pictures, expected 1`);
+      check(!r.duplicateIds.length, `${where}: ids used twice: ${r.duplicateIds.join(', ')}`);
     }
     await page.context().close();
     console.log(`  ${width}px: ${topics.length} chapters checked`);
@@ -231,66 +233,150 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     await page.context().close();
   }
 
-  // ---------- 3. Reading modes on every chapter ----------
-  section('Reading modes (Continuous / Sections / Cards) on every chapter at 390 px');
-  {
-    const page = await newPage(browser, base, { viewport: { width: 390, height: 800 } });
-    for (const t of topics) {
-      await openRoute(page, base, chapterUrl(t.slug));
-      const where = `${t.slug} reading modes`;
-      await openReader(page);
-      check(await page.locator('.reader-panel button[data-reader-mode="continuous"]').getAttribute('aria-pressed') === 'true',
-        `${where}: continuous is not the default`);
-      const expected = await page.evaluate(() => {
-        const kids = [...document.querySelector('.article-text').children].filter(k => k.tagName !== 'H1');   // hidden chapter title
-        return kids.filter(k => k.tagName === 'H2').length + (kids[0] && kids[0].tagName !== 'H2' ? 1 : 0);
-      });
-      const visibleGroups = () => page.evaluate(() => {
-        const kids = [...document.querySelector('.article-text').children];
-        return { hidden: kids.filter(k => k.hidden).length, visibleH2: kids.filter(k => k.tagName === 'H2' && !k.hidden).length };
-      });
-      // The reader keeps the current position when switching between Sections and Cards.
-      const position = async () => {
-        const m = (await page.locator('#reader-position').innerText()).match(/^(Section|Card) (\d+) of (\d+)$/);
-        return m ? { label: m[1], index: Number(m[2]), total: Number(m[3]) } : null;
-      };
-      for (const [mode, label] of [['section', 'Section'], ['presentation', 'Card']]) {
-        await choose(page, `button[data-reader-mode="${mode}"]`);
-        const at = await position();
-        check(at && at.label === label && at.total === expected,
-          `${where}: ${mode} shows "${await page.locator('#reader-position').innerText()}", expected "${label} n of ${expected}"`);
-        const v = await visibleGroups();
-        check(v.hidden > 0 && v.visibleH2 <= 1, `${where}: ${mode} mode shows ${v.visibleH2} sections at once`);
-        if (at && at.index < at.total) {
-          await page.locator('#reader-next').click();
-          check((await position())?.index === at.index + 1, `${where}: ${mode} next failed`);
-        }
-        await choose(page, 'button[data-reader-mode="continuous"]');
-        check((await visibleGroups()).hidden === 0, `${where}: continuous mode did not restore all content after ${mode}`);
-      }
-      if (check(await page.locator('.article-text .check-block').count() > 0, `${where}: no Understanding Check inside the article`)) {
-        check(await answerFirstCheck(page), `${where}: check did not open`);
-      }
+  // ---------- 3. The reader ----------
+  section('Reader: contents, reading options, saved place and Back');
+  // A real pointer press: Playwright's own click scrolls the page when the target sits in the sticky header.
+  const tap = async (page, selector) => { const r = await page.locator(selector).first().boundingBox(); await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await page.waitForTimeout(80); };
+  const drawn = async page => { await page.waitForSelector('.article-sheet:not(.is-skeleton)'); await page.waitForTimeout(500); };
+  const fresh = async (page, url) => { await page.goto('about:blank'); await page.goto(url, { waitUntil: 'load' }); await drawn(page); };
+  // The first block under the header: what the student is reading, and where it stands.
+  const reading = page => page.evaluate(() => {
+    for (const e of document.querySelectorAll('.article-text>:is(p,h2,figure,section,.teaching-widget),.article-text>:is(ol,ul)>li')) { const r = e.getBoundingClientRect(); if (r.bottom > 74) return { text: e.textContent.trim().slice(0, 50), top: Math.round(r.top) }; }
+    return { text: '', top: 0 };
+  });
+  const same = (a, b, px = 4) => a.text === b.text && Math.abs(a.top - b.top) <= px;
+  for (const [width, height] of [[320, 640], [390, 844], [820, 1180], [1280, 850]]) {
+    const page = await newPage(browser, base, { viewport: { width, height }, reducedMotion: 'reduce' });
+    const at = `@${width}`;
+    const wheel = async y => { await page.mouse.move(width / 2 - 60, height / 2); await page.mouse.wheel(0, y); await page.waitForTimeout(450); };
+    await fresh(page, base + '/' + chapterUrl('ecg'));
+    check(await page.locator('.brand,.breadcrumb,.tabbar').count() === 0 && (await page.locator('.reader-title .rt-name').innerText()) === 'Electrocardiography and Basic Rhythms', `reader ${at}: the header should hold Back and the chapter title only`);
+    check(/Chapter 6 of 27/.test(await page.locator('.reader-title small').innerText()), `reader ${at}: chapter number missing under the title`);
+    await wheel(3000);
+    check(await page.locator('.reader-title small').isHidden() && await page.locator('.top-back').isVisible(), `reader ${at}: the subtitle should give way on scroll, not Back or the title`);
+    const start = await reading(page);
+    for (const option of ['[data-reader-font="serif"]', '[data-reader-space="relaxed"]', '[data-reader-bg="sepia"]']) {
+      await tap(page, '.reader-toggle'); await tap(page, option); await page.keyboard.press('Escape');
+      check((await reading(page)).text === start.text, `reader ${at}: ${option} moved the page away from the paragraph`);
     }
-    // Keyboard navigation in Cards mode, text size and persistence.
-    await openRoute(page, base, chapterUrl('cardiac-cycle'));
-    await choose(page, 'button[data-reader-mode="presentation"]');
-    await page.locator('#reader-prev').click();
-    const before = Number((await page.locator('#reader-position').innerText()).match(/Card (\d+)/)[1]);
-    // Known limitation (pre-existing): arrow keys are only handled while focus is inside the article on a
-    // non-button element, so the handler is exercised directly here rather than through real focus.
-    await page.locator('.article-sheet').dispatchEvent('keydown', { key: 'ArrowRight' });
-    check((await page.locator('#reader-position').innerText()).startsWith(`Card ${before + 1} of`), 'Cards mode: ArrowRight did not advance');
-    await openReader(page);
-    await page.locator('#reader-size').fill('120');
-    check(await page.locator('html').getAttribute('data-reader-scale') === '120', 'text size control failed');
-    await page.reload(); await page.waitForTimeout(100);
-    await openReader(page);
-    check(await page.locator('button[data-reader-mode="presentation"]').getAttribute('aria-pressed') === 'true', 'reading mode did not persist');
-    check(await page.locator('html').getAttribute('data-reader-scale') === '120', 'text size did not persist');
-    check(page.pageErrors.length === 0, `reading modes: page errors ${page.pageErrors.join('; ')}`);
+    await tap(page, '.reader-toggle'); await page.locator('#reader-size').fill('120'); await page.keyboard.press('Escape');
+    check((await reading(page)).text === start.text && await page.locator('html').getAttribute('data-reader-scale') === '120', `reader ${at}: larger text moved the page away from the paragraph`);
+    await wheel(30);
+    const left = await reading(page);
+    await page.reload(); await drawn(page);
+    check(same(left, await reading(page)), `reader ${at}: reload lost the place`);
+    check(await page.locator('html').getAttribute('data-reader-font') === 'serif', `reader ${at}: reading options did not persist`);
+    await page.setViewportSize({ width: height, height: width }); await page.waitForTimeout(350);
+    check((await reading(page)).text === left.text, `reader ${at}: turning the device lost the paragraph`);
+    await page.setViewportSize({ width, height }); await page.waitForTimeout(350);
+    await fresh(page, base + '/' + chapterUrl('ecg'));
+    check((await reading(page)).text === left.text, `reader ${at}: opening the chapter again did not return to the place`);
+    await page.locator('.dom-toast button').first().click(); await page.waitForTimeout(350);
+    check(await page.evaluate(() => scrollY) === 0, `reader ${at}: "Start from the top" did not`);
+    // Contents: numbered, the current section marked, direct jumps.
+    await fresh(page, base + '/' + chapterUrl('cardiac-cycle') + '?section=3-filling-how-blood-enters-the-relaxed-ventricle');
+    check(/^3\./.test((await reading(page)).text), `reader ${at}: a section link opened somewhere else`);
+    await page.locator('.reader-title').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(100);
+    check(await page.evaluate(() => document.activeElement.matches('.reader-sheet a.is-active[aria-current]') && document.activeElement.textContent.startsWith('3')), `reader ${at}: contents did not open on the current section`);
+    check(await page.locator('.reader-sheet .sheet-list li').count() === 13, `reader ${at}: contents should list the big picture and 12 sections`);
+    await page.keyboard.press('Escape');
+    check(await page.evaluate(() => document.activeElement.classList.contains('reader-title')), `reader ${at}: focus was lost when contents closed`);
+    await tap(page, '.reader-title'); await page.locator('.reader-sheet a', { hasText: 'The whole cycle on one map' }).click(); await page.waitForTimeout(400);
+    check(/^8\./.test((await reading(page)).text), `reader ${at}: contents did not jump to section 8`);
+    // Back: within the chapter, from another chapter, and after Next.
+    await wheel(300);
+    const here = await reading(page);
+    const cross = async slug => { await page.evaluate(h => { const a = document.createElement('a'); a.href = h; document.querySelector('.article-text').append(a); a.click(); a.remove(); }, chapterUrl(slug)); await page.waitForTimeout(100); await drawn(page); };
+    await cross('cardiac-cycle?section=2-the-one-rule-every-valve-follows');
+    check(/^2\./.test((await reading(page)).text), `reader ${at}: a link inside the chapter did not move to its section`);
+    await tap(page, '.top-back'); await page.waitForTimeout(400);
+    check(same(here, await reading(page)), `reader ${at}: Back inside the chapter lost the place`);
+    await cross('shock'); await wheel(900);
+    await tap(page, '.top-back'); await drawn(page);
+    check(same(here, await reading(page)), `reader ${at}: Back from another chapter lost the place`);
+    await page.evaluate(() => document.querySelector('.end-row[data-turn]').click()); await page.waitForTimeout(100); await drawn(page);
+    check(/heart-sounds/.test(await page.evaluate(() => location.hash)) && await page.evaluate(() => scrollY) === 0, `reader ${at}: Next should open the next chapter at its start`);
+    // Records from older versions, and links to sections that no longer exist.
+    await page.evaluate(() => { localStorage.clear(); localStorage.setItem('dom-last', JSON.stringify({ slug: 'shock', id: '4-how-the-body-fights-back', at: 5 })); localStorage.setItem('dom-reader-mode', 'presentation'); localStorage.setItem('dom-completed', '["ecg"]'); });
+    await fresh(page, base + '/' + chapterUrl('shock'));
+    check(/^4\./.test((await reading(page)).text) && await page.evaluate(() => localStorage['dom-completed'] === '["ecg"]' && JSON.parse(localStorage['dom-places']).shock.id.startsWith('4-')), `reader ${at}: the place saved by the older version was lost`);
+    await page.keyboard.press(']'); await page.waitForTimeout(350);
+    check(/^5\./.test((await reading(page)).text), `reader ${at}: ] did not go to the next section`);
+    await fresh(page, base + '/' + chapterUrl('edema') + '?section=a-section-that-is-gone');
+    check(await page.locator('.article-sheet > h1').count() === 1, `reader ${at}: a missing anchor broke the chapter`);
+    check(page.pageErrors.length === 0, `reader ${at}: page errors ${page.pageErrors.join('; ')}`);
     await page.context().close();
-    console.log(`  ${topics.length} chapters checked in all three modes`);
+  }
+
+  // ---------- 3b. Reading tools ----------
+  section('Reading tools: highlight, note, copy, card and definitions');
+  for (const phone of [true, false]) {
+    const page = await newPage(browser, base, phone ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 850 } });
+    const at = phone ? 'phone' : 'computer';
+    await fresh(page, base + '/breakdowns/' + chapterUrl('cardiac-cycle'));
+    await page.waitForSelector('.article-text .glossary-trigger');
+    const words = () => page.evaluate(() => document.querySelector('.article-text').textContent);
+    const text = await words();
+    const select = async (from, a, to, b) => {
+      await page.evaluate(([from, a, to, b]) => {
+        const ps = [...document.querySelectorAll('.article-text>p')].filter(x => x.textContent.length > 120);
+        const point = (el, k) => { const w = document.createTreeWalker(el, 4); for (let n = w.nextNode(); n; n = w.nextNode()) { if (k <= n.data.length) return [n, k]; k -= n.data.length; } };
+        ps[from].scrollIntoView({ block: 'center', behavior: 'instant' });
+        const r = document.createRange(), s = getSelection(); r.setStart(...point(ps[from], a)); r.setEnd(...point(ps[to], b)); s.removeAllRanges(); s.addRange(r);
+      }, [from, a, to, b]);
+      await page.waitForTimeout(300);
+    };
+    await select(0, 4, 0, 60); await page.locator('[data-dm="mark"]').click();
+    await select(0, 80, 1, 40); await page.locator('[data-dm="note"]').click();
+    await page.locator('#dm-text').fill('my <b>note</b>'); await page.locator('.dm-dialog [data-do="save"]').click();
+    check(await page.locator('.dm-mark.has-note').count() >= 2 && await words() === text, `reading tools ${at}: a note over two paragraphs failed or changed the text`);
+    await select(2, 0, 2, 40); await page.locator('[data-dm="card"]').click();
+    await page.locator('#dm-f').fill('Question'); await page.locator('.dm-dialog [data-do="save"]').click();
+    await page.locator('.article-text .glossary-trigger').first().click(); await page.waitForTimeout(100);
+    await page.locator('.gl-save').click(); await page.locator('.gl-save').click();
+    const saved = await page.evaluate(() => ({ box: JSON.parse(localStorage['dq.cardinbox']), terms: JSON.parse(localStorage['dq.terms']) }));
+    check(saved.box.map(c => c.deck).join() === 'From reading,Glossary terms' && saved.box.every(c => c.topic === 'cardiac-cycle') && saved.terms[0] === saved.box[1].g, `reading tools ${at}: cards were not saved once each (${JSON.stringify(saved)})`);
+    await page.keyboard.press('Escape');
+    await page.reload(); await page.waitForSelector('.dm-mark.has-note');
+    await tap(page, '.reader-more'); await page.locator('[data-more="notes"]').click();
+    check(await page.locator('.dm-list li').count() === 2 && await page.locator('.dm-list b').count() === 0, `reading tools ${at}: the list of notes is wrong or not escaped`);
+    await page.locator('.dm-list button').nth(1).click(); await page.waitForTimeout(100); await page.keyboard.press('Enter');
+    await page.locator('.dm-dialog [data-do="remove"]').click();
+    check(await page.locator('.dm-mark.has-note').count() === 0 && await words() === text, `reading tools ${at}: removing a note left something behind`);
+    check(page.pageErrors.length === 0, `reading tools ${at}: page errors ${page.pageErrors.join('; ')}`);
+    await page.context().close();
+  }
+
+  // ---------- 3c. The end of a chapter ----------
+  section('End of a chapter: Understanding Check first, then what to do next');
+  {
+    const page = await newPage(browser, base, { viewport: { width: 390, height: 844 } });
+    await page.route('**/data/learn.json', r => r.fulfill({ json: { 'hb2/physiology': { 'cardiac-cycle': { summary: { min: 4 }, check: { n: 6, min: 5 } } } } }));
+    await fresh(page, base + '/breakdowns/' + chapterUrl('cardiac-cycle'));
+    const primary = page.locator('.end-check .btn-primary');
+    check(await primary.getAttribute('href') === '/#/hb2/physiology/check/cardiac-cycle' && /6 questions · about 5 min/.test(await page.locator('.end-check').innerText()), 'end of chapter: the check is not offered with its count and time');
+    await primary.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(450);
+    const where = await primary.evaluate(e => e.getBoundingClientRect().top);
+    await primary.click(); await page.waitForTimeout(200); await page.goBack(); await drawn(page); await page.waitForTimeout(300);
+    check(Math.abs(await primary.evaluate(e => e.getBoundingClientRect().top) - where) < 6, 'end of chapter: Back from the check lost the place');
+    check(await page.locator('.end-row[data-turn]').count() === 1, 'end of chapter: the next chapter should always be open to the student');
+    await page.locator('.end-later').click();
+    const rows = await page.locator('.end-row').evaluateAll(a => a.map(x => x.getAttribute('href')));
+    check(rows.join() === ['/#/hb2/physiology/summary/cardiac-cycle', '/#/hb2/physiology/study/cardiac-cycle', chapterUrl('heart-sounds'), '/#/hb2/physiology/check/cardiac-cycle'].join(), `end of chapter: after "later" the choices are ${rows.join()}`);
+    await page.reload(); await drawn(page);
+    check(await page.locator('.end-check').count() === 0, 'end of chapter: "I’ll do this later" was forgotten');
+    await page.evaluate(() => localStorage.setItem('dq.learn', JSON.stringify({ 'hb2/physiology/cardiac-cycle': { done: 1, passed: true, got: 5, total: 6 } })));
+    await page.reload(); await drawn(page);
+    check(/Passed · last score 5 of 6/.test(await page.locator('.chapter-next').innerText()), 'end of chapter: the last result is not shown');
+    await tap(page, '.reader-mark');
+    check(await page.evaluate(() => { const m = JSON.parse(localStorage['dq.marks']); return m.length === 1 && m[0].c === 'hb2/physiology' && m[0].s === 'cardiac-cycle'; }) && await page.locator('.reader-mark').getAttribute('aria-pressed') === 'true', 'bookmark was not saved where Study reads it');
+    await tap(page, '.reader-mark');
+    check(await page.evaluate(() => localStorage['dq.marks']) === '[]', 'bookmark was not removed');
+    // No check or summary for this chapter: nothing is offered that does not exist.
+    await openRoute(page, base + '/breakdowns', chapterUrl('shock')); await drawn(page);
+    check(await page.locator('.end-check, a[href*="/check/"], a[href*="/summary/"]').count() === 0, 'end of chapter: something that does not exist is offered');
+    check(page.pageErrors.length === 0, `end of chapter: page errors ${page.pageErrors.join('; ')}`);
+    await page.context().close();
   }
 
   // Keep the responsive fraction checks after merging new media/reading styles from main.
@@ -382,8 +468,8 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       }
       if (info.rows[0]) {
         await openRoute(page, base, info.rows[0]);
-        check(await page.locator('.breadcrumb').textContent().then(b => b.includes(info.h1.trim())),
-          `${href}: chapter opened from lecture lacks lecture breadcrumb`);
+        check(await page.locator('.reader-title small').textContent().then(b => b.includes(info.h1.trim())),
+          `${href}: chapter opened from lecture does not name the lecture`);
       }
     }
 
@@ -446,9 +532,12 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     check(await page.locator('.top-back').getAttribute('href') === '/' + topic, 'in app: Back does not return to the topic');
     check(await page.locator('.tabbar').count() === 0, 'in app: the tab bar should hide while reading');
     check(await html.getAttribute('data-reader-scale') === '110', 'in app: reading does not start at the app\'s text size');
-    check(await page.locator('.practise-card').getAttribute('href') === '/' + topic, 'in app: Practise this topic does not open the topic');
+    check(await page.locator('.end-row[href*="/study/"]').getAttribute('href') === '/' + topic, 'in app: Practise does not open the topic');
     await openRoute(page, base, chapterUrl('ecg'));
-    check(await page.locator('.top-back').getAttribute('href') === '/#/hb2/physiology/study/ecg', 'in app: Back from the next chapter opens the wrong topic');
+    check(await page.locator('.top-back').getAttribute('href') === '/' + topic, 'in app: Back from the next chapter should still lead to where reading began');
+    const deck = '#/hb2/physiology/cards?deck=cv&at=12';
+    await page.goto(app + '?back=' + encodeURIComponent(deck) + chapterUrl('ecg'), { waitUntil: 'load' });
+    check(await page.locator('.top-back').getAttribute('href') === '/' + deck, 'in app: Back does not return to a live card');
     for (const bad of ['https://example.com', '//example.com', 'javascript:alert(1)', '#/"onclick="x']) {
       await page.goto(app + '?back=' + encodeURIComponent(bad) + chapterUrl('shock'), { waitUntil: 'load' });
       await page.waitForSelector('.article-sheet:not(.is-skeleton)');
@@ -680,7 +769,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     await blocked.locator('#mark-read').click();
     await blocked.locator('#theme-toggle').click();
     await openReader(blocked);
-    await blocked.locator('button[data-reader-mode="section"]').click();
+    await blocked.locator('button[data-reader-font="serif"]').click();
     check(await blocked.locator('html').getAttribute('data-theme') === 'dark', 'storage blocked: theme toggle failed');
     check(blocked.pageErrors.length === 0, `storage blocked: page errors ${blocked.pageErrors.join('; ')}`);
     await blocked.context().close();
@@ -958,10 +1047,17 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       await page.reload({ waitUntil: 'load' });
       await page.waitForFunction(() => document.getElementById('main')?.dataset.route, null, { timeout: 5000 }).catch(() => {});
       check(await page.locator('.article-sheet:not(.is-skeleton) > h1').count() === 1, 'offline: an opened chapter did not reopen without a connection');
+      // Just after an update only the previous version of a chapter is on the device: it opens, and is replaced once online.
+      const age = () => page.evaluate(async () => { const c = await caches.open('dom-content'), now = new URL(window.DOM_BUNDLE.chapters.shock, location.href).href, hit = await c.match(now); if (!hit) return; await c.put(now.replace(/\.[0-9a-f]+\.js$/, '.0123456789.js'), hit); await c.delete(now); });
+      const kept = () => page.evaluate(async () => (await (await caches.open('dom-content')).keys()).map(r => r.url).filter(u => /\/shock\./.test(u)));
+      await age(); await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(500);
+      check(await page.locator('.article-sheet:not(.is-skeleton) > h1').count() === 1, 'offline: after an update, a chapter saved in its previous version did not open');
       await openRoute(page, base, chapterUrl('fetal'));
       check(await page.locator('#retry-load').count() === 1, 'offline: an unsaved chapter did not show the retry message');
       await ctx.setOffline(false);
       await openRoute(page, base, '#/physiology/cvs');
+      await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(5000);
+      check((await kept()).length === 1 && !(await kept())[0].includes('0123456789'), 'offline: the saved chapter was not brought up to date once online');
       await page.locator('.offline-save').click();
       const saved = await page.waitForFunction(() => /All chapters saved/.test(document.getElementById('offline-card')?.textContent || ''), null, { timeout: 20000 }).then(() => true, () => false);
       check(saved, 'offline: Save all chapters did not finish');
@@ -983,8 +1079,8 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     await ctx.close();
   }
 
-  // ---------- Learning modes: Core Breakdown and Deep Dive ----------
-  section('Respiratory preview: subject page, Core Breakdown / Deep Dive, explore deeper, recall-first questions');
+  // ---------- Deep Dives ----------
+  section('Respiratory preview: subject page, Deep Dives with the Syllabus label, recall-first questions');
   {
     const page = await newPage(browser, base, { viewport: { width: 1280, height: 860 } });
     await openRoute(page, base, '#/');
@@ -998,45 +1094,42 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     const depth = () => page.evaluate(() => document.documentElement.dataset.depth);
     const visible = sel => page.locator(sel).evaluateAll(els => els.filter(e => e.getClientRects().length).length);
     check(await depth() === 'core', `a new student should start in Core Breakdown (got ${await depth()})`);
-    check(await page.locator('.article-sheet .depth-switch button[data-depth-set="core"]').getAttribute('aria-pressed') === 'true', 'Core button not pressed');
-    check(await visible('.deep-section') === 0, 'Deep Dive sections are visible in Core Breakdown');
-    check(await visible('.toc a.depth-deep') === 0, 'Deep Dive sections are listed in the Core contents');
+    check(await page.locator('.explorable').count() === 7 && await visible('.deep-body') === 0, 'Deep Dives should all be on the page, closed');
+    check(await visible('.syllabus-tag') === 4 && await visible('.deep-note') === 4, 'the Syllabus label and its note should show on closed Deep Dives');
+    check(await visible('.toc a.is-deep') === 2, 'contents should list the two Deep Dive sections');
     const explore = page.locator('.explorable .explore-toggle').first();
-    check(await explore.isVisible(), 'Explore deeper opener is not visible in Core');
-    check(!(await page.locator('.explorable .deep-body').first().isVisible()), 'Explore deeper content should start closed');
     await explore.click();
-    check(await page.locator('.explorable .deep-body').first().isVisible() && await explore.getAttribute('aria-expanded') === 'true', 'Explore deeper did not open');
-    check(await depth() === 'core', 'opening one Explore deeper block should not switch the whole chapter');
-    // Switching keeps the reading position.
+    check(await page.locator('.explorable .deep-body').first().isVisible() && await explore.getAttribute('aria-expanded') === 'true', 'a Deep Dive did not open');
+    check(await depth() === 'core' && await visible('.deep-body') === 1, 'opening one Deep Dive should not open the others');
+    await page.reload(); await drawn(page);
+    check(await visible('.deep-body') === 1, 'a Deep Dive opened by hand was not remembered');
+    // Opening them all keeps the reading position.
     const anchor = page.locator('#inspiration-step-by-step');
     await anchor.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
     const before = await anchor.evaluate(el => el.getBoundingClientRect().top);
-    // Click the switch in the sticky contents panel, as a student would mid-chapter.
-    const tocDeep = page.locator('.toc .depth-switch button[data-depth-set="deep"]');
-    check(await tocDeep.isVisible(), 'the contents panel should offer the learning-mode switch');
-    await tocDeep.click();
-    await page.waitForTimeout(80);
-    check(await depth() === 'deep', 'Deep Dive button did not switch mode');
+    await tap(page, '.reader-toggle'); await tap(page, '[data-reader-deep="deep"]'); await page.keyboard.press('Escape');
+    check(await depth() === 'deep' && await page.locator('.explorable.is-open').count() === 7, 'Start open did not open every Deep Dive');
     const after = await anchor.evaluate(el => el.getBoundingClientRect().top);
-    check(Math.abs(after - before) < 40, `switching to Deep Dive lost the reading position (${before} → ${after})`);
-    check(await visible('.deep-section') === 2, 'Deep Dive sections did not appear');
-    check(await visible('.explore-toggle') === 0, 'Explore deeper buttons should not show in Deep Dive');
-    check(/13 questions/.test(await page.locator('.check-launch .cl-sub').first().innerText()), 'Deep Dive question count should be 13');
+    check(Math.abs(after - before) < 4, `opening the Deep Dives lost the reading position (${before} → ${after})`);
+    check(/10 questions and 3 more in the Deep Dive/.test(await page.locator('.check-launch .cl-sub').first().innerText()), 'question count should name the Deep Dive questions');
+    await page.locator('.explore-toggle').first().click();
     await page.reload(); await page.waitForTimeout(150);
-    check(await depth() === 'deep', 'learning mode was not remembered');
+    check(await depth() === 'deep' && await page.locator('.explorable.is-open').count() === 6, 'the preference, or the one Deep Dive closed by hand, was not remembered');
     await openRoute(page, base, '#/physiology/respiratory?view=topics');
     await page.fill('#search', 'transpulmonary');
     await page.waitForFunction(() => window.DOM_SEARCH, null, { timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(30);
     check((await page.locator('.topic-card h3').allTextContents()).some(x => /How We Breathe/.test(x)), 'Respiratory search cannot find Chapter 1');
     await openRoute(page, base, chapterUrl('resp-mechanics'));
-    await page.locator('.article-sheet .depth-switch button[data-depth-set="core"]').click();
-    check(/10 questions/.test(await page.locator('.check-launch .cl-sub').first().innerText()), 'Core question count should be 10');
-    // ?depth= link opens a mode without changing the saved choice for other chapters.
+    await choose(page, '[data-reader-deep="core"]');
+    check(await visible('.deep-body') === 0, 'Start closed did not close the Deep Dives');
+    // Links into a Deep Dive open it.
+    await openRoute(page, base, chapterUrl('resp-mechanics') + '?section=breathing-as-a-pump-for-the-heart');
+    check(await page.locator('#breathing-as-a-pump-for-the-heart').evaluate(e => Math.abs(e.getBoundingClientRect().top - 76) < 8), 'a link to a Deep Dive section did not reach it');
     await openRoute(page, base, chapterUrl('resp-mechanics') + '?depth=deep');
-    check(await depth() === 'deep', '?depth=deep did not open Deep Dive');
+    check(await depth() === 'deep', '?depth=deep did not open the Deep Dives');
+    await choose(page, '[data-reader-deep="core"]');
     // Recall first.
-    await page.locator('.article-sheet .depth-switch button[data-depth-set="core"]').click();
     await page.locator('.check-launch').first().click(); await page.waitForTimeout(260);
     const recall = page.locator('.check-sheet p[data-recall]').first();
     check(!(await recall.locator('button.mcq-option').first().isVisible()), 'recall-first question shows its options before the student tries');
@@ -1051,9 +1144,10 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     check(/−6/.test(await w.locator('.br-bars').textContent()), 'end of inspiration should show −6 mmHg');
     await w.locator('.br-pneumo').click();
     check(/Pneumothorax/.test(await w.locator('.tw-step-title').innerText()) && await w.locator('.br-next').isDisabled(), 'pneumothorax option failed');
-    // A CVS chapter is unaffected by the depth engine.
+    // A chapter without Deep Dives does not offer them.
     await openRoute(page, base, chapterUrl('cardiac-cycle'));
-    check(await page.locator('.depth-switch').count() === 0, 'CVS chapters should not show the learning-mode switch yet');
+    await openReader(page);
+    check(await page.locator('.rp-deep').isHidden(), 'chapters without Deep Dives should not offer to open them');
     check(page.pageErrors.length === 0, `learning modes: page errors ${page.pageErrors.join('; ')}`);
     await page.context().close();
   }

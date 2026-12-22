@@ -33,9 +33,24 @@ const localAsset = url => url.origin === self.location.origin && url.pathname.st
 async function cacheFirst(request, cacheName) {
   const hit = await caches.match(request);
   if (hit) return hit;
-  const response = await fetch(request);
+  let response;
+  try { response = await fetch(request); }
+  catch (error) {
+    const older = await olderCopy(request.url);   // offline just after an update: the version already on the device
+    if (older) return older;
+    throw error;
+  }
   if (response.ok) (await caches.open(cacheName)).put(request, response.clone());
   return response;
+}
+// content/<name>.<hash>.js: any saved version of the same chapter or test.
+async function olderCopy(href) {
+  const name = u => (new URL(u).pathname.match(/\/content\/([\w-]+)\.[0-9a-f]+\.js$/) || [])[1];
+  const wanted = name(href);
+  if (!wanted) return null;
+  const cache = await caches.open(CONTENT_CACHE);
+  const key = (await cache.keys()).reverse().find(r => name(r.url) === wanted);
+  return key ? cache.match(key) : null;
 }
 
 async function networkFirstPage(request) {
