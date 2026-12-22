@@ -426,11 +426,11 @@ for f in out.glob('*.js'):
 # Point index.html at the current versions of every file it loads.
 for html_page in ['index.html','stats.html']:
     page=(ROOT/html_page).read_text(encoding='utf-8')
-    for f in ['content/index.js','shell.js','app.js','mobile-ui.js','offline.js','reader.js','feedback.js','styles.css']:
+    for f in ['content/index.js','shell.js','art.js','app.js','mobile-ui.js','offline.js','reader.js','feedback.js','styles.css']:
         page=re.sub(r'(["\'])'+re.escape(f)+r'(\?v=[0-9a-f]+)?\1',lambda m: m.group(1)+ver(f)+m.group(1),page)
     (ROOT/html_page).write_text(page,encoding='utf-8')
 # Offline reading: the service worker is generated with the current shell file versions.
-shell=['./','styles.css','content/index.js','shell.js','app.js','mobile-ui.js','offline.js','reader.js','feedback.js']
+shell=['./','styles.css','content/index.js','shell.js','art.js','app.js','mobile-ui.js','offline.js','reader.js','feedback.js']
 shell=['./','assets/fonts/inter.woff2']+[ver(f) for f in shell[1:]]+core
 sw=(ROOT/'sw-template.js').read_text(encoding='utf-8')
 sw=sw.replace('__SHELL__',json.dumps(shell)).replace('__VERSION__',h(json.dumps(shell)+sw))

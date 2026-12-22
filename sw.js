@@ -5,8 +5,8 @@
  * - Versioned files (content/*, *.js?v=, *.css?v=) never change, so they are served from the cache first.
  * - Pages always try the network first, so new content appears as soon as it is published. */
 'use strict';
-const VERSION = 'a676101e38';
-const SHELL = ["./", "assets/fonts/inter.woff2", "styles.css?v=48ca360254", "content/index.js?v=f746d36d42", "shell.js?v=071450bad1", "app.js?v=91ea4da2df", "mobile-ui.js?v=a118d6e002", "offline.js?v=b1fba9c167", "reader.js?v=153c8617c4", "feedback.js?v=377ae94ca4", "figures.js?v=ff998896a1", "teaching-widgets.js?v=4dc01d2c63", "glossary.js?v=8f456f19ec", "media.js?v=9c30e13a5d", "image-viewer.js?v=52914a2cbb"];
+const VERSION = '2d7cb9285b';
+const SHELL = ["./", "assets/fonts/inter.woff2", "styles.css?v=8271ad96d1", "content/index.js?v=f746d36d42", "shell.js?v=071450bad1", "art.js?v=eb6cbbee0e", "app.js?v=fe55c1fc2c", "mobile-ui.js?v=a118d6e002", "offline.js?v=b1fba9c167", "reader.js?v=153c8617c4", "feedback.js?v=377ae94ca4", "figures.js?v=ff998896a1", "teaching-widgets.js?v=4dc01d2c63", "glossary.js?v=8f456f19ec", "media.js?v=9c30e13a5d", "image-viewer.js?v=52914a2cbb"];
 const SHELL_CACHE = 'dom-shell-' + VERSION;
 const CONTENT_CACHE = 'dom-content';       // chapters, widgets, images: kept across versions (file names are versioned)
 const HOME = new URL('./', self.location.href).pathname;   // '/' on this site, '/breakdowns/' inside the app

@@ -95,7 +95,7 @@
     const t = going ? bySlug.get(last.slug) : subjectTopics(S || subjects[0])[0];
     if (!t) return '';
     const s = going && t.sections.find(x => x.id === last.id);
-    return `<section class="hhero${going ? ' resume-card' : ''}">${window.DOMArt?.[S ? S.icon : 'study'] || ''}<p class="hl">${going ? 'Continue reading' : 'Start here'}</p><h2>${esc(t.title)}</h2><p class="hs">${esc(s ? s.title : subjectOf(t).name)}</p><div class="ha"><a class="btn" href="${topicUrl(t.slug)}${s ? '?section=' + encodeURIComponent(s.id) : ''}">${going ? 'Resume' : 'Read'} ${icons.arrowR}</a></div></section>`;
+    return `<section class="hhero c-${S ? S.tone || 'blue' : 'study'}${going ? ' resume-card' : ''}">${window.DOMArt?.[S ? S.icon : 'study'] || ''}<p class="hl">${going ? 'Continue reading' : 'Start here'}</p><h2>${esc(t.title)}</h2><p class="hs">${esc(s ? s.title : subjectOf(t).name)}</p><div class="ha"><a class="btn" href="${topicUrl(t.slug)}${s ? '?section=' + encodeURIComponent(s.id) : ''}">${going ? 'Resume' : 'Read'} ${icons.arrowR}</a></div></section>`;
   }
   // Lecture PDFs that repeat another one are shown on that lecture's card, not as a card of their own.
   const twins = l => lectures.filter(d => d.duplicateOf === l.slug);
@@ -323,7 +323,7 @@
   function platformHome() {
     document.title = 'Breakdowns | DOMiNANCE';
     const card = S => { const n = subjectTopics(S).length, total = (S.plan || []).length, seen = subjectTopics(S).filter(t => completed.has(t.slug)).length;
-      return `<a class="platform-available" href="${subjectUrl(S)}"><span class="seal t-${S.tone || 'blue'}">${subjectIcon(S)}</span><span class="txt"><strong>${esc(S.name)}</strong><small>${total ? `${n} of ${total} breakdowns ready` : `${n} breakdowns`}${S.status === 'preview' ? ' · early preview' : ''}${seen ? ` · ${seen} reviewed` : ''}</small></span>${icons.chev}</a>`; };
+      return `<a class="platform-available book c-${S.tone || 'blue'}" href="${subjectUrl(S)}"><span class="spine">${subjectIcon(S)}</span><span class="txt"><strong>${esc(S.name)}</strong><small>${total ? `${n} of ${total} breakdowns ready` : `${n} breakdowns`}${S.status === 'preview' ? ' · early preview' : ''}${seen ? ` · ${seen} reviewed` : ''}</small></span>${icons.chev}</a>`; };
     setPage({view: 'library'});
     main.innerHTML = `<h1>Breakdowns</h1><p class="lead">Your lectures, explained step by step.</p>${readingHero()}
       <section class="platform-library"><h2>Physiology</h2><div class="platform-grid">${subjects.map(card).join('')}</div><p class="library-note">More systems will be added when their breakdowns are ready.</p></section><h2>Test yourself</h2>${practiceCard()}`;

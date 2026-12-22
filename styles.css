@@ -1061,6 +1061,17 @@ html[data-view="test"]:has(.lt-running) .topbar{display:none}
 .hhero h2{margin:8px 0 5px;max-width:62%;font-size:22px;font-weight:800;line-height:1.18;letter-spacing:-.035em;overflow-wrap:break-word}
 .hhero .hs{max-width:62%;font-size:13px;line-height:1.5;color:#eff3ff}
 .hhero .ha{margin-top:16px}
+/* the app's course colours, and its book rows for the subjects */
+:is(.hhero,.book){--tail:var(--hero2)}
+.c-study{--tail:#1593b5}.c-blue{--tail:#2f6df0}.c-red{--tail:#cf3a5c}.c-green{--tail:#0c9a79}.c-gold{--tail:#bd7a0a}.c-violet{--tail:#7d50e2}
+.hhero[class*="c-"]{background:linear-gradient(117deg,var(--hero1) 14%,color-mix(in srgb,var(--tail) 88%,var(--hero1)) 128%)}
+.book.platform-available{align-items:stretch;gap:14px;min-height:78px;padding:0 14px 0 0;overflow:hidden;border-radius:8px 18px 18px 8px}
+.book .spine{position:relative;flex:none;display:grid;place-items:center;width:62px;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--tail) 60%,var(--hero1)),color-mix(in srgb,var(--tail) 88%,var(--hero1)))}
+.book .spine::before{content:'';position:absolute;inset:0 auto 0 7px;width:2px;background:#ffffff4d}
+.book .spine::after{content:'';position:absolute;inset:0 0 0 auto;width:5px;background:linear-gradient(90deg,#0003,#0000)}
+.book .spine svg{width:26px;height:26px}
+.book .txt{align-self:center;padding:12px 0}
+.book>svg{align-self:center}
 .hhero .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:var(--hero1);font-size:14px;font-weight:700;text-decoration:none}
 .hhero .btn svg{width:17px;height:17px}
 .txt{flex:1;min-width:0;display:grid;gap:2px}.txt small,.txt p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
