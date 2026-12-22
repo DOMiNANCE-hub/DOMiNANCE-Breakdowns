@@ -58,7 +58,7 @@
     if (!supported) return 0;
     const cache = await caches.open('dom-content');
     const keys = new Set((await cache.keys()).map(r => new URL(r.url).pathname + new URL(r.url).search));
-    return Object.values(bundle().chapters).filter(f => keys.has('/' + f)).length;
+    return Object.values(bundle().chapters).filter(f => keys.has(new URL(f, document.baseURI).pathname)).length;
   }
   async function saveAll(progress) {
     const cache = await caches.open('dom-content');

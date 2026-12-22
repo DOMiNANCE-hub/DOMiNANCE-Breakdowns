@@ -14,7 +14,6 @@
   const QUICK = 20;
 
   function mount(root, {test, lecture, topics, chapterUrl, lectureUrl, subject}) {
-    const subjectLink = subject ? `<a href="#/physiology/${esc(subject.route)}">${esc(subject.crumb)}</a>` : '<a href="#/physiology/cvs">Cardiovascular System</a>';
     const key = 'dom-test-' + lecture.slug;
     const store = () => read(key) || {};
     const save = patch => write(key, {...store(), ...patch});
@@ -29,7 +28,6 @@
       const chapters = test.chapters.map(c => `<li>${esc(title(c))}</li>`).join('');
       const resume = s.run && s.run.ids.length && !s.run.done ? `<button type="button" class="btn btn-primary lt-resume">Resume: question ${s.run.index + 1} of ${s.run.ids.length}</button>` : '';
       root.innerHTML = `<div class="lt-wrap">
-        <nav class="breadcrumb"><a href="#/">Home</a> / ${subjectLink} / <a href="${lectureUrl}">${esc(lecture.name)}</a></nav>
         <section class="lt-intro">
           <p class="lt-kicker">Lecture test</p>
           <h1>${esc(lecture.name)}</h1>
@@ -113,7 +111,7 @@
     function feedback(q, chosen) {
       const right = chosen === q.answer;
       return `<div class="lt-verdict ${right ? 'is-right' : 'is-wrong'}"><strong>${right ? 'Correct.' : 'Not quite.'}</strong> <span>${esc(q.why)}</span>
-        <a class="lt-revise" href="${chapterUrl(q.chapter, q.section)}" target="_blank" rel="noopener">Revise: ${esc(title(q.chapter))}, §${esc(section(q.chapter, q.section).split('.')[0])}</a></div>`;
+        <a class="lt-revise" href="${chapterUrl(q.chapter, q.section)}"${window.DOMShell?.inApp ? '' : ' target="_blank" rel="noopener"'}>Revise: ${esc(title(q.chapter))}, §${esc(section(q.chapter, q.section).split('.')[0])}</a></div>`;
     }
     function choose(q, orig) {
       if (run.mode === 'instant' && run.answers[q.id]) return;

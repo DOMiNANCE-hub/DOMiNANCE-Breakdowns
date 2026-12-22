@@ -5,10 +5,11 @@
  * - Versioned files (content/*, *.js?v=, *.css?v=) never change, so they are served from the cache first.
  * - Pages always try the network first, so new content appears as soon as it is published. */
 'use strict';
-const VERSION = '8492b55e56';
-const SHELL = ["/", "styles.css?v=42c4f8a12b", "content/index.js?v=8976a6d467", "app.js?v=3dae14023e", "mobile-ui.js?v=aee17cfab7", "offline.js?v=23e9e4814e", "reader.js?v=6b0d2f9f3d", "feedback.js?v=bce6f94a23", "figures.js?v=ff998896a1", "teaching-widgets.js?v=4dc01d2c63", "glossary.js?v=8f456f19ec", "media.js?v=9c30e13a5d", "image-viewer.js?v=52914a2cbb"];
+const VERSION = 'a676101e38';
+const SHELL = ["./", "assets/fonts/inter.woff2", "styles.css?v=48ca360254", "content/index.js?v=f746d36d42", "shell.js?v=071450bad1", "app.js?v=91ea4da2df", "mobile-ui.js?v=a118d6e002", "offline.js?v=b1fba9c167", "reader.js?v=153c8617c4", "feedback.js?v=377ae94ca4", "figures.js?v=ff998896a1", "teaching-widgets.js?v=4dc01d2c63", "glossary.js?v=8f456f19ec", "media.js?v=9c30e13a5d", "image-viewer.js?v=52914a2cbb"];
 const SHELL_CACHE = 'dom-shell-' + VERSION;
 const CONTENT_CACHE = 'dom-content';       // chapters, widgets, images: kept across versions (file names are versioned)
+const HOME = new URL('./', self.location.href).pathname;   // '/' on this site, '/breakdowns/' inside the app
 const IMAGE_HOSTS = ['commons.wikimedia.org', 'upload.wikimedia.org'];
 
 self.addEventListener('install', event => {
@@ -26,8 +27,8 @@ self.addEventListener('message', event => {
   if (event.data === 'skip-waiting') self.skipWaiting();
 });
 
-const versioned = url => url.origin === self.location.origin && (url.pathname.startsWith('/content/') || url.searchParams.has('v'));
-const localAsset = url => url.origin === self.location.origin && url.pathname.startsWith('/assets/');
+const versioned = url => url.origin === self.location.origin && (url.pathname.startsWith(HOME + 'content/') || url.searchParams.has('v'));
+const localAsset = url => url.origin === self.location.origin && url.pathname.startsWith(HOME + 'assets/');
 
 async function cacheFirst(request, cacheName) {
   const hit = await caches.match(request);
@@ -41,10 +42,10 @@ async function networkFirstPage(request) {
   try {
     const response = await fetch(request);
     const path = new URL(request.url).pathname;
-    if (response.ok && (path === '/' || path === '/index.html')) (await caches.open(SHELL_CACHE)).put('/', response.clone());   // only the app page itself
+    if (response.ok && (path === HOME || path === HOME + 'index.html')) (await caches.open(SHELL_CACHE)).put(HOME, response.clone());   // only the app page itself
     return response;
   } catch {
-    return (await caches.match('/')) || (await caches.match('/index.html')) || Response.error();
+    return (await caches.match(HOME)) || (await caches.match(HOME + 'index.html')) || Response.error();
   }
 }
 
@@ -69,7 +70,4 @@ self.addEventListener('fetch', event => {
   if (versioned(url)) { event.respondWith(cacheFirst(request, CONTENT_CACHE)); return; }
   if (localAsset(url) && !request.headers.has('range')) { event.respondWith(cacheFirst(request, CONTENT_CACHE)); return; }
   if (IMAGE_HOSTS.includes(url.hostname) && request.destination === 'image') { event.respondWith(image(request)); return; }
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    event.respondWith(cacheFirst(request, CONTENT_CACHE));
-  }
 });

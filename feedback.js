@@ -10,7 +10,7 @@
   'use strict';
   const main = document.getElementById('main');
   if (!main) return;
-  const ENDPOINT = '/api/collect';
+  const ENDPOINT = 'api/collect';   // relative: the same path works on this site and under the app's /breakdowns/
   const QUEUE_KEY = 'dom-events';
   const quiet = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };

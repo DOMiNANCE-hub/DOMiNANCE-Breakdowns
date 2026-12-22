@@ -5,10 +5,11 @@
   "name": "Cardiovascular Physiology",
   "short": "CVS",
   "crumb": "Cardiovascular System",
-  "symbol": "♥",
+  "icon": "pulse",
+  "tone": "red",
+  "app": {"course": "hb2/physiology", "topics": true},
   "status": "published",
   "blurb": "Heart mechanics, blood flow, pressure, regulation and regional circulation.",
-  "heroTitle": "Cardiovascular Physiology,<br>Made Understandable.",
   "chapterSource": "CVS_TOPIC_MAP.csv",
   "chapterDir": ".",
   "groups": [

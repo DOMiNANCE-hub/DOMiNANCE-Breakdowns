@@ -5,10 +5,11 @@
   "name": "Respiratory Physiology",
   "short": "Respiratory",
   "crumb": "Respiratory System",
-  "symbol": "◠",
+  "icon": "lungs",
+  "tone": "blue",
+  "app": {"course": "hb2/physiology", "topics": false},
   "status": "preview",
   "blurb": "How air moves, how gases cross into the blood, how they are carried, how breathing is controlled, and what happens when any of it fails.",
-  "heroTitle": "Respiratory Physiology,<br>Made Understandable.",
   "chapterDir": "chapters/respiratory",
   "depthModes": true,
   "groups": [

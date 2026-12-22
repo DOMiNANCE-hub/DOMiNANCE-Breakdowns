@@ -9,6 +9,7 @@ const VERSION = '__VERSION__';
 const SHELL = __SHELL__;
 const SHELL_CACHE = 'dom-shell-' + VERSION;
 const CONTENT_CACHE = 'dom-content';       // chapters, widgets, images: kept across versions (file names are versioned)
+const HOME = new URL('./', self.location.href).pathname;   // '/' on this site, '/breakdowns/' inside the app
 const IMAGE_HOSTS = ['commons.wikimedia.org', 'upload.wikimedia.org'];
 
 self.addEventListener('install', event => {
@@ -26,8 +27,8 @@ self.addEventListener('message', event => {
   if (event.data === 'skip-waiting') self.skipWaiting();
 });
 
-const versioned = url => url.origin === self.location.origin && (url.pathname.startsWith('/content/') || url.searchParams.has('v'));
-const localAsset = url => url.origin === self.location.origin && url.pathname.startsWith('/assets/');
+const versioned = url => url.origin === self.location.origin && (url.pathname.startsWith(HOME + 'content/') || url.searchParams.has('v'));
+const localAsset = url => url.origin === self.location.origin && url.pathname.startsWith(HOME + 'assets/');
 
 async function cacheFirst(request, cacheName) {
   const hit = await caches.match(request);
@@ -41,10 +42,10 @@ async function networkFirstPage(request) {
   try {
     const response = await fetch(request);
     const path = new URL(request.url).pathname;
-    if (response.ok && (path === '/' || path === '/index.html')) (await caches.open(SHELL_CACHE)).put('/', response.clone());   // only the app page itself
+    if (response.ok && (path === HOME || path === HOME + 'index.html')) (await caches.open(SHELL_CACHE)).put(HOME, response.clone());   // only the app page itself
     return response;
   } catch {
-    return (await caches.match('/')) || (await caches.match('/index.html')) || Response.error();
+    return (await caches.match(HOME)) || (await caches.match(HOME + 'index.html')) || Response.error();
   }
 }
 
@@ -69,7 +70,4 @@ self.addEventListener('fetch', event => {
   if (versioned(url)) { event.respondWith(cacheFirst(request, CONTENT_CACHE)); return; }
   if (localAsset(url) && !request.headers.has('range')) { event.respondWith(cacheFirst(request, CONTENT_CACHE)); return; }
   if (IMAGE_HOSTS.includes(url.hostname) && request.destination === 'image') { event.respondWith(image(request)); return; }
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    event.respondWith(cacheFirst(request, CONTENT_CACHE));
-  }
 });

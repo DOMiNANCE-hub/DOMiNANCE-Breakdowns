@@ -29,10 +29,11 @@ const section = name => console.log(`\n▶ ${name}`);
 
 // ---------- tiny static server (no dependencies) ----------
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 function serve() {
   const server = http.createServer((req, res) => {
-    const urlPath = decodeURIComponent(req.url.split('?')[0]);
+    // The same files at / (the site's own address) and at /breakdowns/ (inside the app, which owns /).
+    const urlPath = decodeURIComponent(req.url.split('?')[0]).replace(/^\/breakdowns(?=\/)/, '');
     const file = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
     if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
       res.writeHead(404); res.end('not found'); return;
@@ -64,7 +65,7 @@ async function openRoute(page, base, hash) {
 }
 
 
-// On phones the reading options are folded behind one "Reading options" button.
+// Reading options are behind the Aa button in the header.
 // Understanding Checks: on phones they open in their own sheet; on wider screens they sit in the page.
 // Answers the first question of the first check and returns whether its explanation opened.
 async function answerFirstCheck(page) {
@@ -86,7 +87,13 @@ async function answerFirstCheck(page) {
 }
 async function openReader(page) {
   const toggle = page.locator('.reader-toggle');
-  if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+  if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+}
+// Choose something in the Aa panel, then close it so that the chapter is free to use.
+async function choose(page, selector) {
+  await openReader(page);
+  await page.locator('.reader-panel ' + selector).click();
+  await page.keyboard.press('Escape');
 }
 
 const GUARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'content_guards.json'), 'utf8'));
@@ -232,7 +239,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       await openRoute(page, base, chapterUrl(t.slug));
       const where = `${t.slug} reading modes`;
       await openReader(page);
-      check(await page.locator('button[data-reader-mode="continuous"]').getAttribute('aria-pressed') === 'true',
+      check(await page.locator('.reader-panel button[data-reader-mode="continuous"]').getAttribute('aria-pressed') === 'true',
         `${where}: continuous is not the default`);
       const expected = await page.evaluate(() => {
         const kids = [...document.querySelector('.article-text').children].filter(k => k.tagName !== 'H1');   // hidden chapter title
@@ -248,7 +255,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
         return m ? { label: m[1], index: Number(m[2]), total: Number(m[3]) } : null;
       };
       for (const [mode, label] of [['section', 'Section'], ['presentation', 'Card']]) {
-        await page.locator(`button[data-reader-mode="${mode}"]`).click();
+        await choose(page, `button[data-reader-mode="${mode}"]`);
         const at = await position();
         check(at && at.label === label && at.total === expected,
           `${where}: ${mode} shows "${await page.locator('#reader-position').innerText()}", expected "${label} n of ${expected}"`);
@@ -258,7 +265,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
           await page.locator('#reader-next').click();
           check((await position())?.index === at.index + 1, `${where}: ${mode} next failed`);
         }
-        await page.locator('button[data-reader-mode="continuous"]').click();
+        await choose(page, 'button[data-reader-mode="continuous"]');
         check((await visibleGroups()).hidden === 0, `${where}: continuous mode did not restore all content after ${mode}`);
       }
       if (check(await page.locator('.article-text .check-block').count() > 0, `${where}: no Understanding Check inside the article`)) {
@@ -267,17 +274,18 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     }
     // Keyboard navigation in Cards mode, text size and persistence.
     await openRoute(page, base, chapterUrl('cardiac-cycle'));
-    await openReader(page);
-    await page.locator('button[data-reader-mode="presentation"]').click();
+    await choose(page, 'button[data-reader-mode="presentation"]');
     await page.locator('#reader-prev').click();
     const before = Number((await page.locator('#reader-position').innerText()).match(/Card (\d+)/)[1]);
     // Known limitation (pre-existing): arrow keys are only handled while focus is inside the article on a
     // non-button element, so the handler is exercised directly here rather than through real focus.
     await page.locator('.article-sheet').dispatchEvent('keydown', { key: 'ArrowRight' });
     check((await page.locator('#reader-position').innerText()).startsWith(`Card ${before + 1} of`), 'Cards mode: ArrowRight did not advance');
-    await page.locator('#reader-size').selectOption('120');
+    await openReader(page);
+    await page.locator('#reader-size').fill('120');
     check(await page.locator('html').getAttribute('data-reader-scale') === '120', 'text size control failed');
     await page.reload(); await page.waitForTimeout(100);
+    await openReader(page);
     check(await page.locator('button[data-reader-mode="presentation"]').getAttribute('aria-pressed') === 'true', 'reading mode did not persist');
     check(await page.locator('html').getAttribute('data-reader-scale') === '120', 'text size did not persist');
     check(page.pageErrors.length === 0, `reading modes: page errors ${page.pageErrors.join('; ')}`);
@@ -345,12 +353,11 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
   {
     const page = await newPage(browser, base, { viewport: { width: 390, height: 800 } });
     await page.goto(base + '/#/', { waitUntil: 'load' });
-    check((await page.locator('h1').innerText()).includes('Complex concepts.'), 'platform home heading missing');
+    check((await page.locator('h1').innerText()) === 'Breakdowns', 'platform home heading missing');
     check(await page.locator('.platform-available').count() === 2 && await page.locator('.platform-available[href="#/physiology/cvs"]').count() === 1, 'CVS and Respiratory system cards missing');
-    check(await page.locator('.platform-upcoming a').count() === 0, 'unavailable systems are linked');
     await page.locator('.platform-available[href="#/physiology/cvs"]').click(); await page.waitForTimeout(60);
     check((await page.locator('h1').innerText()).includes('Cardiovascular Physiology'), 'CVS landing heading missing');
-    check((await page.locator('.hero-chip').innerText()).includes('6 lecture documents'), 'CVS lecture count missing');
+    check((await page.locator('#main .lead').first().innerText()).includes('6 lecture documents'), 'CVS lecture count missing');
     check(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 2, 'CVS landing overflows');
 
     const lectures = await page.locator('.lecture-card').evaluateAll(cards => cards.map(c => c.getAttribute('href')));
@@ -375,7 +382,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       }
       if (info.rows[0]) {
         await openRoute(page, base, info.rows[0]);
-        check(await page.locator('.breadcrumb').innerText().then(b => b.includes(info.h1.trim())),
+        check(await page.locator('.breadcrumb').textContent().then(b => b.includes(info.h1.trim())),
           `${href}: chapter opened from lecture lacks lecture breadcrumb`);
       }
     }
@@ -403,11 +410,100 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
     // Deep links, unknown routes and wordmark.
     await page.goto(base + '/#/physiology/cvs/heart-sounds', { waitUntil: 'load' });
     check((await page.locator('h1').first().innerText()).includes('Heart Sounds'), 'deep link to Heart Sounds failed');
-    await page.locator('.brand').click(); await page.waitForTimeout(60);
-    check((await page.locator('h1').innerText()).includes('Complex concepts.'), 'wordmark did not return to platform home');
+    await page.locator('.top-back').click(); await page.waitForTimeout(60);
+    await page.locator('.top-back').click(); await page.waitForTimeout(60);
+    check((await page.locator('h1').innerText()) === 'Breakdowns', 'the back arrow did not lead from a chapter to its subject and then home');
     await openRoute(page, base, '#/no/such/route');
-    check((await page.locator('h1').innerText()).includes('Complex concepts.'), 'unknown route does not fall back to home');
+    check((await page.locator('h1').innerText()) === 'Breakdowns', 'unknown route does not fall back to home');
     await page.context().close();
+  }
+
+  // ---------- 5b. Inside the DOMiNANCE app, at /breakdowns/ ----------
+  section('Inside the app: look, tab bar, way back, reading options and progress from the old address');
+  {
+    const app = base + '/breakdowns/';
+    const looks = { 'dq.theme': '"dark"', 'dq.colour': '"eden"', 'dq.text': '"large"', 'dq.save.hb2/physiology': '{"answers":{"q1":"A"}}' };
+    const page = await newPage(browser, base, { viewport: { width: 390, height: 800 } });
+    await page.goto(app, { waitUntil: 'load' });
+    await page.evaluate(x => Object.entries(x).forEach(([k, v]) => localStorage.setItem(k, v)), looks);
+    await page.reload({ waitUntil: 'load' });
+    const html = page.locator('html');
+    check(await html.getAttribute('data-theme') === 'dark' && await html.getAttribute('data-colour') === 'eden', 'in app: the app\'s theme and colour are not followed');
+    check(await page.locator('#theme-toggle').count() === 0 && await page.locator('.brand').count() === 0, 'in app: the old header should be gone');
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const route of ['#/', '#/physiology/cvs', '#/physiology/respiratory', '#/physiology/cvs/lecture/circulation-1', '#/practice']) {
+        await openRoute(page, app.slice(0, -1), route);
+        check(await page.locator('.tabbar a').count() === 5 && await page.locator('.tabbar a[aria-current="page"][href="/#/study"]').count() === 1, `in app ${route}: tab bar with Study lit is missing`);
+        check(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `in app ${route} @${width}: overflows`);
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 800 });
+    // Opened from a topic: Back returns to that topic, and after moving on, to the topic of the chapter being read.
+    const topic = '#/hb2/physiology/study/cardiac-cycle';
+    await page.goto(app + '?back=' + encodeURIComponent(topic) + chapterUrl('cardiac-cycle'), { waitUntil: 'load' });
+    await page.waitForSelector('.article-sheet:not(.is-skeleton)');
+    check(await page.locator('.top-back').getAttribute('href') === '/' + topic, 'in app: Back does not return to the topic');
+    check(await page.locator('.tabbar').count() === 0, 'in app: the tab bar should hide while reading');
+    check(await html.getAttribute('data-reader-scale') === '110', 'in app: reading does not start at the app\'s text size');
+    check(await page.locator('.practise-card').getAttribute('href') === '/' + topic, 'in app: Practise this topic does not open the topic');
+    await openRoute(page, base, chapterUrl('ecg'));
+    check(await page.locator('.top-back').getAttribute('href') === '/#/hb2/physiology/study/ecg', 'in app: Back from the next chapter opens the wrong topic');
+    for (const bad of ['https://example.com', '//example.com', 'javascript:alert(1)', '#/"onclick="x']) {
+      await page.goto(app + '?back=' + encodeURIComponent(bad) + chapterUrl('shock'), { waitUntil: 'load' });
+      await page.waitForSelector('.article-sheet:not(.is-skeleton)');
+      check(await page.locator('.top-back').getAttribute('href') === '/#/hb2/physiology/study/shock', `in app: unsafe way back accepted (${bad})`);
+    }
+    // Reading options change the reader only.
+    await choose(page, '[data-reader-bg="sepia"]');
+    await choose(page, '[data-reader-space="relaxed"]');
+    check(await html.getAttribute('data-bg') === 'sepia' && await html.getAttribute('data-theme') === 'light', 'in app: sepia background not applied');
+    await openRoute(page, base, '#/physiology/cvs');
+    check(await html.getAttribute('data-bg') === null && await html.getAttribute('data-theme') === 'dark', 'in app: the reading background leaked out of the reader');
+    await openRoute(page, base, chapterUrl('shock'));
+    check(await html.getAttribute('data-bg') === 'sepia' && await html.getAttribute('data-reader-space') === 'relaxed', 'in app: reading options were not remembered');
+    const after = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([k]) => k.startsWith('dq.'))));
+    check(JSON.stringify(Object.entries(after).sort()) === JSON.stringify(Object.entries(looks).sort()), 'in app: the app\'s own saved data was changed');
+    check(page.pageErrors.length === 0, `in app: page errors ${page.pageErrors.join('; ')}`);
+    await page.context().close();
+
+    // Offline inside the app: only the reader's own caches, and an opened chapter reopens.
+    const off = await newPage(browser, base, { viewport: { width: 390, height: 800 } });
+    await off.goto(app + chapterUrl('cardiac-cycle'), { waitUntil: 'load' });
+    await off.waitForSelector('.article-sheet:not(.is-skeleton)');
+    check(await off.evaluate(() => navigator.serviceWorker.ready.then(r => new URL(r.scope).pathname)) === '/breakdowns/', 'in app: the service worker reaches outside /breakdowns/');
+    await off.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 5000 }).catch(() => {});
+    await off.reload({ waitUntil: 'load' }); await off.waitForSelector('.article-sheet:not(.is-skeleton)'); await off.waitForTimeout(300);
+    check((await off.evaluate(() => caches.keys())).every(k => k.startsWith('dom-')), 'in app: unexpected cache names');
+    await off.context().setOffline(true);
+    await off.reload({ waitUntil: 'load' }); await off.waitForTimeout(400);
+    check(await off.locator('.article-sheet:not(.is-skeleton) > h1').count() === 1, 'in app: an opened chapter did not reopen offline');
+    await off.context().close();
+
+    // Progress saved at the old address joins what the app already has; nothing is lost on either side.
+    const old = await newPage(browser, base, { viewport: { width: 390, height: 800 } });
+    await old.goto(base + '/', { waitUntil: 'load' });
+    check(await old.locator('.move-card').count() === 0, 'the offer to move should stay off until release');
+    await old.evaluate(() => { const s = (k, v) => localStorage.setItem(k, JSON.stringify(v)); s('dom-completed', ['ecg', 'shock']); s('dom-last', { slug: 'ecg', id: '', at: 2000 }); s('dom-test-circulation-1', { best: 80, last: 60, run: { ids: ['x'], done: false } }); localStorage.setItem('dom-reader-scale', '120'); localStorage.setItem('dom-events', '[1]'); });
+    await old.goto(base + '/?move=1' + chapterUrl('shock'), { waitUntil: 'load' });
+    await old.waitForSelector('.move-card');
+    const link = await old.locator('.move-card a').evaluate(a => { a.addEventListener('click', e => e.preventDefault()); a.click(); return a.href; });
+    await old.context().close();
+    check(link.startsWith('https://dominance-q-bank.vercel.app/breakdowns/#/move/'), 'the move link opens the wrong address');
+    const moved = await newPage(browser, base, { viewport: { width: 390, height: 800 } });
+    await moved.goto(app, { waitUntil: 'load' });
+    await moved.evaluate(() => { localStorage.setItem('dom-completed', '["ecg","edema"]'); localStorage.setItem('dom-last', '{"slug":"edema","id":"","at":3000}'); localStorage.setItem('dom-test-circulation-1', '{"best":90,"last":90,"run":null}'); });
+    await moved.goto('about:blank');
+    await moved.goto(app + new URL(link).hash, { waitUntil: 'load' });
+    await moved.waitForSelector('.article-sheet:not(.is-skeleton)');
+    const got = await moved.evaluate(() => ({ hash: location.hash, done: JSON.parse(localStorage['dom-completed']).sort().join(), test: JSON.parse(localStorage['dom-test-circulation-1']), last: JSON.parse(localStorage['dom-last']).at, scale: localStorage['dom-reader-scale'], events: localStorage['dom-events'] || '' }));
+    check(got.hash === chapterUrl('shock') && got.done === 'ecg,edema,shock' && got.test.best === 90 && got.test.last === 90 && got.test.run?.ids[0] === 'x' && got.last >= 3000 && got.scale === '120' && !got.events.includes('[1'),
+      `moved progress is wrong: ${JSON.stringify(got)}`);
+    await moved.goto('about:blank');
+    await moved.goto(app + '#/move/not-a-real-link', { waitUntil: 'load' });
+    check((await moved.locator('h1').innerText()) === 'Breakdowns' && (await moved.evaluate(() => JSON.parse(localStorage['dom-completed']).length)) === 3, 'a damaged move link should change nothing');
+    check(moved.pageErrors.length === 0, `move: page errors ${moved.pageErrors.join('; ')}`);
+    await moved.context().close();
   }
 
   // ---------- 6. Theme, reviewed status, glossary ----------
@@ -833,7 +929,7 @@ const chapterUrl = slug => `#/physiology/${subjectOf[slug] || 'cvs'}/` + slug;
       await page.waitForSelector('.lt-start');
       check(await page.locator('.lt-start').count()===1,'Practice hub link did not open a lecture test');
       await openRoute(page,base,'#/lamla');
-      check(await page.locator('.platform-hero').count()===1,'An old last-minute-mode link should land on the home page');
+      check(await page.locator('.hhero').count()===1,'An old last-minute-mode link should land on the home page');
       check(await page.evaluate(()=>[...document.scripts].every(x=>!/lamla|study-ui/.test(x.src))),'A retired last-minute-mode script was loaded');
       check(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=2,'Practice layout overflow');
       check(page.pageErrors.length===0,'Practice page errors');

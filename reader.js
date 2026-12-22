@@ -6,7 +6,8 @@ if(!main)return;
 const allowed=['continuous','section','presentation'];
 const safe=(key,fallback,values)=>{try{const x=localStorage.getItem(key);return values.includes(x)?x:fallback}catch{return fallback}};
 let mode=safe('dom-reader-mode','continuous',allowed);
-let scale=Number(safe('dom-reader-scale','100',['90','100','110','120']));
+let scale=Number(safe('dom-reader-scale',window.DOMShell.appTextSize(),['90','100','110','120']));   // starts from the app's text size
+let space=safe('dom-reader-space','standard',['compact','standard','relaxed']);
 let width=safe('dom-reader-width','comfortable',['comfortable','wide']);
 let currentSlug='',sections=[],activeSection=0,article=null,rendering=false;
 const save=(key,value)=>{try{localStorage.setItem(key,String(value))}catch{}};
@@ -14,6 +15,7 @@ function findSlug(){return(location.hash.split('?')[0].split('/')[3]||'')}
 function setClasses(){
  document.documentElement.dataset.readerScale=String(scale);
  document.documentElement.dataset.readerWidth=width;
+ document.documentElement.dataset.readerSpace=space;
  document.documentElement.dataset.readerMode=mode;
 }
 function getSections(){
@@ -52,7 +54,7 @@ function showSection(index){
 }
 function selectMode(newMode){
  mode=newMode;save('dom-reader-mode',mode);setClasses();
- main.querySelectorAll('[data-reader-mode]').forEach(button=>{const chosen=button.dataset.readerMode===mode;button.setAttribute('aria-pressed',String(chosen));});
+ panel.querySelectorAll('[data-reader-mode]').forEach(button=>{const chosen=button.dataset.readerMode===mode;button.setAttribute('aria-pressed',String(chosen));});
  const nav=main.querySelector('#reader-section-nav');
  if(article) article.setAttribute('aria-label',mode==='presentation'?'Focused presentation reading':'Chapter reading');
  if(nav)nav.hidden=mode==='continuous';
@@ -65,19 +67,56 @@ function go(index){
  article.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
  article.querySelector('#reader-position')?.setAttribute('tabindex','-1');
 }
+// ---------- the Aa panel: a sheet on phones, a small panel under the button on wider screens ----------
+const choices=(name,label,list)=>`<div class="rp-row"><span class="rp-label" id="rp-${name}">${label}</span><div class="seg" role="group" aria-labelledby="rp-${name}">${list.map(([v,t])=>`<button type="button" data-reader-${name}="${v}">${t}</button>`).join('')}</div></div>`;
+const toggle=document.createElement('button');
+toggle.type='button';toggle.className='reader-toggle small-icon';toggle.hidden=true;toggle.textContent='Aa';
+toggle.setAttribute('aria-label','Reading options');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','reader-panel');
+document.querySelector('.top-actions').prepend(toggle);
+const panel=document.createElement('div');
+panel.className='reader-panel';panel.id='reader-panel';panel.hidden=true;
+panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Reading options');
+panel.innerHTML='<div class="rp-row"><label class="rp-label" for="reader-size">Text size</label><div class="rp-size"><span aria-hidden="true">A</span><input type="range" id="reader-size" min="90" max="120" step="10"><span aria-hidden="true">A</span></div></div>'+
+ choices('space','Line spacing',[['compact','Compact'],['standard','Standard'],['relaxed','Relaxed']])+
+ choices('bg','Background',[['app',window.DOMShell.inApp?'Follow app':'Default'],['paper','Paper'],['sepia','Sepia'],['night','Night']])+
+ choices('mode','Show',[['continuous','Whole page'],['section','Sections'],['presentation','Cards']])+
+ choices('width','Line width',[['comfortable','Comfortable'],['wide','Wide']]);
+document.body.append(panel);
+function press(){
+ const now={space,bg:window.DOMShell.background()||'app',mode,width};
+ for(const key of Object.keys(now))panel.querySelectorAll(`[data-reader-${key}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-reader-'+key)===now[key])));
+}
+function showPanel(open){
+ if(open===!panel.hidden)return;
+ panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+ if(open){press();panel.querySelector('#reader-size').focus({preventScroll:true})}
+}
+toggle.addEventListener('click',()=>showPanel(panel.hidden));
+document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!e.target.closest('.reader-panel,.reader-toggle'))showPanel(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();showPanel(false);toggle.focus({preventScroll:true})}},true);
+window.addEventListener('dom:theme',press);
+const size=panel.querySelector('#reader-size');size.value=String(scale);
+const sizeName=()=>size.setAttribute('aria-valuetext',{90:'Small',100:'Normal',110:'Large',120:'Extra large'}[scale]);
+sizeName();
+size.addEventListener('input',()=>{scale=Number(size.value);save('dom-reader-scale',scale);setClasses();sizeName()});
+panel.addEventListener('click',e=>{
+ const b=e.target.closest('.seg button');if(!b)return;
+ const d=b.dataset;
+ if(d.readerMode)selectMode(d.readerMode);
+ else if(d.readerSpace){space=d.readerSpace;save('dom-reader-space',space);setClasses()}
+ else if(d.readerWidth){width=d.readerWidth;save('dom-reader-width',width);setClasses()}
+ else if(d.readerBg)window.DOMShell.setBackground(d.readerBg);
+ press();
+});
 function mount(){
  if(rendering)return;
  const next=main.querySelector('.article-sheet:not(.is-skeleton)');
- if(!next){article=null;currentSlug='';return}
+ if(!next){article=null;currentSlug='';toggle.hidden=true;showPanel(false);return}
  const slug=findSlug();
  if(next===article&&slug===currentSlug)return;
  rendering=true;
  article=next;currentSlug=slug;
- const toolbar=document.createElement('div');
- toolbar.className='reader-toolbar';
- toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Reading preferences');
- toolbar.innerHTML=`<button type="button" class="reader-toggle" aria-expanded="false" aria-controls="reader-panel"><span class="reader-toggle-icon" aria-hidden="true">Aa</span><span>Reading options</span><span class="reader-toggle-state" aria-hidden="true"></span></button><div class="reader-panel" id="reader-panel"><div class="reader-modes" role="group" aria-label="Reading mode"><button type="button" data-reader-mode="continuous">Continuous</button><button type="button" data-reader-mode="section">Sections</button><button type="button" data-reader-mode="presentation">Cards</button></div><div class="reader-adjust"><label for="reader-size">Text size</label><select id="reader-size" aria-label="Reading text size"><option value="90">Small</option><option value="100">Normal</option><option value="110">Large</option><option value="120">Extra large</option></select><label for="reader-width">Line width</label><select id="reader-width" aria-label="Reading line width"><option value="comfortable">Comfortable</option><option value="wide">Wide</option></select></div></div>`;
- article.querySelector('.article-summary')?.append(toolbar);
+ toggle.hidden=false;
  const nav=document.createElement('nav');nav.id='reader-section-nav';nav.className='reader-section-nav';
  nav.setAttribute('aria-label','Section reading navigation');
  nav.innerHTML='<button type="button" id="reader-prev">← Previous</button><span id="reader-position" aria-live="polite"></span><button type="button" id="reader-next">Next →</button>';
@@ -85,16 +124,6 @@ function mount(){
  sections=getSections();
  const saved=Number(safe('dom-last-section-'+slug,'0',Array.from({length:sections.length},(_,i)=>String(i))));
  activeSection=Number.isInteger(saved)?saved:0;
- const toggle=toolbar.querySelector('.reader-toggle');
- const stateLabel=()=>{toggle.querySelector('.reader-toggle-state').textContent={continuous:'Continuous',section:'Sections',presentation:'Cards'}[mode]};
- toggle.addEventListener('click',()=>{const open=toolbar.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open))});
- toolbar.addEventListener('click',e=>{if(e.target.closest('[data-reader-mode]'))stateLabel()});
- stateLabel();
- toolbar.querySelectorAll('[data-reader-mode]').forEach(button=>button.addEventListener('click',()=>selectMode(button.dataset.readerMode)));
- const size=toolbar.querySelector('#reader-size');size.value=String(scale);
- size.addEventListener('change',()=>{scale=Number(size.value);save('dom-reader-scale',scale);setClasses()});
- const lineWidth=toolbar.querySelector('#reader-width');lineWidth.value=width;
- lineWidth.addEventListener('change',()=>{width=lineWidth.value;save('dom-reader-width',width);setClasses()});
  nav.querySelector('#reader-prev').addEventListener('click',()=>go(activeSection-1));
  nav.querySelector('#reader-next').addEventListener('click',()=>go(activeSection+1));
  article.addEventListener('keydown',event=>{

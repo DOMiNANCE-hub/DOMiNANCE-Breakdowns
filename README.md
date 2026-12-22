@@ -27,6 +27,15 @@ Respiratory chapters are written once, with Deep Dive passages marked in the sam
 ## Catalogue for other DOMiNANCE apps
 `python build.py` also writes `catalogue/knowledge.json`: every subject, chapter, section and question with stable ids, depth, lecture slide references, syllabus references, concept links and verification status. It contains academic content only, never student data. Slide-by-slide and syllabus-by-syllabus audits for Respiratory are in `audits/respiratory/`.
 
+## Inside the DOMiNANCE app
+The app (DOMiNANCE-Q-bank) serves this site at its own address under `/breakdowns/`, so students stay in one app. `shell.js` holds everything that depends on that:
+
+- **Two homes, one build.** Every path is relative, including the service worker and `api/collect`. The app layout (tab bar, the app's theme) applies when the path contains `/breakdowns/`.
+- **Look.** Colours, type and components at the end of `styles.css` match the app's `styles.css`. `dq.theme`, `dq.colour`, `dq.text` and `dq.motion` belong to the app and are only read.
+- **Way back.** The app opens `/breakdowns/?back=<encoded app hash>#/physiology/<subject>/<chapter>`. Only a hash that starts with `#/` is accepted. Chapter ids are the app's topic ids (`app` in `subjects/*.json`).
+- **Aa panel.** `dom-reader-scale`, `dom-reader-space`, `dom-reader-bg`, `dom-reader-mode`, `dom-reader-width`.
+- **Saved progress.** Browsers keep each address's data apart. `MOVED` in `shell.js` is off until release. Turned on, the old address offers "Open in the app" and passes its `dom-*` records in the link after `#`, which is not sent to a server. The app's copy merges them: reviewed chapters are combined, the best test score wins, and an unfinished test is kept. Add `?move=1` to the old address to try it.
+
 ## Automated checks
 Every pull request and every push to `main` runs `.github/workflows/ci.yml` on GitHub. No local setup is needed. It:
 - rebuilds `content.js` and fails if the committed file is out of date;

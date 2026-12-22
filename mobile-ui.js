@@ -22,7 +22,7 @@
   function frame() {
     ticking = false;
     const y = window.scrollY, dy = y - lastY;
-    if (!phone.matches || y < 140 || sheetOpen()) setHeader(false);
+    if (!phone.matches || y < 140 || sheetOpen() || document.querySelector('.reader-panel:not([hidden])')) setHeader(false);
     else if (dy > 8) setHeader(true);
     else if (dy < -8) setHeader(false);
     if (Math.abs(dy) > 8) lastY = y;
@@ -81,7 +81,7 @@
     bar = document.createElement('nav');
     bar.className = 'chapter-bar';
     bar.setAttribute('aria-label', 'Chapter navigation');
-    bar.innerHTML = `<button type="button" class="cb-sections" aria-haspopup="dialog" aria-expanded="false" aria-controls="section-sheet"><span class="cb-icon" aria-hidden="true">☰</span><span class="cb-label">Sections</span></button>` +
+    bar.innerHTML = `<button type="button" class="cb-sections" aria-haspopup="dialog" aria-expanded="false" aria-controls="section-sheet"><span class="cb-icon">${window.DOMShell.icons.list}</span><span class="cb-label">Sections</span></button>` +
       `<div class="cb-track" aria-hidden="true"><span class="cb-fill"></span></div><span class="cb-pct" aria-hidden="true">0%</span>` +
       `<button type="button" class="cb-top" aria-label="Back to the top of the breakdown"><span aria-hidden="true">↑</span></button>`;
     backdrop = document.createElement('div');
