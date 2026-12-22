@@ -1,4 +1,5 @@
 {
+  "git": {"deploymentEnabled": {"app-shell": false}},
   "headers": [
     {
       "source": "/content/(.*)",
